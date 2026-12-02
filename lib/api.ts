@@ -1638,6 +1638,15 @@ export interface AssignedCustomer extends Customer {
   assignedDate: string
 }
 
+export interface SalesPersonItemsResponse {
+  success: boolean
+  isRestricted: boolean
+  allowedItemIds: number[]
+  blockedItemIds: number[]
+  data: Array<Item & { assignmentId: number; assignedDate: string; isAllowed: boolean }>
+  message?: string
+}
+
 export const usersApi = {
   /** GET /users - Get all users with pagination */
   async getAll(params?: {
@@ -1791,6 +1800,36 @@ export const usersApi = {
     return apiRequest('/users/transfer-customers', {
       method: "POST",
       body: JSON.stringify({ fromUserId, toUserId, customerIds }),
+    })
+  },
+
+  /** GET /users/{salesPersonId}/items - Get assigned/allowed products for a sales person */
+  async getAssignedItems(salesPersonId: number): Promise<SalesPersonItemsResponse> {
+    const response = await apiRequest<SalesPersonItemsResponse>(`/users/${salesPersonId}/items`, { skipLocation: true })
+    return {
+      success: Boolean(response?.success),
+      isRestricted: Boolean(response?.isRestricted),
+      allowedItemIds: Array.isArray(response?.allowedItemIds) ? response.allowedItemIds : [],
+      blockedItemIds: Array.isArray(response?.blockedItemIds) ? response.blockedItemIds : [],
+      data: Array.isArray(response?.data) ? response.data : [],
+      message: response?.message,
+    }
+  },
+
+  /** PUT /users/{salesPersonId}/items - Save allowed products for a sales person */
+  async setAssignedItems(salesPersonId: number, itemIds: number[]): Promise<any> {
+    return apiRequest(`/users/${salesPersonId}/items`, {
+      method: "PUT",
+      skipLocation: true,
+      body: JSON.stringify({ itemIds }),
+    })
+  },
+
+  /** DELETE /users/{salesPersonId}/items - Clear all product restrictions for a sales person */
+  async resetAssignedItems(salesPersonId: number): Promise<any> {
+    return apiRequest(`/users/${salesPersonId}/items`, {
+      method: "DELETE",
+      skipLocation: true,
     })
   },
 }

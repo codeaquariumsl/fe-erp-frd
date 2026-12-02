@@ -301,6 +301,12 @@ const navigation: NavigationItem[] = [
         permissions: ["users:view"],
       },
       {
+        name: "Assign Products",
+        href: "/master/assign-products",
+        icon: Package,
+        permissions: ["users:view"],
+      },
+      {
         name: "Transfer Customers",
         href: "/master/transfer-customers",
         icon: ArrowRightLeft,
