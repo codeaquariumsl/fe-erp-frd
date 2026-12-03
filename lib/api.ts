@@ -738,6 +738,7 @@ export interface Customer {
   username?: string
   discountRate: number
   creditPeriod: number
+  paymentMethod?: string
   status: string
   createdAt: string
   updatedAt: string
@@ -1321,6 +1322,7 @@ function transformSalesOrder(backendOrder: any): SalesOrder {
     Route: backendOrder.Route ?? null,
     customerName: backendOrder.Customer?.name ?? "",
     customerType: backendOrder.Customer?.type ?? "",
+    customerPaymentMethod: backendOrder.Customer?.paymentMethod ?? backendOrder.customerPaymentMethod ?? "",
     customerIsTaxInclusive: backendOrder.Customer?.isTaxInclusive ?? false,
     customerTaxNumber: backendOrder.Customer?.taxNumber ?? "",
     contactNumber: backendOrder.Customer?.contactNumber ?? backendOrder.contactNumber ?? "",
@@ -1349,14 +1351,6 @@ function transformSalesOrder(backendOrder: any): SalesOrder {
     status: backendOrder.status,
     deliveryOrderStatus: backendOrder.deliveryOrderStatus ?? "Pending",
     paymentStatus: backendOrder.paymentStatus ?? "",
-    paymentTypes: Array.isArray(backendOrder.paymentTypes) ? backendOrder.paymentTypes : [],
-    paymentTypeIds: Array.isArray(backendOrder.paymentTypeIds) ? backendOrder.paymentTypeIds : [],
-    paymentBreakdown: Array.isArray(backendOrder.paymentBreakdown) ? backendOrder.paymentBreakdown : [],
-    paidAmount: Number(backendOrder.paidAmount ?? 0),
-    setoffAmount: Number(backendOrder.setoffAmount ?? 0),
-    invoicedAmount: Number(backendOrder.invoicedAmount ?? 0),
-    balanceAmount: Number(backendOrder.balanceAmount ?? 0),
-    invoiceNumbers: Array.isArray(backendOrder.invoiceNumbers) ? backendOrder.invoiceNumbers : [],
     deliveryAddress: backendOrder.deliveryAddress || backendOrder.Customer?.address || "",
     poNumber: backendOrder.poNumber ?? "",
     cancelReason: backendOrder.cancelReason ?? "",
@@ -2604,6 +2598,7 @@ export interface SalesOrder {
   }
   customerName?: string
   customerType?: string
+  customerPaymentMethod?: string
   customerIsTaxInclusive?: boolean
   customerTaxNumber?: string
   orderDate: string
@@ -2620,20 +2615,6 @@ export interface SalesOrder {
   status: string
   cancelReason?: string
   paymentStatus?: string
-  paymentTypes?: string[]
-  paymentTypeIds?: number[]
-  paymentBreakdown?: Array<{
-    paymentTypeId: number
-    paymentTypeName: string
-    amount: number
-    receiptCount: number
-    receiptNumbers?: string[]
-  }>
-  paidAmount?: number
-  setoffAmount?: number
-  invoicedAmount?: number
-  balanceAmount?: number
-  invoiceNumbers?: string[]
   deliveryAddress?: string
   poNumber?: string
   createdAt?: string
@@ -2652,7 +2633,7 @@ export const salesOrdersApi = {
     salesPersonId?: string | number
     routeId?: string | number
     isTaxInvoice?: string   // "ALL" | "TAX" | "REGULAR"
-    paymentTypeId?: string | number // "ALL" | "UNPAID" | <paymentTypeId>
+    paymentMethod?: string  // "ALL" | Customer paymentMethod value
     status?: string         // "ALL" | "Pending" | "Approved" | "Rejected" | "Cancelled"
     deliveryOrderStatus?: string // "ALL" | "Pending" | "Approved" | "Scheduled" | "Dispatched" | "In Transit" | "Delivered" | "Finalized" | "Failed" | "No DO"
     startDate?: string
@@ -2669,8 +2650,8 @@ export const salesOrdersApi = {
     if (params?.routeId && params.routeId !== "ALL") qp.append("routeId", params.routeId.toString())
     if (params?.isTaxInvoice && params.isTaxInvoice !== "ALL")
       qp.append("isTaxInvoice", params.isTaxInvoice)
-    if (params?.paymentTypeId && params.paymentTypeId !== "ALL")
-      qp.append("paymentTypeId", params.paymentTypeId.toString())
+    if (params?.paymentMethod && params.paymentMethod !== "ALL")
+      qp.append("paymentMethod", params.paymentMethod)
     if (params?.status && params.status !== "ALL")
       qp.append("status", params.status)
     if (params?.deliveryOrderStatus && params.deliveryOrderStatus !== "ALL")
