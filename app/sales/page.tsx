@@ -4,7 +4,7 @@ import * as XLSX from "xlsx"
 
 import { Fragment, useEffect, useState, useMemo, useRef } from "react"
 // Customer filter state for sales orders
-import { salesOrdersApi, SalesOrder, SalesOrderItem, customersApi, Customer, timeSlotsApi, itemsApi, locationsApi, Location, usersApi, User, accountingReportsApi, routesApi, Route, stockApi } from "@/lib/api"
+import { salesOrdersApi, SalesOrder, SalesOrderItem, customersApi, Customer, timeSlotsApi, itemsApi, locationsApi, Location, usersApi, User, accountingReportsApi, routesApi, Route, stockApi, paymentTypesApi, PaymentType } from "@/lib/api"
 
 // Extended Customer interface with routes
 interface CustomerWithRoutes extends Customer {
@@ -163,6 +163,7 @@ export default function SalesPage() {
   const [searchSalesPersonId, setSearchSalesPersonId] = useState("ALL")
   const [searchRouteId, setSearchRouteId] = useState("ALL")
   const [searchIsTaxInvoice, setSearchIsTaxInvoice] = useState("ALL")
+  const [searchPaymentTypeId, setSearchPaymentTypeId] = useState("ALL")
   const [searchStatus, setSearchStatus] = useState("ALL")
   const [searchDeliveryOrderStatus, setSearchDeliveryOrderStatus] = useState("ALL")
   const [startDate, setStartDate] = useState<Date | undefined>(undefined)
@@ -212,6 +213,7 @@ export default function SalesPage() {
     setCurrentPage(1)
   }
   const [routes, setRoutes] = useState<Route[]>([])
+  const [paymentTypes, setPaymentTypes] = useState<PaymentType[]>([])
   const [salesOrders, setSalesOrders] = useState<SalesOrder[]>([])   // current page rows
   const [totalOrders, setTotalOrders] = useState(0)                   // server total count
   const [totalPages, setTotalPages] = useState(1)
@@ -288,6 +290,7 @@ export default function SalesPage() {
     salesPersonId: searchSalesPersonId !== "ALL" ? searchSalesPersonId : undefined,
     routeId: searchRouteId !== "ALL" ? searchRouteId : undefined,
     isTaxInvoice: searchIsTaxInvoice !== "ALL" ? searchIsTaxInvoice : undefined,
+    paymentTypeId: searchPaymentTypeId !== "ALL" ? searchPaymentTypeId : undefined,
     status: searchStatus !== "ALL" ? searchStatus : undefined,
     deliveryOrderStatus: searchDeliveryOrderStatus !== "ALL" ? searchDeliveryOrderStatus : undefined,
     startDate: startDate ? format(startDate, "yyyy-MM-dd") : undefined,
@@ -366,7 +369,7 @@ export default function SalesPage() {
 
   useEffect(() => {
     fetchOrders()
-  }, [viewMode, currentPage, itemsPerPage, searchTerm, searchCustomerId, searchSalesPersonId, searchRouteId, searchIsTaxInvoice, searchStatus, searchDeliveryOrderStatus, startDate, endDate])
+  }, [viewMode, currentPage, itemsPerPage, searchTerm, searchCustomerId, searchSalesPersonId, searchRouteId, searchIsTaxInvoice, searchPaymentTypeId, searchStatus, searchDeliveryOrderStatus, startDate, endDate])
 
   const customerGroups = useMemo(() => {
     const groups = groupOrdersByCustomer(customerWiseOrders)
@@ -440,6 +443,19 @@ export default function SalesPage() {
       .catch((err: any) => {
         console.error("Failed to load routes:", err)
         setRoutes([])
+      })
+  }, [])
+
+  // Fetch payment types list for filter
+  useEffect(() => {
+    paymentTypesApi.getAll()
+      .then((data: any) => {
+        const list = Array.isArray(data) ? data : data?.data || []
+        setPaymentTypes(list.filter((pt: PaymentType) => pt.isActive !== false))
+      })
+      .catch((err: any) => {
+        console.error("Failed to load payment types:", err)
+        setPaymentTypes([])
       })
   }, [])
 
@@ -780,6 +796,7 @@ export default function SalesPage() {
     searchSalesPersonId !== "ALL" ||
     searchRouteId !== "ALL" ||
     searchIsTaxInvoice !== "ALL" ||
+    searchPaymentTypeId !== "ALL" ||
     searchStatus !== "ALL" ||
     searchDeliveryOrderStatus !== "ALL" ||
     startDate ||
@@ -793,6 +810,7 @@ export default function SalesPage() {
     setSearchSalesPersonId("ALL")
     setSearchRouteId("ALL")
     setSearchIsTaxInvoice("ALL")
+    setSearchPaymentTypeId("ALL")
     setSearchStatus("ALL")
     setSearchDeliveryOrderStatus("ALL")
     setDatePreset("ALL")
@@ -1378,6 +1396,40 @@ export default function SalesPage() {
     )
   }
 
+  const renderPaymentTypeBadges = (order: SalesOrder) => {
+    const breakdown = order.paymentBreakdown || []
+    if (breakdown.length === 0) {
+      return (
+        <Badge variant="outline" className="text-[11px] font-normal text-muted-foreground border-slate-200 bg-slate-50">
+          Unpaid
+        </Badge>
+      )
+    }
+
+    return (
+      <div className="flex items-center gap-1 flex-wrap">
+        {breakdown.map((b) => {
+          const lower = (b.paymentTypeName || "").toLowerCase()
+          const colorClass = lower.includes("cash")
+            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+            : lower.includes("cheque") || lower.includes("check")
+              ? "bg-amber-50 text-amber-700 border-amber-200"
+              : "bg-blue-50 text-blue-700 border-blue-200"
+          return (
+            <Badge
+              key={b.paymentTypeId}
+              variant="outline"
+              className={cn("text-[11px] font-medium px-1.5 py-0", colorClass)}
+              title={`Paid: LKR ${Number(b.amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+            >
+              {b.paymentTypeName}
+            </Badge>
+          )
+        })}
+      </div>
+    )
+  }
+
   const renderOrderActions = (order: SalesOrder) => (
     <div className="flex items-center space-x-2">
       <Button className="h-8 w-8" variant="outline" size="sm" onClick={() => setViewOrder(order)}>
@@ -1454,6 +1506,7 @@ export default function SalesPage() {
         "Sales Person", "PO Number",
         "Total Items", "Total Qty",
         "Sub Total (LKR)", "Tax Amount (LKR)", "Total Amount (LKR)",
+        "Payment Type(s)", "Paid Amount (LKR)",
         "SO Status", "DO Status",
       ]
       const summaryRows: any[][] = [summaryHeader]
@@ -1469,6 +1522,9 @@ export default function SalesPage() {
           const fQty = Number(it.freeIssueQty ?? calculateFreeIssueQty(it, bQty))
           return sum + bQty + fQty
         }, 0)
+        const orderPaymentTypesLabel = o.paymentTypes && o.paymentTypes.length > 0
+          ? o.paymentTypes.join(", ")
+          : "Unpaid / No Payment"
 
         summaryRows.push([
           o.orderNumber,
@@ -1489,6 +1545,8 @@ export default function SalesPage() {
           Number(o.subTotal ?? 0),
           Number(o.taxAmount ?? 0),
           Number(o.totalAmount ?? 0),
+          orderPaymentTypesLabel,
+          Number(o.paidAmount ?? 0),
           o.status || "",
           o.deliveryOrderStatus || "No DO",
         ])
@@ -1500,6 +1558,7 @@ export default function SalesPage() {
         { wch: 20 }, { wch: 14 },
         { wch: 12 }, { wch: 12 },
         { wch: 17 }, { wch: 17 }, { wch: 17 },
+        { wch: 22 }, { wch: 17 },
         { wch: 12 }, { wch: 14 },
       ]
       XLSX.utils.book_append_sheet(wb, wsSummary, "Orders Summary")
@@ -1763,10 +1822,258 @@ export default function SalesPage() {
       ]
       XLSX.utils.book_append_sheet(wb, wsCustomerSummary, "Customer Order Summary")
 
+      // ── Sheet 5: Payment Type Wise Sales ─────────────────────────────────
+      interface PaymentTypeSalesGroup {
+        key: string
+        paymentTypeName: string
+        isUnpaid: boolean
+        orderIds: Set<number>
+        customerIds: Set<string>
+        receiptNumbers: Set<string>
+        orderTotalAmount: number
+        paidAmount: number
+        rows: Array<{
+          paymentTypeName: string
+          orderNumber: string
+          invoiceNumbers: string
+          orderDate: string
+          customerName: string
+          routeName: string
+          salesPerson: string
+          soStatus: string
+          doStatus: string
+          orderTotal: number
+          paidViaType: number
+          totalPaid: number
+          balance: number
+          receiptNumbers: string
+        }>
+      }
+
+      const paymentTypeGroupMap = new Map<string, PaymentTypeSalesGroup>()
+      const getOrCreatePaymentGroup = (key: string, paymentTypeName: string, isUnpaid: boolean) => {
+        if (!paymentTypeGroupMap.has(key)) {
+          paymentTypeGroupMap.set(key, {
+            key,
+            paymentTypeName,
+            isUnpaid,
+            orderIds: new Set<number>(),
+            customerIds: new Set<string>(),
+            receiptNumbers: new Set<string>(),
+            orderTotalAmount: 0,
+            paidAmount: 0,
+            rows: [],
+          })
+        }
+        return paymentTypeGroupMap.get(key)!
+      }
+
+      const selectedSpecificPaymentTypeId =
+        searchPaymentTypeId !== "ALL" && searchPaymentTypeId !== "UNPAID"
+          ? Number(searchPaymentTypeId)
+          : null
+
+      const allUniqueCustomerKeys = new Set<string>()
+      const allUniqueReceiptNumbers = new Set<string>()
+      let grandOrderSalesTotal = 0
+      let grandCollectedTotal = 0
+
+      orders.forEach((o) => {
+        const orderTotal = Number(o.totalAmount ?? 0)
+        const totalPaid = Number(o.paidAmount ?? 0)
+        const balance = Number(o.balanceAmount ?? Math.max(0, orderTotal - totalPaid - Number(o.setoffAmount ?? 0)))
+        const routeName = o.Route?.routeName || routes.find(r => String(r.id) === String(o.routeId))?.routeName || ""
+        const salesPerson = o.SalesPerson?.fullName || ""
+        const invoiceNumbersStr = (o.invoiceNumbers || []).join(", ")
+        const customerKey = o.customerId ? `id_${o.customerId}` : `name_${(o.customerName || "").toLowerCase()}`
+        const orderDateStr = o.orderDate ? o.orderDate.substring(0, 10) : ""
+
+        allUniqueCustomerKeys.add(customerKey)
+        grandOrderSalesTotal += orderTotal
+
+        const rawBreakdown = o.paymentBreakdown || []
+        const filteredBreakdown = selectedSpecificPaymentTypeId
+          ? rawBreakdown.filter(b => Number(b.paymentTypeId) === selectedSpecificPaymentTypeId)
+          : rawBreakdown
+
+        if (filteredBreakdown.length > 0) {
+          filteredBreakdown.forEach((b) => {
+            const key = `pt_${b.paymentTypeId}`
+            const ptName = b.paymentTypeName || `Payment Type #${b.paymentTypeId}`
+            const group = getOrCreatePaymentGroup(key, ptName, false)
+            const paidViaType = Number(b.amount ?? 0)
+
+            group.orderIds.add(o.id)
+            group.customerIds.add(customerKey)
+            group.orderTotalAmount += orderTotal
+            group.paidAmount += paidViaType
+            grandCollectedTotal += paidViaType
+
+            const recs = b.receiptNumbers || []
+            recs.forEach((rn) => {
+              group.receiptNumbers.add(rn)
+              allUniqueReceiptNumbers.add(rn)
+            })
+
+            group.rows.push({
+              paymentTypeName: ptName,
+              orderNumber: o.orderNumber,
+              invoiceNumbers: invoiceNumbersStr,
+              orderDate: orderDateStr,
+              customerName: o.customerName || "",
+              routeName,
+              salesPerson,
+              soStatus: o.status || "",
+              doStatus: o.deliveryOrderStatus || "No DO",
+              orderTotal,
+              paidViaType,
+              totalPaid,
+              balance,
+              receiptNumbers: recs.join(", "),
+            })
+          })
+        } else {
+          const group = getOrCreatePaymentGroup("UNPAID", "Unpaid / No Payment", true)
+          group.orderIds.add(o.id)
+          group.customerIds.add(customerKey)
+          group.orderTotalAmount += orderTotal
+
+          group.rows.push({
+            paymentTypeName: "Unpaid / No Payment",
+            orderNumber: o.orderNumber,
+            invoiceNumbers: invoiceNumbersStr,
+            orderDate: orderDateStr,
+            customerName: o.customerName || "",
+            routeName,
+            salesPerson,
+            soStatus: o.status || "",
+            doStatus: o.deliveryOrderStatus || "No DO",
+            orderTotal,
+            paidViaType: 0,
+            totalPaid,
+            balance,
+            receiptNumbers: "",
+          })
+        }
+      })
+
+      const sortedPaymentGroups = Array.from(paymentTypeGroupMap.values()).sort((a, b) => {
+        if (a.isUnpaid !== b.isUnpaid) return a.isUnpaid ? 1 : -1
+        return b.paidAmount - a.paidAmount || b.orderTotalAmount - a.orderTotalAmount || a.paymentTypeName.localeCompare(b.paymentTypeName)
+      })
+
+      const paymentTypeSheetRows: any[][] = []
+
+      // Section 1: Payment Type Summary
+      paymentTypeSheetRows.push(["PAYMENT TYPE WISE SALES SUMMARY"])
+      paymentTypeSheetRows.push([
+        "Payment Type",
+        "Orders Count",
+        "Customers Count",
+        "Receipts Count",
+        "Order Total Value (LKR)",
+        "Paid / Collected (LKR)",
+        "Share of Collected (%)",
+      ])
+
+      sortedPaymentGroups.forEach((g) => {
+        const sharePct = !g.isUnpaid && grandCollectedTotal > 0
+          ? `${((g.paidAmount / grandCollectedTotal) * 100).toFixed(1)}%`
+          : "-"
+        paymentTypeSheetRows.push([
+          g.paymentTypeName,
+          g.orderIds.size,
+          g.customerIds.size,
+          g.receiptNumbers.size,
+          Number(g.orderTotalAmount.toFixed(2)),
+          Number(g.paidAmount.toFixed(2)),
+          sharePct,
+        ])
+      })
+
+      if (sortedPaymentGroups.length > 0) {
+        paymentTypeSheetRows.push([
+          "TOTAL (Unique Orders)",
+          orders.length,
+          allUniqueCustomerKeys.size,
+          allUniqueReceiptNumbers.size,
+          Number(grandOrderSalesTotal.toFixed(2)),
+          Number(grandCollectedTotal.toFixed(2)),
+          grandCollectedTotal > 0 ? "100.0%" : "0.0%",
+        ])
+      }
+
+      // Blank separator row + Section 2: Detailed Orders by Payment Type
+      paymentTypeSheetRows.push([])
+      paymentTypeSheetRows.push(["PAYMENT TYPE WISE SALES DETAILS"])
+      paymentTypeSheetRows.push([
+        "Payment Type",
+        "Order #",
+        "Invoice #(s)",
+        "Order Date",
+        "Customer",
+        "Route",
+        "Sales Person",
+        "SO Status",
+        "DO Status",
+        "Order Total (LKR)",
+        "Paid via Type (LKR)",
+        "Total Paid (LKR)",
+        "Balance (LKR)",
+        "Receipt #(s)",
+      ])
+
+      sortedPaymentGroups.forEach((g) => {
+        g.rows.forEach((r) => {
+          paymentTypeSheetRows.push([
+            r.paymentTypeName,
+            r.orderNumber,
+            r.invoiceNumbers,
+            r.orderDate,
+            r.customerName,
+            r.routeName,
+            r.salesPerson,
+            r.soStatus,
+            r.doStatus,
+            Number(r.orderTotal.toFixed(2)),
+            Number(r.paidViaType.toFixed(2)),
+            Number(r.totalPaid.toFixed(2)),
+            Number(r.balance.toFixed(2)),
+            r.receiptNumbers,
+          ])
+        })
+      })
+
+      const wsPaymentTypeSales = XLSX.utils.aoa_to_sheet(paymentTypeSheetRows)
+      wsPaymentTypeSales["!cols"] = [
+        { wch: 24 }, // Payment Type
+        { wch: 16 }, // Order # / Orders Count
+        { wch: 20 }, // Invoice #(s) / Customers Count
+        { wch: 14 }, // Order Date / Receipts Count
+        { wch: 30 }, // Customer / Order Total Value
+        { wch: 20 }, // Route / Paid / Collected
+        { wch: 20 }, // Sales Person / Share %
+        { wch: 13 }, // SO Status
+        { wch: 14 }, // DO Status
+        { wch: 18 }, // Order Total (LKR)
+        { wch: 18 }, // Paid via Type (LKR)
+        { wch: 18 }, // Total Paid (LKR)
+        { wch: 16 }, // Balance (LKR)
+        { wch: 22 }, // Receipt #(s)
+      ]
+      XLSX.utils.book_append_sheet(wb, wsPaymentTypeSales, "Payment Type Wise Sales")
+
+      const selectedPaymentTypeName = searchPaymentTypeId === "UNPAID"
+        ? "Unpaid"
+        : searchPaymentTypeId !== "ALL"
+          ? (paymentTypes.find(pt => String(pt.id) === searchPaymentTypeId)?.paymentTypeName || `PT_${searchPaymentTypeId}`).replace(/[^a-zA-Z0-9_-]/g, "")
+          : null
+
       const activeFilters = [
         searchStatus !== "ALL" ? searchStatus : null,
         searchDeliveryOrderStatus !== "ALL" ? searchDeliveryOrderStatus : null,
         searchIsTaxInvoice !== "ALL" ? searchIsTaxInvoice : null,
+        selectedPaymentTypeName,
       ].filter(Boolean).join("_")
 
       XLSX.writeFile(wb, `SalesOrders_${activeFilters ? activeFilters + "_" : ""}${dateStr}.xlsx`)
@@ -2680,6 +2987,26 @@ export default function SalesPage() {
                 </SelectContent>
               </Select>
               <Select
+                value={searchPaymentTypeId}
+                onValueChange={(val) => {
+                  setSearchPaymentTypeId(val)
+                  setCurrentPage(1)
+                }}
+              >
+                <SelectTrigger className="h-8 text-xs w-[150px]">
+                  <SelectValue placeholder="Payment Type" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem className="text-xs" value="ALL">All Payment Types</SelectItem>
+                  {paymentTypes.map((pt) => (
+                    <SelectItem className="text-xs" key={pt.id} value={String(pt.id)}>
+                      {pt.paymentTypeName}
+                    </SelectItem>
+                  ))}
+                  <SelectItem className="text-xs" value="UNPAID">Unpaid / No Payment</SelectItem>
+                </SelectContent>
+              </Select>
+              <Select
                 value={searchStatus}
                 onValueChange={(val) => {
                   setSearchStatus(val)
@@ -2945,6 +3272,7 @@ export default function SalesPage() {
                                         <TableHead>Delivery Date</TableHead>
                                         <TableHead>Dispatch Date</TableHead>
                                         <TableHead className="text-right">Amount (LKR)</TableHead>
+                                        <TableHead>Payment Type</TableHead>
                                         <TableHead>SO Status</TableHead>
                                         <TableHead>DO Status</TableHead>
                                         <TableHead>Actions</TableHead>
@@ -2985,6 +3313,7 @@ export default function SalesPage() {
                                               {Number(order.totalAmount ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </span>
                                           </TableCell>
+                                          <TableCell className="py-2">{renderPaymentTypeBadges(order)}</TableCell>
                                           <TableCell className="py-2">{getStatusBadge(order.status)}</TableCell>
                                           <TableCell className="py-2">{getStatusBadge(order.deliveryOrderStatus ? order.deliveryOrderStatus : "Pending")}</TableCell>
                                           <TableCell className="py-2">{renderOrderActions(order)}</TableCell>
@@ -3042,6 +3371,7 @@ export default function SalesPage() {
                       <TableHead>Delivery Date</TableHead>
                       <TableHead>Dispatch Date</TableHead>
                       <TableHead className="text-right">Amount (LKR)</TableHead>
+                      <TableHead>Payment Type</TableHead>
                       <TableHead>SO Status</TableHead>
                       <TableHead>DO Status</TableHead>
                       <TableHead>Actions</TableHead>
@@ -3050,7 +3380,7 @@ export default function SalesPage() {
                   <TableBody>
                     {salesOrders.length === 0 ? (
                       <TableRow>
-                        <TableCell colSpan={9} className="text-center py-8">
+                        <TableCell colSpan={10} className="text-center py-8">
                           <div className="text-muted-foreground">
                             <p>No orders on this page</p>
                           </div>
@@ -3095,6 +3425,7 @@ export default function SalesPage() {
                           <TableCell className="text-right py-2">
                             <span className="font-medium text-green-700">{Number(order.totalAmount ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                           </TableCell>
+                          <TableCell className="py-2">{renderPaymentTypeBadges(order)}</TableCell>
                           <TableCell className="py-2">{getStatusBadge(order.status)}</TableCell>
                           {/* <TableCell>{getPaymentStatusBadge(order.paymentStatus ?? "Pending")}</TableCell> */}
                           <TableCell className="py-2">{getStatusBadge(order.deliveryOrderStatus ? order.deliveryOrderStatus : "Pending")}</TableCell>
@@ -3140,6 +3471,7 @@ export default function SalesPage() {
                   </div>
                   {viewOrder.poNumber && <div><b>PO Number:</b> {viewOrder.poNumber}</div>}
                   <div><b>Status:</b> {getStatusBadge(viewOrder.status)}</div>
+                  <div className="flex items-center gap-2"><b>Payment Type:</b> {renderPaymentTypeBadges(viewOrder)}</div>
                   {viewOrder.status === "Cancelled" && viewOrder.cancelReason && (
                     <div className="col-span-3 bg-red-50 p-3 rounded-lg border border-red-200">
                       <div className="text-xs font-semibold text-red-800">Cancellation Reason:</div>
