@@ -902,7 +902,7 @@ export default function InvoicesPage() {
         })
 
         // 5. Totals Section
-        yPos += 5
+        yPos += 4
         const totalLabelX = pageWidth - margin - 40
         const totalValueX = pageWidth - margin
 
@@ -916,13 +916,13 @@ export default function InvoicesPage() {
 
         // Tax Amount (shown when isTaxInvoice is true)
         if (invoice.isTaxInvoice) {
-            yPos += 6
+            yPos += 5
             const taxRateVal = Number(invoice.taxRate || 0)
             const taxLabel = taxRateVal > 0 ? `Tax (${taxRateVal}%)` : "Tax"
             doc.text(taxLabel, totalLabelX, yPos, { align: "right" })
             rightText(taxAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), yPos, totalValueX)
         }
-        yPos += 8
+        yPos += 6
 
         // Total
         doc.setFont("helvetica", "bold")
@@ -1223,8 +1223,8 @@ export default function InvoicesPage() {
                         </DropdownMenu>
 
                         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-                        <DialogTrigger asChild>
-                            {/* <Button
+                            <DialogTrigger asChild>
+                                {/* <Button
                                 onClick={() => {
                                     resetForm()
                                     // generateInvoiceNumber()
@@ -1233,229 +1233,229 @@ export default function InvoicesPage() {
                                 <Plus className="mr-2 h-4 w-4" />
                                 Create Invoice
                             </Button> */}
-                        </DialogTrigger>
-                        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-                            <DialogHeader>
-                                <DialogTitle>
-                                    {editingInvoice ? "Edit Invoice" : "Create New Invoice"}
-                                </DialogTitle>
-                                <DialogDescription>
-                                    {editingInvoice ? "Update invoice details" : "Create a new invoice for a customer"}
-                                </DialogDescription>
-                            </DialogHeader>
-                            <form onSubmit={handleSubmit} className="space-y-6">
-                                <div className="grid grid-cols-2 gap-4">
-                                    <div className="space-y-2">
-                                        <Label htmlFor="invoiceDate">Invoice Date *</Label>
-                                        <Popover>
-                                            <PopoverTrigger asChild>
-                                                <Button
-                                                    variant="outline"
-                                                    className={cn(
-                                                        "w-full justify-start text-left font-normal",
-                                                        !formData.invoiceDate && "text-muted-foreground border-red-300"
-                                                    )}
-                                                >
-                                                    <CalendarIcon className="mr-2 h-4 w-4" />
-                                                    {formData.invoiceDate ? (
-                                                        format(new Date(formData.invoiceDate), "PPP")
-                                                    ) : (
-                                                        <span>Pick a date</span>
-                                                    )}
-                                                </Button>
-                                            </PopoverTrigger>
-                                            <PopoverContent className="w-auto p-0">
-                                                <Calendar
-                                                    mode="single"
-                                                    selected={formData.invoiceDate ? new Date(formData.invoiceDate) : undefined}
-                                                    onSelect={(date) =>
-                                                        setFormData({
-                                                            ...formData,
-                                                            invoiceDate: date ? format(date, "yyyy-MM-dd") : "",
-                                                        })
-                                                    }
-                                                    initialFocus
-                                                />
-                                            </PopoverContent>
-                                        </Popover>
-                                    </div>
+                            </DialogTrigger>
+                            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+                                <DialogHeader>
+                                    <DialogTitle>
+                                        {editingInvoice ? "Edit Invoice" : "Create New Invoice"}
+                                    </DialogTitle>
+                                    <DialogDescription>
+                                        {editingInvoice ? "Update invoice details" : "Create a new invoice for a customer"}
+                                    </DialogDescription>
+                                </DialogHeader>
+                                <form onSubmit={handleSubmit} className="space-y-6">
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <div className="space-y-2">
+                                            <Label htmlFor="invoiceDate">Invoice Date *</Label>
+                                            <Popover>
+                                                <PopoverTrigger asChild>
+                                                    <Button
+                                                        variant="outline"
+                                                        className={cn(
+                                                            "w-full justify-start text-left font-normal",
+                                                            !formData.invoiceDate && "text-muted-foreground border-red-300"
+                                                        )}
+                                                    >
+                                                        <CalendarIcon className="mr-2 h-4 w-4" />
+                                                        {formData.invoiceDate ? (
+                                                            format(new Date(formData.invoiceDate), "PPP")
+                                                        ) : (
+                                                            <span>Pick a date</span>
+                                                        )}
+                                                    </Button>
+                                                </PopoverTrigger>
+                                                <PopoverContent className="w-auto p-0">
+                                                    <Calendar
+                                                        mode="single"
+                                                        selected={formData.invoiceDate ? new Date(formData.invoiceDate) : undefined}
+                                                        onSelect={(date) =>
+                                                            setFormData({
+                                                                ...formData,
+                                                                invoiceDate: date ? format(date, "yyyy-MM-dd") : "",
+                                                            })
+                                                        }
+                                                        initialFocus
+                                                    />
+                                                </PopoverContent>
+                                            </Popover>
+                                        </div>
 
-                                    <div className="space-y-2">
-                                        <Label htmlFor="customer">Customer *</Label>
-                                        <Select
-                                            value={formData.customerId?.toString() || ""}
-                                            onValueChange={(value) => setFormData({ ...formData, customerId: parseInt(value) })}
-                                        >
-                                            <SelectTrigger className={!formData.customerId ? "border-red-300" : ""}>
-                                                <SelectValue placeholder="Select customer" />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                {customers.map((customer) => (
-                                                    <SelectItem key={customer.id} value={customer.id.toString()}>
-                                                        {customer.name}
-                                                    </SelectItem>
-                                                ))}
-                                            </SelectContent>
-                                        </Select>
-                                    </div>
-                                    <div className="space-y-2">
-                                        <Label htmlFor="salesOrder">Sales Order (Optional)</Label>
-                                        <Select
-                                            value={formData.salesOrderId?.toString() || ""}
-                                            onValueChange={(value) =>
-                                                setFormData({
-                                                    ...formData,
-                                                    salesOrderId: value ? parseInt(value) : undefined
-                                                })
-                                            }
-                                        >
-                                            <SelectTrigger>
-                                                <SelectValue placeholder="Select sales order" />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                {/* <SelectItem value="">No Sales Order</SelectItem> */}
-                                                {/* {salesOrders.map((order) => (
+                                        <div className="space-y-2">
+                                            <Label htmlFor="customer">Customer *</Label>
+                                            <Select
+                                                value={formData.customerId?.toString() || ""}
+                                                onValueChange={(value) => setFormData({ ...formData, customerId: parseInt(value) })}
+                                            >
+                                                <SelectTrigger className={!formData.customerId ? "border-red-300" : ""}>
+                                                    <SelectValue placeholder="Select customer" />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {customers.map((customer) => (
+                                                        <SelectItem key={customer.id} value={customer.id.toString()}>
+                                                            {customer.name}
+                                                        </SelectItem>
+                                                    ))}
+                                                </SelectContent>
+                                            </Select>
+                                        </div>
+                                        <div className="space-y-2">
+                                            <Label htmlFor="salesOrder">Sales Order (Optional)</Label>
+                                            <Select
+                                                value={formData.salesOrderId?.toString() || ""}
+                                                onValueChange={(value) =>
+                                                    setFormData({
+                                                        ...formData,
+                                                        salesOrderId: value ? parseInt(value) : undefined
+                                                    })
+                                                }
+                                            >
+                                                <SelectTrigger>
+                                                    <SelectValue placeholder="Select sales order" />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {/* <SelectItem value="">No Sales Order</SelectItem> */}
+                                                    {/* {salesOrders.map((order) => (
                                                     <SelectItem key={order.id} value={order.id.toString()}>
                                                         {order.orderNumber}
                                                     </SelectItem>
                                                 ))} */}
-                                            </SelectContent>
-                                        </Select>
-                                    </div>
-                                    <div className="space-y-2">
-                                        <Label htmlFor="deliveryOrder">Delivery Order (Optional)</Label>
-                                        <Select
-                                            value={formData.deliveryOrderId?.toString() || ""}
-                                            onValueChange={(value) =>
-                                                setFormData({
-                                                    ...formData,
-                                                    deliveryOrderId: value ? parseInt(value) : undefined
-                                                })
-                                            }
-                                        >
-                                            <SelectTrigger>
-                                                <SelectValue placeholder="Select delivery order" />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                {/* <SelectItem value="">No Delivery Order</SelectItem> */}
-                                                {/* {deliveryOrders.map((order) => (
+                                                </SelectContent>
+                                            </Select>
+                                        </div>
+                                        <div className="space-y-2">
+                                            <Label htmlFor="deliveryOrder">Delivery Order (Optional)</Label>
+                                            <Select
+                                                value={formData.deliveryOrderId?.toString() || ""}
+                                                onValueChange={(value) =>
+                                                    setFormData({
+                                                        ...formData,
+                                                        deliveryOrderId: value ? parseInt(value) : undefined
+                                                    })
+                                                }
+                                            >
+                                                <SelectTrigger>
+                                                    <SelectValue placeholder="Select delivery order" />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {/* <SelectItem value="">No Delivery Order</SelectItem> */}
+                                                    {/* {deliveryOrders.map((order) => (
                                                     <SelectItem key={order.id} value={order.id.toString()}>
                                                         {order.orderNumber || `DO-${order.id}`}
                                                     </SelectItem>
                                                 ))} */}
-                                            </SelectContent>
-                                        </Select>
+                                                </SelectContent>
+                                            </Select>
+                                        </div>
                                     </div>
-                                </div>
 
-                                <div className="space-y-4">
-                                    <div className="flex justify-between items-center">
-                                        <Label>Items *</Label>
-                                        <Button type="button" variant="outline" onClick={addItem}>
-                                            <Plus className="mr-2 h-4 w-4" />
-                                            Add Item
+                                    <div className="space-y-4">
+                                        <div className="flex justify-between items-center">
+                                            <Label>Items *</Label>
+                                            <Button type="button" variant="outline" onClick={addItem}>
+                                                <Plus className="mr-2 h-4 w-4" />
+                                                Add Item
+                                            </Button>
+                                        </div>
+
+                                        {formData.items.length > 0 && (
+                                            <div className="border rounded-lg">
+                                                <Table>
+                                                    <TableHeader>
+                                                        <TableRow>
+                                                            <TableHead>Item</TableHead>
+                                                            <TableHead>Quantity (Box)</TableHead>
+                                                            <TableHead>Price (LKR)</TableHead>
+                                                            <TableHead>Total (LKR)</TableHead>
+                                                            <TableHead>Actions</TableHead>
+                                                        </TableRow>
+                                                    </TableHeader>
+                                                    <TableBody>
+                                                        {formData.items.map((item, index) => (
+                                                            <TableRow key={index}>
+                                                                <TableCell>
+                                                                    <Select
+                                                                        value={item.itemId.toString()}
+                                                                        onValueChange={(value) => updateItem(index, "itemId", parseInt(value))}
+                                                                    >
+                                                                        <SelectTrigger className="w-[200px]">
+                                                                            <SelectValue placeholder="Select item" />
+                                                                        </SelectTrigger>
+                                                                        <SelectContent>
+                                                                            {items.map((availableItem) => (
+                                                                                <SelectItem key={availableItem.id} value={availableItem.id.toString()}>
+                                                                                    {availableItem.name}
+                                                                                </SelectItem>
+                                                                            ))}
+                                                                        </SelectContent>
+                                                                    </Select>
+                                                                </TableCell>
+                                                                <TableCell>
+                                                                    <Input
+                                                                        type="number"
+                                                                        value={item.qty}
+                                                                        onChange={(e) => updateItem(index, "qty", parseFloat(e.target.value) || 0)}
+                                                                        className="w-24"
+                                                                    />
+                                                                </TableCell>
+                                                                <TableCell>
+                                                                    <Input
+                                                                        type="number"
+                                                                        step="0.01"
+                                                                        value={item.price}
+                                                                        onChange={(e) => updateItem(index, "price", parseFloat(e.target.value) || 0)}
+                                                                        className="w-28"
+                                                                    />
+                                                                </TableCell>
+                                                                <TableCell>
+                                                                    <span className="font-medium">
+                                                                        LKR {(item.qty * item.price).toFixed(2)}
+                                                                    </span>
+                                                                </TableCell>
+                                                                <TableCell>
+                                                                    <Button
+                                                                        type="button"
+                                                                        variant="outline"
+                                                                        size="sm"
+                                                                        onClick={() => removeItem(index)}
+                                                                    >
+                                                                        <Trash2 className="h-4 w-4" />
+                                                                    </Button>
+                                                                </TableCell>
+                                                            </TableRow>
+                                                        ))}
+                                                        <TableRow>
+                                                            <TableCell colSpan={4} className="text-right font-semibold">
+                                                                Total Amount:
+                                                            </TableCell>
+                                                            <TableCell className="font-bold">
+                                                                LKR {getTotalAmount().toFixed(2)}
+                                                            </TableCell>
+                                                            <TableCell></TableCell>
+                                                        </TableRow>
+                                                    </TableBody>
+                                                </Table>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <div className="flex justify-end space-x-2">
+                                        <Button
+                                            type="button"
+                                            variant="outline"
+                                            onClick={() => {
+                                                setIsDialogOpen(false)
+                                                resetForm()
+                                            }}
+                                        >
+                                            Cancel
+                                        </Button>
+                                        <Button type="submit" disabled={isSubmitting}>
+                                            {isSubmitting ? "Saving..." : editingInvoice ? "Update" : "Create"}
                                         </Button>
                                     </div>
-
-                                    {formData.items.length > 0 && (
-                                        <div className="border rounded-lg">
-                                            <Table>
-                                                <TableHeader>
-                                                    <TableRow>
-                                                        <TableHead>Item</TableHead>
-                                                        <TableHead>Quantity (Box)</TableHead>
-                                                        <TableHead>Price (LKR)</TableHead>
-                                                        <TableHead>Total (LKR)</TableHead>
-                                                        <TableHead>Actions</TableHead>
-                                                    </TableRow>
-                                                </TableHeader>
-                                                <TableBody>
-                                                    {formData.items.map((item, index) => (
-                                                        <TableRow key={index}>
-                                                            <TableCell>
-                                                                <Select
-                                                                    value={item.itemId.toString()}
-                                                                    onValueChange={(value) => updateItem(index, "itemId", parseInt(value))}
-                                                                >
-                                                                    <SelectTrigger className="w-[200px]">
-                                                                        <SelectValue placeholder="Select item" />
-                                                                    </SelectTrigger>
-                                                                    <SelectContent>
-                                                                        {items.map((availableItem) => (
-                                                                            <SelectItem key={availableItem.id} value={availableItem.id.toString()}>
-                                                                                {availableItem.name}
-                                                                            </SelectItem>
-                                                                        ))}
-                                                                    </SelectContent>
-                                                                </Select>
-                                                            </TableCell>
-                                                            <TableCell>
-                                                                <Input
-                                                                    type="number"
-                                                                    value={item.qty}
-                                                                    onChange={(e) => updateItem(index, "qty", parseFloat(e.target.value) || 0)}
-                                                                    className="w-24"
-                                                                />
-                                                            </TableCell>
-                                                            <TableCell>
-                                                                <Input
-                                                                    type="number"
-                                                                    step="0.01"
-                                                                    value={item.price}
-                                                                    onChange={(e) => updateItem(index, "price", parseFloat(e.target.value) || 0)}
-                                                                    className="w-28"
-                                                                />
-                                                            </TableCell>
-                                                            <TableCell>
-                                                                <span className="font-medium">
-                                                                    LKR {(item.qty * item.price).toFixed(2)}
-                                                                </span>
-                                                            </TableCell>
-                                                            <TableCell>
-                                                                <Button
-                                                                    type="button"
-                                                                    variant="outline"
-                                                                    size="sm"
-                                                                    onClick={() => removeItem(index)}
-                                                                >
-                                                                    <Trash2 className="h-4 w-4" />
-                                                                </Button>
-                                                            </TableCell>
-                                                        </TableRow>
-                                                    ))}
-                                                    <TableRow>
-                                                        <TableCell colSpan={4} className="text-right font-semibold">
-                                                            Total Amount:
-                                                        </TableCell>
-                                                        <TableCell className="font-bold">
-                                                            LKR {getTotalAmount().toFixed(2)}
-                                                        </TableCell>
-                                                        <TableCell></TableCell>
-                                                    </TableRow>
-                                                </TableBody>
-                                            </Table>
-                                        </div>
-                                    )}
-                                </div>
-
-                                <div className="flex justify-end space-x-2">
-                                    <Button
-                                        type="button"
-                                        variant="outline"
-                                        onClick={() => {
-                                            setIsDialogOpen(false)
-                                            resetForm()
-                                        }}
-                                    >
-                                        Cancel
-                                    </Button>
-                                    <Button type="submit" disabled={isSubmitting}>
-                                        {isSubmitting ? "Saving..." : editingInvoice ? "Update" : "Create"}
-                                    </Button>
-                                </div>
-                            </form>
-                        </DialogContent>
-                    </Dialog>
+                                </form>
+                            </DialogContent>
+                        </Dialog>
                     </div>
                 </div>
 
