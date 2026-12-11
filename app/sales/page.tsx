@@ -997,7 +997,10 @@ export default function SalesPage() {
     // Calculate totalAmount and taxAmount using helper function
     let totalAmount = 0;
     let totalTaxAmount = 0;
-    const taxRateValue = currentLocation ? parseFloat(currentLocation.taxRate) / 100 : 0.18;
+    const effectiveTaxRatePct = currentLocation && parseFloat(currentLocation.taxRate) > 0
+      ? parseFloat(currentLocation.taxRate)
+      : 18;
+    const taxRateValue = effectiveTaxRatePct / 100;
 
     const itemsWithTax = newOrder.items.map(item => {
       const selectedItem = availableItems.find(ai => ai.item.id === item.itemId)
@@ -1055,7 +1058,7 @@ export default function SalesPage() {
           items: itemsWithTax,
           totalWeight: 0,
           isTaxInvoice: newOrder.isTaxInvoice,
-          taxRate: currentLocation ? Number(currentLocation.taxRate) : 0,
+          taxRate: newOrder.isTaxInvoice ? effectiveTaxRatePct : 0,
           taxAmount: Number(totalTaxAmount),
           subTotal: Number(totalAmount),
           totalAmount: Number(totalAmount + totalTaxAmount),
@@ -1083,7 +1086,10 @@ export default function SalesPage() {
     let totalWeight = 0;
     let totalAmount = 0;
     let totalTaxAmount = 0;
-    const taxRate = editOrder.taxRate ? Number(editOrder.taxRate.toString()) / 100 : 0.18;
+    const effectiveTaxRatePct = editOrder.taxRate && Number(editOrder.taxRate.toString()) > 0
+      ? Number(editOrder.taxRate.toString())
+      : (currentLocation && parseFloat(currentLocation.taxRate) > 0 ? parseFloat(currentLocation.taxRate) : 18);
+    const taxRate = effectiveTaxRatePct / 100;
 
     const updatedItems = editOrder.items.map(item => {
       const unitWeight = item?.item?.weight || item?.Item?.weight || 1;
@@ -1140,7 +1146,7 @@ export default function SalesPage() {
           items: updatedItems,
           totalWeight,
           isTaxInvoice: editOrder.isTaxInvoice || false,
-          taxRate: editOrder.taxRate ? Number(editOrder.taxRate.toString()) : 0,
+          taxRate: editOrder.isTaxInvoice ? effectiveTaxRatePct : 0,
           taxAmount: Number(totalTaxAmount),
           subTotal: Number(totalAmount),
           totalAmount: Number(totalAmount + totalTaxAmount),
