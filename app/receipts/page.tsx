@@ -252,258 +252,257 @@ export default function ReceiptsPage() {
 
     return (
         <ERPLayout>
-            <div className="space-y-4">
+            <div className="space-y-2.5">
                 {/* Header with Create Button */}
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h1 className="text-3xl font-bold tracking-tight">Receipts</h1>
-                        <p className="text-gray-600">Manage customer receipt payments</p>
+                        <h1 className="text-xl font-bold leading-tight">Receipts</h1>
+                        <p className="text-xs text-muted-foreground">Manage customer receipt payments</p>
                     </div>
-                    <Button onClick={() => setIsFormOpen(true)} className="gap-2">
-                        <Plus className="h-4 w-4" />
+                    <Button size="sm" onClick={() => setIsFormOpen(true)} className="h-8 text-xs gap-1.5">
+                        <Plus className="h-3.5 w-3.5" />
                         Create Receipt
                     </Button>
                 </div>
 
-                {/* Summary Cards */}
-                <div className="grid gap-4 md:grid-cols-4">
-                    <Card className="h-24 flex flex-col justify-center">
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Total Receipts</CardTitle>
-                            <ReceiptIcon className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">{summaryData.totalCount}</div>
-                            <p className="text-xs text-muted-foreground">
-                                LKR {summaryData.totalAmount.toLocaleString('en-US', {
-                                    minimumFractionDigits: 2,
-                                    maximumFractionDigits: 2
-                                })}
-                            </p>
+                {/* Summary Cards - Compact */}
+                <div className="grid gap-2.5 grid-cols-2 md:grid-cols-4">
+                    <Card className="border-l-4 border-l-slate-600">
+                        <CardContent className="px-3 py-2">
+                            <div className="flex items-center justify-between">
+                                <span className="text-[11px] font-medium text-muted-foreground">Total Receipts</span>
+                                <ReceiptIcon className="h-3.5 w-3.5 text-slate-500" />
+                            </div>
+                            <div className="flex items-baseline justify-between gap-2 mt-1">
+                                <span className="text-lg font-bold leading-none tabular-nums">{summaryData.totalCount}</span>
+                                <span className="text-[11px] font-medium text-muted-foreground tabular-nums truncate">
+                                    LKR {summaryData.totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                </span>
+                            </div>
                         </CardContent>
                     </Card>
 
-                    <Card className="h-24 flex flex-col justify-center">
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Cash Receipts</CardTitle>
-                            <Banknote className="h-4 w-4 text-green-500" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">
-                                {summaryData.cashCount}
+                    <Card className="border-l-4 border-l-green-500">
+                        <CardContent className="px-3 py-2">
+                            <div className="flex items-center justify-between">
+                                <span className="text-[11px] font-medium text-muted-foreground">Cash Receipts</span>
+                                <Banknote className="h-3.5 w-3.5 text-green-500" />
                             </div>
-                            <p className="text-xs text-muted-foreground">
-                                LKR {summaryData.cashAmount.toLocaleString('en-US', {
-                                    minimumFractionDigits: 2,
-                                    maximumFractionDigits: 2
-                                })}
-                            </p>
+                            <div className="flex items-baseline justify-between gap-2 mt-1">
+                                <span className="text-lg font-bold leading-none tabular-nums">{summaryData.cashCount}</span>
+                                <span className="text-[11px] font-medium text-muted-foreground tabular-nums truncate">
+                                    LKR {summaryData.cashAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                </span>
+                            </div>
                         </CardContent>
                     </Card>
 
-                    <Card className="h-24 flex flex-col justify-center">
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Cheque Receipts</CardTitle>
-                            <CreditCard className="h-4 w-4 text-blue-500" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">
-                                {summaryData.chequeCount}
+                    <Card className="border-l-4 border-l-blue-500">
+                        <CardContent className="px-3 py-2">
+                            <div className="flex items-center justify-between">
+                                <span className="text-[11px] font-medium text-muted-foreground">Cheque Receipts</span>
+                                <CreditCard className="h-3.5 w-3.5 text-blue-500" />
                             </div>
-                            <p className="text-xs text-muted-foreground">
-                                LKR {summaryData.chequeAmount.toLocaleString('en-US', {
-                                    minimumFractionDigits: 2,
-                                    maximumFractionDigits: 2
-                                })}
-                            </p>
+                            <div className="flex items-baseline justify-between gap-2 mt-1">
+                                <span className="text-lg font-bold leading-none tabular-nums">{summaryData.chequeCount}</span>
+                                <span className="text-[11px] font-medium text-muted-foreground tabular-nums truncate">
+                                    LKR {summaryData.chequeAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                </span>
+                            </div>
                         </CardContent>
                     </Card>
 
-                    <Card className="h-24 flex flex-col justify-center">
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Bank & Other</CardTitle>
-                            <Landmark className="h-4 w-4 text-purple-500" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">
-                                {summaryData.bankOtherCount}
+                    <Card className="border-l-4 border-l-purple-500">
+                        <CardContent className="px-3 py-2">
+                            <div className="flex items-center justify-between">
+                                <span className="text-[11px] font-medium text-muted-foreground">Bank & Other</span>
+                                <Landmark className="h-3.5 w-3.5 text-purple-500" />
                             </div>
-                            <p className="text-xs text-muted-foreground">
-                                LKR {summaryData.bankOtherAmount.toLocaleString('en-US', {
-                                    minimumFractionDigits: 2,
-                                    maximumFractionDigits: 2
-                                })}
-                            </p>
+                            <div className="flex items-baseline justify-between gap-2 mt-1">
+                                <span className="text-lg font-bold leading-none tabular-nums">{summaryData.bankOtherCount}</span>
+                                <span className="text-[11px] font-medium text-muted-foreground tabular-nums truncate">
+                                    LKR {summaryData.bankOtherAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                </span>
+                            </div>
                         </CardContent>
                     </Card>
                 </div>
 
-                {/* Filters Card */}
+                {/* Filters & Receipts Table Card */}
                 <Card>
-                    {/* <CardHeader>
-                         <CardTitle className="text-lg">Filters</CardTitle> 
-                    </CardHeader> */}
-                    <CardContent className="p-4">
-                        <div className="grid grid-cols-1 gap-4 md:grid-cols-4 lg:grid-cols-5">
-                            {/* Search */}
-                            <div>
-                                <Label htmlFor="search" className="text-xs">Search</Label>
+                    <CardHeader className="p-2 bg-slate-50/70 border-b border-slate-200/80">
+                        <div className="flex flex-wrap items-center gap-1.5 w-full text-[11px]">
+                            <div className="relative">
+                                <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-3 w-3 text-gray-400" />
                                 <Input
                                     id="search"
-                                    placeholder="Receipt # or Customer"
+                                    placeholder="Search receipt # or customer..."
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
-                                    className="mt-1"
+                                    className="pl-7 h-7 text-[11px] w-48 sm:w-56 bg-white"
                                 />
                             </div>
 
-                            {/* Searchable Customer Filter */}
-                            <div>
-                                <Label htmlFor="customer-filter" className="text-xs">Customer</Label>
-                                <CustomerSelect
-                                    customers={allCustomers}
-                                    value={customerFilter === "all" ? 0 : Number(customerFilter)}
-                                    onValueChange={(id) => setCustomerFilter(id === 0 ? "all" : String(id))}
-                                    placeholder="All Customers"
-                                    className="mt-1"
-                                />
-                            </div>
+                            <CustomerSelect
+                                customers={allCustomers}
+                                value={customerFilter === "all" ? 0 : Number(customerFilter)}
+                                onValueChange={(id) => setCustomerFilter(id === 0 ? "all" : String(id))}
+                                placeholder="All Customers"
+                                className="h-7 text-[11px] font-normal w-[190px] sm:w-[210px] bg-white"
+                            />
 
-                            {/* Date From */}
-                            <div>
-                                <Label htmlFor="date-from" className="text-xs">From Date</Label>
-                                <Popover>
-                                    <PopoverTrigger asChild>
-                                        <Button
-                                            id="date-from"
-                                            variant="outline"
-                                            className="w-full mt-1 justify-start text-left font-normal"
-                                        >
-                                            <CalendarIcon className="mr-2 h-4 w-4" />
-                                            {dateFromFilter ? format(new Date(dateFromFilter), "dd-MMM-yyyy") : "Pick date"}
-                                        </Button>
-                                    </PopoverTrigger>
-                                    <PopoverContent align="start" className="w-auto p-0">
-                                        <Calendar
-                                            mode="single"
-                                            selected={dateFromFilter ? new Date(dateFromFilter) : undefined}
-                                            onSelect={(date) => setDateFromFilter(date ? format(date, "yyyy-MM-dd") : "")}
-                                        />
-                                    </PopoverContent>
-                                </Popover>
-                            </div>
+                            <Popover>
+                                <PopoverTrigger asChild>
+                                    <Button
+                                        id="date-from"
+                                        variant="outline"
+                                        size="sm"
+                                        className={cn(
+                                            "h-7 px-2 justify-start text-left font-normal text-[11px] min-w-[120px] gap-1 bg-white",
+                                            !dateFromFilter && "text-muted-foreground"
+                                        )}
+                                    >
+                                        <CalendarIcon className="h-3 w-3 text-slate-500 shrink-0" />
+                                        <span>{dateFromFilter ? format(new Date(dateFromFilter), "dd MMM yyyy") : "From Date"}</span>
+                                    </Button>
+                                </PopoverTrigger>
+                                <PopoverContent align="start" className="w-auto p-0">
+                                    <Calendar
+                                        mode="single"
+                                        selected={dateFromFilter ? new Date(dateFromFilter) : undefined}
+                                        onSelect={(date) => setDateFromFilter(date ? format(date, "yyyy-MM-dd") : "")}
+                                    />
+                                </PopoverContent>
+                            </Popover>
 
-                            {/* Date To */}
-                            <div>
-                                <Label htmlFor="date-to" className="text-xs">To Date</Label>
-                                <Popover>
-                                    <PopoverTrigger asChild>
-                                        <Button
-                                            id="date-to"
-                                            variant="outline"
-                                            className="w-full mt-1 justify-start text-left font-normal"
-                                        >
-                                            <CalendarIcon className="mr-2 h-4 w-4" />
-                                            {dateToFilter ? format(new Date(dateToFilter), "dd-MMM-yyyy") : "Pick date"}
-                                        </Button>
-                                    </PopoverTrigger>
-                                    <PopoverContent align="start" className="w-auto p-0">
-                                        <Calendar
-                                            mode="single"
-                                            selected={dateToFilter ? new Date(dateToFilter) : undefined}
-                                            onSelect={(date) => setDateToFilter(date ? format(date, "yyyy-MM-dd") : "")}
-                                        />
-                                    </PopoverContent>
-                                </Popover>
-                            </div>
+                            <Popover>
+                                <PopoverTrigger asChild>
+                                    <Button
+                                        id="date-to"
+                                        variant="outline"
+                                        size="sm"
+                                        className={cn(
+                                            "h-7 px-2 justify-start text-left font-normal text-[11px] min-w-[120px] gap-1 bg-white",
+                                            !dateToFilter && "text-muted-foreground"
+                                        )}
+                                    >
+                                        <CalendarIcon className="h-3 w-3 text-slate-500 shrink-0" />
+                                        <span>{dateToFilter ? format(new Date(dateToFilter), "dd MMM yyyy") : "To Date"}</span>
+                                    </Button>
+                                </PopoverTrigger>
+                                <PopoverContent align="start" className="w-auto p-0">
+                                    <Calendar
+                                        mode="single"
+                                        selected={dateToFilter ? new Date(dateToFilter) : undefined}
+                                        onSelect={(date) => setDateToFilter(date ? format(date, "yyyy-MM-dd") : "")}
+                                    />
+                                </PopoverContent>
+                            </Popover>
 
-                            {/* Clear Filters Button */}
-                            <div className="flex items-end">
+                            {(searchTerm || customerFilter !== "all" || dateFromFilter || dateToFilter) && (
                                 <Button
-                                    variant="outline"
+                                    variant="ghost"
                                     size="sm"
                                     onClick={clearFilters}
-                                    className="w-full gap-1"
+                                    className="h-7 px-2 text-[11px] text-slate-500 hover:text-red-600 ml-auto flex items-center gap-1"
                                 >
-                                    <X className="h-4 w-4" />
+                                    <X className="h-3 w-3" />
                                     Clear
                                 </Button>
-                            </div>
+                            )}
                         </div>
+                    </CardHeader>
 
+                    <CardContent className="p-0">
                         {paginatedReceipts.length === 0 ? (
-                            <div className="text-center py-8 text-gray-500">
+                            <div className="text-center py-6 text-xs text-muted-foreground">
                                 No receipts found
                             </div>
                         ) : (
-                            <div className="border rounded-lg overflow-hidden mt-6">
-                                <Table className="text-xs">
-                                    <TableHeader>
-                                        <TableRow className="bg-gray-100">
-                                            <TableHead>Receipt #</TableHead>
-                                            <TableHead>Date</TableHead>
-                                            <TableHead>Customer</TableHead>
-                                            <TableHead>Invoices</TableHead>
-                                            <TableHead className="text-right">Total Paid</TableHead>
-                                            <TableHead className="text-center">Actions</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {paginatedReceipts.map((receipt) => (
-                                            <TableRow key={receipt.id}>
-                                                <TableCell className="py-2 font-medium">{receipt.receiptNo}</TableCell>
-                                                <TableCell className="py-2">{format(new Date(receipt.receiptDate), "dd-MMM-yyyy")}</TableCell>
-                                                <TableCell className="py-2">{receipt.customer?.name || "-"}</TableCell>
-                                                <TableCell className="py-2">
-                                                    <Badge variant="outline" className="font-mono">
-                                                        {receipt.receiptInvoices?.length || 0}
-                                                    </Badge>
-                                                </TableCell>
-                                                <TableCell className="py-2 text-right font-semibold">
-                                                    {receipt.totalPaid.toLocaleString("en-US", {
-                                                        minimumFractionDigits: 2,
-                                                        maximumFractionDigits: 2
-                                                    })}
-                                                </TableCell>
-                                                <TableCell className="py-2 text-center">
-                                                    <div className="flex items-center justify-center gap-2">
-                                                        <Button
-                                                            variant="outline"
-                                                            size="sm"
-                                                            onClick={() => setViewingReceipt(receipt)}
-                                                            title="View Receipt"
-                                                            className="h-8 w-8 text-blue-600"
-                                                        >
-                                                            <Eye className="h-4 w-4" />
-                                                        </Button>
-
-                                                        <Button
-                                                            variant="outline"
-                                                            size="sm"
-                                                            onClick={() => handlePrintReceipt(receipt)}
-                                                            className="text-green-600 h-8 w-8"
-                                                            title="Print Receipt PDF"
-                                                        >
-                                                            <Printer className="h-4 w-4" />
-                                                        </Button>
-                                                    </div>
-                                                </TableCell>
+                            <>
+                                <div className="overflow-x-auto">
+                                    <Table className="text-[11px]">
+                                        <TableHeader>
+                                            <TableRow className="bg-slate-100/90 h-7 hover:bg-slate-100/90">
+                                                <TableHead className="py-1 px-2.5 h-7">Receipt #</TableHead>
+                                                <TableHead className="py-1 px-2.5 h-7">Date</TableHead>
+                                                <TableHead className="py-1 px-2.5 h-7">Customer</TableHead>
+                                                <TableHead className="py-1 px-2.5 h-7 text-center">Invoices</TableHead>
+                                                <TableHead className="py-1 px-2.5 h-7 text-right">Total Paid (LKR)</TableHead>
+                                                <TableHead className="py-1 px-2.5 h-7 text-center">Actions</TableHead>
                                             </TableRow>
-                                        ))}
-                                    </TableBody>
-                                </Table>
-                                <div className="flex items-center justify-between text-xs text-muted-foreground py-2 border-t">
-                                    Showing {paginatedReceipts.length > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0}-
-                                    {Math.min(currentPage * itemsPerPage, filteredReceipts.length)} of {filteredReceipts.length}
+                                        </TableHeader>
+                                        <TableBody>
+                                            {paginatedReceipts.map((receipt) => (
+                                                <TableRow key={receipt.id} className="hover:bg-slate-50/90 transition">
+                                                    <TableCell className="py-1.5 px-2.5 font-semibold text-blue-700 whitespace-nowrap">
+                                                        {receipt.receiptNo}
+                                                    </TableCell>
+                                                    <TableCell className="py-1.5 px-2.5 whitespace-nowrap">
+                                                        {format(new Date(receipt.receiptDate), "dd-MMM-yyyy")}
+                                                    </TableCell>
+                                                    <TableCell className="py-1.5 px-2.5 font-medium text-slate-900">
+                                                        {receipt.customer?.name || "-"}
+                                                    </TableCell>
+                                                    <TableCell className="py-1.5 px-2.5 text-center">
+                                                        <Badge variant="outline" className="font-mono text-[10px] px-1.5 py-0 h-5">
+                                                            {receipt.receiptInvoices?.length || 0}
+                                                        </Badge>
+                                                    </TableCell>
+                                                    <TableCell className="py-1.5 px-2.5 text-right font-semibold text-green-700 tabular-nums whitespace-nowrap">
+                                                        {receipt.totalPaid.toLocaleString("en-US", {
+                                                            minimumFractionDigits: 2,
+                                                            maximumFractionDigits: 2
+                                                        })}
+                                                    </TableCell>
+                                                    <TableCell className="py-1.5 px-2.5 text-center">
+                                                        <div className="flex items-center justify-center gap-1">
+                                                            <Button
+                                                                variant="outline"
+                                                                size="sm"
+                                                                onClick={() => setViewingReceipt(receipt)}
+                                                                title="View Receipt"
+                                                                className="h-6 w-6 p-0 text-blue-600"
+                                                            >
+                                                                <Eye className="h-3.5 w-3.5" />
+                                                            </Button>
+
+                                                            <Button
+                                                                variant="outline"
+                                                                size="sm"
+                                                                onClick={() => handlePrintReceipt(receipt)}
+                                                                className="h-6 w-6 p-0 text-green-600"
+                                                                title="Print Receipt PDF"
+                                                            >
+                                                                <Printer className="h-3.5 w-3.5" />
+                                                            </Button>
+                                                        </div>
+                                                    </TableCell>
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
                                 </div>
-                            </div>
+                                <div className="flex items-center justify-between text-[11px] text-muted-foreground px-3 py-1.5 border-t bg-slate-50/40">
+                                    <span>
+                                        Showing {paginatedReceipts.length > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0}-
+                                        {Math.min(currentPage * itemsPerPage, filteredReceipts.length)} of {filteredReceipts.length} receipts
+                                    </span>
+                                    {(searchTerm || customerFilter !== "all" || dateFromFilter || dateToFilter) && (
+                                        <span className="flex items-center text-blue-600 font-medium">
+                                            <Search className="mr-1 h-3 w-3" />
+                                            Filters active
+                                        </span>
+                                    )}
+                                </div>
+                            </>
                         )}
 
-                        {/* Pagination */}
+                        {/* Compact Pagination */}
                         {totalPages > 1 && (
-                            <div className="flex items-center justify-between mt-4">
-                                <div className="flex items-center gap-2">
-                                    <Label htmlFor="items-per-page" className="text-sm">Items per page:</Label>
+                            <div className="flex items-center justify-between px-3 py-2 border-t text-xs">
+                                <div className="flex items-center gap-1.5">
+                                    <span className="text-[11px] text-muted-foreground">Show</span>
                                     <Select
                                         value={itemsPerPage.toString()}
                                         onValueChange={(value) => {
@@ -511,33 +510,36 @@ export default function ReceiptsPage() {
                                             setCurrentPage(1)
                                         }}
                                     >
-                                        <SelectTrigger id="items-per-page" className="w-20">
+                                        <SelectTrigger id="items-per-page" className="w-16 h-7 text-xs">
                                             <SelectValue />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="5">5</SelectItem>
-                                            <SelectItem value="10">10</SelectItem>
-                                            <SelectItem value="25">25</SelectItem>
-                                            <SelectItem value="50">50</SelectItem>
+                                            <SelectItem className="text-xs" value="5">5</SelectItem>
+                                            <SelectItem className="text-xs" value="10">10</SelectItem>
+                                            <SelectItem className="text-xs" value="25">25</SelectItem>
+                                            <SelectItem className="text-xs" value="50">50</SelectItem>
                                         </SelectContent>
                                     </Select>
+                                    <span className="text-[11px] text-muted-foreground">entries</span>
                                 </div>
 
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-1.5">
                                     <Button
                                         variant="outline"
                                         size="sm"
+                                        className="h-7 px-2 text-xs"
                                         onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
                                         disabled={currentPage === 1}
                                     >
                                         Previous
                                     </Button>
-                                    <span className="text-sm">
-                                        Page {currentPage} of {totalPages}
+                                    <span className="text-[11px] text-muted-foreground">
+                                        Page <b className="text-slate-900">{currentPage}</b> of {totalPages}
                                     </span>
                                     <Button
                                         variant="outline"
                                         size="sm"
+                                        className="h-7 px-2 text-xs"
                                         onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
                                         disabled={currentPage === totalPages}
                                     >
@@ -557,147 +559,171 @@ export default function ReceiptsPage() {
                 onSuccess={loadReceipts}
             />
 
-            {/* Receipt Details Dialog */}
+            {/* Receipt Details Dialog - Compact */}
             {viewingReceipt && (
                 <div
-                    className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+                    className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-3"
                     onClick={() => setViewingReceipt(null)}
                 >
-                    <Card className="w-full max-w-4xl max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
-                        <CardHeader className="flex flex-row items-center justify-between">
-                            <CardTitle>Receipt Details</CardTitle>
-                            <div className="flex items-center gap-2">
-                                <button
-                                    onClick={() => setViewingReceipt(null)}
-                                    className="text-gray-500 hover:text-gray-700"
-                                >
-                                    <X className="h-5 w-5" />
-                                </button>
+                    <Card className="w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-xl" onClick={e => e.stopPropagation()}>
+                        <CardHeader className="px-3.5 py-2.5 border-b flex flex-row items-center justify-between space-y-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                                <CardTitle className="text-base font-bold tracking-tight">
+                                    Receipt {viewingReceipt.receiptNo}
+                                </CardTitle>
+                                <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-5 bg-blue-50 text-blue-700 border-blue-200 font-medium">
+                                    {format(new Date(viewingReceipt.receiptDate), "dd MMM yyyy")}
+                                </Badge>
                             </div>
+                            <button
+                                onClick={() => setViewingReceipt(null)}
+                                className="rounded p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                                title="Close"
+                            >
+                                <X className="h-4 w-4" />
+                            </button>
                         </CardHeader>
-                        <CardContent className="space-y-6">
-                            {/* Receipt Header */}
-                            <div className="grid grid-cols-2 gap-4 pb-4 border-b">
+                        <CardContent className="p-3.5 space-y-2.5 text-xs">
+                            {/* Receipt Metadata Strip */}
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-1.5 bg-slate-50 border border-slate-200/80 px-2.5 py-2 rounded-md">
                                 <div>
-                                    <p className="text-xs text-gray-600">Receipt Number</p>
-                                    <p className="font-semibold">{viewingReceipt.receiptNo}</p>
+                                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Receipt No.</div>
+                                    <div className="text-xs font-semibold text-slate-900">{viewingReceipt.receiptNo}</div>
                                 </div>
                                 <div>
-                                    <p className="text-xs text-gray-600">Date</p>
-                                    <p className="font-semibold">{format(new Date(viewingReceipt.receiptDate), "dd-MMM-yyyy")}</p>
+                                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Date</div>
+                                    <div className="text-xs font-medium">{format(new Date(viewingReceipt.receiptDate), "dd MMM yyyy")}</div>
                                 </div>
                                 <div>
-                                    <p className="text-xs text-gray-600">Customer</p>
-                                    <p className="font-semibold">{viewingReceipt.customer?.name || "-"}</p>
+                                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Customer</div>
+                                    <div className="text-xs font-semibold text-slate-900 truncate">{viewingReceipt.customer?.name || "-"}</div>
                                 </div>
                                 <div>
-                                    <p className="text-xs text-gray-600">Created By</p>
-                                    <p className="font-semibold">{viewingReceipt.createdByUsername || "-"}</p>
+                                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Created By</div>
+                                    <div className="text-xs font-medium">{viewingReceipt.createdByUsername || "-"}</div>
                                 </div>
                             </div>
 
                             {/* Invoices */}
                             {viewingReceipt.invoices && viewingReceipt.invoices.length > 0 && (
                                 <div>
-                                    <h3 className="font-semibold mb-3">Invoices Paid in This Receipt</h3>
-                                    <div className="border rounded-lg overflow-hidden">
-                                        <Table>
-                                            <TableHeader>
-                                                <TableRow>
-                                                    <TableHead>Invoice #</TableHead>
-                                                    <TableHead className="text-right">Invoice Total</TableHead>
-                                                    <TableHead className="text-right">Amount Received</TableHead>
-                                                    <TableHead className="text-right">Balance Remaining</TableHead>
-                                                </TableRow>
-                                            </TableHeader>
-                                            <TableBody>
-                                                {viewingReceipt.invoices.map((inv, idx) => (
-                                                    <TableRow key={idx}>
-                                                        <TableCell className="font-medium">{inv.invoice?.invoiceNumber || `Invoice ${inv.invoiceId}`}</TableCell>
-                                                        <TableCell className="text-right">
-                                                            {inv.invoiceAmount.toLocaleString("en-US", { minimumFractionDigits: 2 })}
-                                                        </TableCell>
-                                                        <TableCell className="text-right font-semibold text-green-600">
-                                                            {inv.paidAmount.toLocaleString("en-US", { minimumFractionDigits: 2 })}
-                                                        </TableCell>
-                                                        <TableCell className="text-right text-orange-600">
-                                                            {inv.balanceAmount.toLocaleString("en-US", { minimumFractionDigits: 2 })}
-                                                        </TableCell>
+                                    <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                                        Invoices Paid ({viewingReceipt.invoices.length})
+                                    </div>
+                                    <div className="border rounded-md overflow-hidden">
+                                        <div className="max-h-[200px] overflow-y-auto">
+                                            <Table className="text-[11px]">
+                                                <TableHeader className="sticky top-0 z-10 bg-slate-100">
+                                                    <TableRow className="h-7 hover:bg-slate-100">
+                                                        <TableHead className="py-1 px-2 h-7">Invoice #</TableHead>
+                                                        <TableHead className="py-1 px-2 h-7 text-right">Invoice Total</TableHead>
+                                                        <TableHead className="py-1 px-2 h-7 text-right">Amount Received</TableHead>
+                                                        <TableHead className="py-1 px-2 h-7 text-right">Balance Remaining</TableHead>
                                                     </TableRow>
+                                                </TableHeader>
+                                                <TableBody>
+                                                    {viewingReceipt.invoices.map((inv, idx) => (
+                                                        <TableRow key={idx} className="hover:bg-slate-50/80">
+                                                            <TableCell className="py-1 px-2 font-medium text-blue-700">
+                                                                {inv.invoice?.invoiceNumber || `Invoice ${inv.invoiceId}`}
+                                                            </TableCell>
+                                                            <TableCell className="py-1 px-2 text-right tabular-nums">
+                                                                {inv.invoiceAmount.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                                                            </TableCell>
+                                                            <TableCell className="py-1 px-2 text-right font-semibold text-green-700 tabular-nums">
+                                                                {inv.paidAmount.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                                                            </TableCell>
+                                                            <TableCell className="py-1 px-2 text-right text-orange-600 tabular-nums">
+                                                                {inv.balanceAmount.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                                                            </TableCell>
+                                                        </TableRow>
+                                                    ))}
+                                                </TableBody>
+                                            </Table>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Payment Methods & Credit Note Set-offs Grid */}
+                            {((viewingReceipt.payments && viewingReceipt.payments.length > 0) ||
+                                (viewingReceipt.creditNoteSetOffs && viewingReceipt.creditNoteSetOffs.length > 0)) && (
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                                    {viewingReceipt.payments && viewingReceipt.payments.length > 0 && (
+                                        <div className={viewingReceipt.creditNoteSetOffs && viewingReceipt.creditNoteSetOffs.length > 0 ? "" : "md:col-span-2"}>
+                                            <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                                                Payment Methods ({viewingReceipt.payments.length})
+                                            </div>
+                                            <div className="space-y-1">
+                                                {viewingReceipt.payments.map((payment, idx) => (
+                                                    <div key={idx} className="flex justify-between items-center px-2.5 py-1.5 bg-slate-50 rounded-md border">
+                                                        <div className="min-w-0">
+                                                            <div className="font-medium text-xs text-slate-900">
+                                                                {payment.PaymentType?.paymentTypeName || `Payment Type ${payment.paymentTypeId}`}
+                                                            </div>
+                                                            <div className="flex flex-wrap gap-x-2 text-[10px] text-muted-foreground">
+                                                                {payment.referenceNo && <span>Ref: {payment.referenceNo}</span>}
+                                                                {payment.chequeNo && <span>Cheque #: {payment.chequeNo}</span>}
+                                                            </div>
+                                                        </div>
+                                                        <div className="font-semibold text-xs tabular-nums text-slate-900 whitespace-nowrap ml-2">
+                                                            LKR {payment.paymentAmount.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                                                        </div>
+                                                    </div>
                                                 ))}
-                                            </TableBody>
-                                        </Table>
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* Payment Methods */}
-                            {viewingReceipt.payments && viewingReceipt.payments.length > 0 && (
-                                <div>
-                                    <h3 className="font-semibold mb-3">Payment Methods</h3>
-                                    <div className="space-y-2">
-                                        {viewingReceipt.payments.map((payment, idx) => (
-                                            <div key={idx} className="flex justify-between items-start p-3 bg-gray-50 rounded border">
-                                                <div>
-                                                    <p className="text-sm font-medium">{payment.PaymentType?.paymentTypeName || `Payment Type ${payment.paymentTypeId}`}</p>
-                                                    {payment.referenceNo && <p className="text-xs text-gray-600 mt-1">Ref: {payment.referenceNo}</p>}
-                                                    {payment.chequeNo && <p className="text-xs text-gray-600 mt-1">Cheque #: {payment.chequeNo}</p>}
-                                                </div>
-                                                <div className="flex items-center gap-2">
-                                                    <p className="font-semibold">
-                                                        {payment.paymentAmount.toLocaleString("en-US", { minimumFractionDigits: 2 })}
-                                                    </p>
-                                                </div>
                                             </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
+                                        </div>
+                                    )}
 
-                            {/* Set-offs (Credit Notes) */}
-                            {viewingReceipt.creditNoteSetOffs && viewingReceipt.creditNoteSetOffs.length > 0 && (
-                                <div>
-                                    <h3 className="font-semibold mb-3">Credit Note Set-offs</h3>
-                                    <div className="space-y-2">
-                                        {viewingReceipt.creditNoteSetOffs.map((setoff, idx) => (
-                                            <div key={idx} className="flex justify-between items-start p-3 bg-purple-50 rounded border border-purple-200">
-                                                <div>
-                                                    <p className="text-sm font-medium">Credit Note #{setoff.creditNoteNumber || `CN ${setoff.creditNoteId}`}</p>
-                                                </div>
-                                                <p className="font-semibold text-purple-700">
-                                                    {Number(setoff.amount).toLocaleString("en-US", { minimumFractionDigits: 2 })}
-                                                </p>
+                                    {viewingReceipt.creditNoteSetOffs && viewingReceipt.creditNoteSetOffs.length > 0 && (
+                                        <div className={viewingReceipt.payments && viewingReceipt.payments.length > 0 ? "" : "md:col-span-2"}>
+                                            <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                                                Credit Note Set-offs ({viewingReceipt.creditNoteSetOffs.length})
                                             </div>
-                                        ))}
-                                    </div>
+                                            <div className="space-y-1">
+                                                {viewingReceipt.creditNoteSetOffs.map((setoff, idx) => (
+                                                    <div key={idx} className="flex justify-between items-center px-2.5 py-1.5 bg-purple-50/70 rounded-md border border-purple-200/80">
+                                                        <span className="font-medium text-xs text-purple-900">
+                                                            CN #{setoff.creditNoteNumber || `CN ${setoff.creditNoteId}`}
+                                                        </span>
+                                                        <span className="font-semibold text-xs text-purple-700 tabular-nums whitespace-nowrap ml-2">
+                                                            LKR {Number(setoff.amount).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                                                        </span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
                                 </div>
                             )}
 
                             {/* Settled Cheques */}
                             {viewingReceipt.settledCheques && viewingReceipt.settledCheques.length > 0 && (
                                 <div>
-                                    <h3 className="font-semibold mb-3">Settled Returned/Cancelled Cheques</h3>
-                                    <div className="border rounded-lg overflow-hidden">
-                                        <Table>
+                                    <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                                        Settled Returned / Cancelled Cheques ({viewingReceipt.settledCheques.length})
+                                    </div>
+                                    <div className="border rounded-md overflow-hidden">
+                                        <Table className="text-[11px]">
                                             <TableHeader>
-                                                <TableRow className="bg-gray-50/50">
-                                                    <TableHead>Cheque #</TableHead>
-                                                    <TableHead>Status</TableHead>
-                                                    <TableHead className="text-right">Settled Amount</TableHead>
+                                                <TableRow className="bg-slate-100 h-7">
+                                                    <TableHead className="py-1 px-2 h-7">Cheque #</TableHead>
+                                                    <TableHead className="py-1 px-2 h-7">Status</TableHead>
+                                                    <TableHead className="py-1 px-2 h-7 text-right">Settled Amount</TableHead>
                                                 </TableRow>
                                             </TableHeader>
                                             <TableBody>
                                                 {viewingReceipt.settledCheques.map((settlement, idx) => (
                                                     <TableRow key={idx}>
-                                                        <TableCell className="font-medium">
+                                                        <TableCell className="py-1 px-2 font-medium">
                                                             {settlement.cheque?.chequeNo || settlement.receiptPaymentId}
                                                         </TableCell>
-                                                        <TableCell>
-                                                            <Badge variant="outline" className="text-orange-600 border-orange-200 bg-orange-50">
+                                                        <TableCell className="py-1 px-2">
+                                                            <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-orange-600 border-orange-200 bg-orange-50">
                                                                 {settlement.cheque?.status || "N/A"}
                                                             </Badge>
                                                         </TableCell>
-                                                        <TableCell className="text-right font-semibold text-orange-600">
+                                                        <TableCell className="py-1 px-2 text-right font-semibold text-orange-600 tabular-nums">
                                                             {Number(settlement.amount).toLocaleString("en-US", { minimumFractionDigits: 2 })}
                                                         </TableCell>
                                                     </TableRow>
@@ -708,116 +734,84 @@ export default function ReceiptsPage() {
                                 </div>
                             )}
 
-                            {/* Set-offs (Customer Returns) */}
-                            {/* {viewingReceipt.totalReturnAmount && viewingReceipt.totalReturnAmount > 0 && (
-                                <div>
-                                    <h3 className="font-semibold mb-3">Customer Return Set-offs</h3>
-                                    <div className="flex justify-between items-start p-3 bg-orange-50 rounded border border-orange-200">
-                                        <div>
-                                            <p className="text-sm font-medium">Customer Return Applied</p>
+                            {/* Remarks + Settlement Breakdown Footer */}
+                            <div className="flex flex-col md:flex-row justify-between items-start gap-2.5">
+                                <div className="flex-1 w-full">
+                                    {viewingReceipt.remarks && (
+                                        <div className="bg-slate-50 border rounded-md px-2.5 py-2">
+                                            <div className="text-[10px] uppercase tracking-wide text-muted-foreground mb-0.5">Remarks</div>
+                                            <p className="text-xs text-slate-800">{viewingReceipt.remarks}</p>
                                         </div>
-                                        <p className="font-semibold text-orange-700">
-                                            {viewingReceipt.totalReturnAmount.toLocaleString("en-US", { minimumFractionDigits: 2 })}
-                                        </p>
-                                    </div>
-                                </div>
-                            )} */}
-
-                            {/* Summary */}
-                            <div className="bg-blue-50 p-4 rounded border border-blue-200 space-y-2">
-                                {/* <div className="flex justify-between items-center text-sm">
-                                    <span className="text-gray-600">Total Receipt Amount</span>
-                                    <span className="font-medium">
-                                        {(viewingReceipt.totalPaid).toLocaleString("en-US", { minimumFractionDigits: 2 })}
-                                    </span>
-                                </div> */}
-
-                                <div className="flex justify-between items-center text-sm pt-2 border-t border-blue-100">
-                                    <span className="text-gray-600 font-medium text-xs uppercase tracking-wider">Settlement Breakdown</span>
+                                    )}
                                 </div>
 
-                                <div className="flex justify-between items-center text-sm">
-                                    <span className="text-gray-600">Cash/Bank Payments</span>
-                                    <span>
-                                        {(viewingReceipt.totalPaid - (viewingReceipt.settledCheques?.reduce((sum, s) => sum + Number(s.amount), 0) || 0)).toLocaleString("en-US", { minimumFractionDigits: 2 })}
-                                    </span>
-                                </div>
-
-                                {viewingReceipt.settledCheques && viewingReceipt.settledCheques.length > 0 && (
-                                    <div className="flex justify-between items-center text-sm">
-                                        <span className="text-gray-600">Cheque Settlement</span>
-                                        <span className="text-orange-600">
-                                            {viewingReceipt.settledCheques.reduce((sum, s) => sum + Number(s.amount), 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                                <div className="w-full md:w-[280px] shrink-0 bg-blue-50/70 px-3 py-2 rounded-md border border-blue-200/80 space-y-1 text-xs tabular-nums">
+                                    <div className="text-[10px] font-semibold uppercase tracking-wider text-blue-800 pb-0.5 border-b border-blue-200/60">
+                                        Settlement Breakdown
+                                    </div>
+                                    <div className="flex justify-between items-center text-slate-700">
+                                        <span>Cash/Bank Payments</span>
+                                        <span className="font-semibold">
+                                            LKR {(viewingReceipt.totalPaid - (viewingReceipt.settledCheques?.reduce((sum, s) => sum + Number(s.amount), 0) || 0)).toLocaleString("en-US", { minimumFractionDigits: 2 })}
                                         </span>
                                     </div>
-                                )}
 
-                                {(Number(viewingReceipt.totalCreditNoteAmount) || 0) > 0 && (
-                                    <div className="flex justify-between items-center text-sm">
-                                        <span className="text-gray-600">Credit Note Set-off</span>
-                                        <span className="text-purple-600">
-                                            {Number(viewingReceipt.totalCreditNoteAmount).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                                    {viewingReceipt.settledCheques && viewingReceipt.settledCheques.length > 0 && (
+                                        <div className="flex justify-between items-center text-slate-700">
+                                            <span>Cheque Settlement</span>
+                                            <span className="font-semibold text-orange-600">
+                                                LKR {viewingReceipt.settledCheques.reduce((sum, s) => sum + Number(s.amount), 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                                            </span>
+                                        </div>
+                                    )}
+
+                                    {(Number(viewingReceipt.totalCreditNoteAmount) || 0) > 0 && (
+                                        <div className="flex justify-between items-center text-slate-700">
+                                            <span>Credit Note Set-off</span>
+                                            <span className="font-semibold text-purple-700">
+                                                LKR {Number(viewingReceipt.totalCreditNoteAmount).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                                            </span>
+                                        </div>
+                                    )}
+
+                                    {(Number(viewingReceipt.totalReturnAmount) || 0) > 0 && (
+                                        <div className="flex justify-between items-center text-slate-700">
+                                            <span>Return Set-off</span>
+                                            <span className="font-semibold text-red-600">
+                                                LKR {Number(viewingReceipt.totalReturnAmount).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                                            </span>
+                                        </div>
+                                    )}
+
+                                    <div className="flex justify-between items-center pt-1 border-t border-blue-200 font-bold text-sm">
+                                        <span>Total Settled</span>
+                                        <span className="text-blue-700">
+                                            LKR {(Number(viewingReceipt.totalPaid) + (Number(viewingReceipt.totalCreditNoteAmount) || 0) + (Number(viewingReceipt.totalReturnAmount) || 0)).toLocaleString("en-US", { minimumFractionDigits: 2 })}
                                         </span>
                                     </div>
-                                )}
-
-                                {(Number(viewingReceipt.totalReturnAmount) || 0) > 0 && (
-                                    <div className="flex justify-between items-center text-sm">
-                                        <span className="text-gray-600">Return Set-off</span>
-                                        <span className="text-red-600">
-                                            {Number(viewingReceipt.totalReturnAmount).toLocaleString("en-US", { minimumFractionDigits: 2 })}
-                                        </span>
-                                    </div>
-                                )}
-
-                                <div className="flex justify-between items-center pt-2 border-t border-blue-200">
-                                    <span className="font-bold">Total Settled</span>
-                                    <span className="text-lg font-bold text-blue-600">
-                                        {(Number(viewingReceipt.totalPaid) + (Number(viewingReceipt.totalCreditNoteAmount) || 0) + (Number(viewingReceipt.totalReturnAmount) || 0)).toLocaleString("en-US", { minimumFractionDigits: 2 })}
-                                    </span>
                                 </div>
                             </div>
 
-                            {/* Remarks */}
-                            {viewingReceipt.remarks && (
-                                <div>
-                                    <p className="text-xs text-gray-600">Remarks</p>
-                                    <p className="text-sm mt-1">{viewingReceipt.remarks}</p>
-                                </div>
-                            )}
-                            <div className="flex justify-between items-center pt-3 border-t gap-3">
+                            {/* Action Buttons */}
+                            <div className="flex justify-between items-center pt-2 border-t gap-2">
                                 <Button
                                     size="sm"
                                     variant="outline"
                                     onClick={() => handlePrintReceipt(viewingReceipt)}
-                                    className="text-purple-600"
+                                    className="h-7 px-2.5 text-xs text-purple-700 border-purple-200 hover:bg-purple-50"
                                 >
-                                    <Printer className="mr-2 h-4 w-4" />
+                                    <Printer className="mr-1.5 h-3.5 w-3.5" />
                                     Print PDF
                                 </Button>
 
-                                <div className="flex gap-2">
-                                    {/* {(!viewingInvoice.status || viewingInvoice.status === "Pending") && (
-                                        <Button
-                                            size="sm"
-                                            onClick={() => {
-                                                handleApproveReject(viewingInvoice.id!, "Approved")
-                                                setIsViewDialogOpen(false)
-                                            }}
-                                            className="bg-green-600 hover:bg-green-700"
-                                        >
-                                            <CheckCircle className="mr-2 h-4 w-4" />
-                                            Approve
-                                        </Button>
-                                    )} */}
-                                    <Button
-                                        size="sm"
-                                        variant="outline"
-                                        onClick={() => setViewingReceipt(null)}
-                                    >
-                                        Close
-                                    </Button>
-                                </div>
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    className="h-7 px-2.5 text-xs"
+                                    onClick={() => setViewingReceipt(null)}
+                                >
+                                    Close
+                                </Button>
                             </div>
                         </CardContent>
                     </Card>

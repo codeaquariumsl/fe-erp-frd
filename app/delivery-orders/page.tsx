@@ -1496,80 +1496,81 @@ export default function DeliveryOrdersPage() {
   }
 
   const getStatusBadge = (status: string) => {
+    const base = "px-1.5 py-0 h-5 text-[10px] font-medium"
     switch (status) {
       case "Pending":
         return (
-          <Badge variant="secondary" className="bg-gray-100 text-gray-800">
+          <Badge variant="secondary" className={cn(base, "bg-gray-100 text-gray-700")}>
             Pending
           </Badge>
         )
       case "Approved":
         return (
-          <Badge variant="secondary" className="bg-green-100 text-green-800">
+          <Badge variant="secondary" className={cn(base, "bg-green-100 text-green-800")}>
             Approved
           </Badge>
         )
       case "Dispatched":
         return (
-          <Badge variant="secondary" className="bg-indigo-100 text-indigo-800">
+          <Badge variant="secondary" className={cn(base, "bg-indigo-100 text-indigo-800")}>
             Dispatched
           </Badge>
         )
       case "Scheduled":
         return (
-          <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+          <Badge variant="secondary" className={cn(base, "bg-blue-100 text-blue-800")}>
             Scheduled
           </Badge>
         )
       case "In Transit":
         return (
-          <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">
+          <Badge variant="secondary" className={cn(base, "bg-yellow-100 text-yellow-800")}>
             In Transit
           </Badge>
         )
       case "Finalized":
         return (
-          <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+          <Badge variant="secondary" className={cn(base, "bg-purple-100 text-purple-800")}>
             Finalized
           </Badge>
         )
       case "Delivered":
         return (
-          <Badge variant="default" className="bg-green-600 text-white">
+          <Badge variant="default" className={cn(base, "bg-green-600 text-white")}>
             Delivered
           </Badge>
         )
       case "Failed":
-        return <Badge variant="destructive">Failed</Badge>
+        return <Badge variant="destructive" className={base}>Failed</Badge>
       case "Cancelled":
-        return <Badge variant="destructive">Cancelled</Badge>
+        return <Badge variant="destructive" className={base}>Cancelled</Badge>
       default:
-        return <Badge variant="outline">{status}</Badge>
+        return <Badge variant="outline" className={base}>{status}</Badge>
     }
   }
 
   const getStatusIcon = (status: string) => {
     switch (status) {
       case "Pending":
-        return <CircleDot className="h-4 w-4 text-gray-500" />
+        return <CircleDot className="h-3.5 w-3.5 text-gray-500" />
       case "Approved":
-        return <CheckCircle className="h-4 w-4 text-green-500" />
+        return <CheckCircle className="h-3.5 w-3.5 text-green-500" />
       case "Dispatched":
-        return <Send className="h-4 w-4 text-indigo-500" />
+        return <Send className="h-3.5 w-3.5 text-indigo-500" />
       case "Scheduled":
-        return <Clock className="h-4 w-4 text-blue-500" />
+        return <Clock className="h-3.5 w-3.5 text-blue-500" />
       case "In Transit":
-        return <Truck className="h-4 w-4 text-yellow-500" />
+        return <Truck className="h-3.5 w-3.5 text-yellow-500" />
       case "Finalized":
-        return <CheckCircle2 className="h-4 w-4 text-purple-500" />
+        return <CheckCircle2 className="h-3.5 w-3.5 text-purple-500" />
       case "Delivered":
-        return <Package className="h-4 w-4 text-green-600" />
+        return <Package className="h-3.5 w-3.5 text-green-600" />
       case "Failed":
-        return <AlertTriangle className="h-4 w-4 text-red-500" />
+        return <AlertTriangle className="h-3.5 w-3.5 text-red-500" />
       case "Cancelled":
-        return <XCircle className="h-4 w-4 text-red-500" />
+        return <XCircle className="h-3.5 w-3.5 text-red-500" />
       default:
-        return <HourglassIcon className="h-4 w-4 text-gray-400" />
+        return <HourglassIcon className="h-3.5 w-3.5 text-gray-400" />
     }
   }
 
@@ -1579,12 +1580,12 @@ export default function DeliveryOrdersPage() {
     const endIndex = Math.min(currentPage * pageSize, totalOrders)
 
     return (
-      <div className="flex items-center justify-between text-xs text-muted-foreground py-2 border-t">
+      <div className="flex items-center justify-between text-[11px] text-muted-foreground px-3 py-1.5 border-t bg-slate-50/40">
         <span>
           Showing {totalOrders > 0 ? startIndex : 0}-{endIndex} of {totalOrders} orders
         </span>
-        {(searchTerm || customerFilter !== ALL_CUSTOMERS) && (
-          <span className="flex items-center">
+        {(searchTerm || customerFilter !== ALL_CUSTOMERS || statusFilter !== ALL_STATUS || driverFilter !== ALL_DRIVERS || routeFilter !== ALL_ROUTES || dateFilter) && (
+          <span className="flex items-center text-blue-600 font-medium">
             <Search className="mr-1 h-3 w-3" />
             Filters active
           </span>
@@ -1624,31 +1625,31 @@ export default function DeliveryOrdersPage() {
     }
 
     return (
-      <div className="flex items-center justify-between py-4">
-        <div className="flex items-center space-x-2">
-          <span className="text-sm text-gray-700">Show</span>
+      <div className="flex items-center justify-between px-3 py-2 border-t text-xs">
+        <div className="flex items-center gap-1.5">
+          <span className="text-[11px] text-muted-foreground">Show</span>
           <Select value={pageSize.toString()} onValueChange={(value) => handlePageSizeChange(Number(value))}>
-            <SelectTrigger className="w-20 h-8">
+            <SelectTrigger className="w-16 h-7 text-xs">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="5">5</SelectItem>
-              <SelectItem value="10">10</SelectItem>
-              <SelectItem value="25">25</SelectItem>
-              <SelectItem value="50">50</SelectItem>
-              <SelectItem value="100">100</SelectItem>
+              <SelectItem className="text-xs" value="5">5</SelectItem>
+              <SelectItem className="text-xs" value="10">10</SelectItem>
+              <SelectItem className="text-xs" value="25">25</SelectItem>
+              <SelectItem className="text-xs" value="50">50</SelectItem>
+              <SelectItem className="text-xs" value="100">100</SelectItem>
             </SelectContent>
           </Select>
-          <span className="text-sm text-gray-700">entries</span>
+          <span className="text-[11px] text-muted-foreground">entries</span>
         </div>
 
-        <div className="flex items-center space-x-1">
+        <div className="flex items-center gap-1">
           <Button
             variant="outline"
             size="sm"
             onClick={() => handlePageChange(1)}
             disabled={currentPage === 1}
-            className="h-8 w-8 p-0"
+            className="h-7 w-7 p-0 text-xs"
           >
             {'<<'}
           </Button>
@@ -1657,7 +1658,7 @@ export default function DeliveryOrdersPage() {
             size="sm"
             onClick={() => handlePageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="h-8 w-8 p-0"
+            className="h-7 w-7 p-0 text-xs"
           >
             {'<'}
           </Button>
@@ -1669,7 +1670,7 @@ export default function DeliveryOrdersPage() {
               size="sm"
               onClick={() => typeof page === 'number' && handlePageChange(page)}
               disabled={typeof page !== 'number'}
-              className="h-8 w-8 p-0"
+              className="h-7 min-w-7 px-1.5 text-xs"
             >
               {page}
             </Button>
@@ -1680,7 +1681,7 @@ export default function DeliveryOrdersPage() {
             size="sm"
             onClick={() => handlePageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="h-8 w-8 p-0"
+            className="h-7 w-7 p-0 text-xs"
           >
             {'>'}
           </Button>
@@ -1689,7 +1690,7 @@ export default function DeliveryOrdersPage() {
             size="sm"
             onClick={() => handlePageChange(totalPages)}
             disabled={currentPage === totalPages}
-            className="h-8 w-8 p-0"
+            className="h-7 w-7 p-0 text-xs"
           >
             {'>>'}
           </Button>
@@ -1710,26 +1711,35 @@ export default function DeliveryOrdersPage() {
 
   return (
     <ERPLayout>
-      <div className="space-y-2">
+      <div className="space-y-2.5">
 
         {/* Summary Dialog for selected approved orders */}
         <Dialog open={showApprovedSummaryDialog} onOpenChange={setShowApprovedSummaryDialog}>
-          <DialogContent className="max-w-5xl max-h-[80vh] overflow-y-auto">
-            <DialogHeader>
-              <DialogTitle>Summary of Selected Delivery Orders</DialogTitle>
+          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto p-3.5 gap-2">
+            <DialogHeader className="pb-1.5 border-b space-y-0">
+              <DialogTitle className="text-base font-bold tracking-tight">Summary of Selected Delivery Orders</DialogTitle>
             </DialogHeader>
-            <div className="space-y-4">
+            <div className="space-y-2.5 text-xs">
               {/* Summary Header */}
-              <div className="bg-blue-50 p-4 rounded-lg border border-blue-200 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div className="bg-blue-50/80 px-3 py-2 rounded-md border border-blue-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
                 <div>
-                  <div className="text-lg font-semibold text-blue-800">Selected Orders: <span className="font-mono">{selectedApprovedIds.length}</span></div>
-                  <div className="text-sm text-gray-600">
-                    Total Items: <span className="font-mono">{summarizedItems.length}</span> | Billed Qty: <span className="font-mono">{summarizedItems.reduce((sum: number, item: any) => sum + Number(item.totalQty || 0), 0)}</span> | Free Qty: <span className="font-mono text-purple-700 font-bold">{summarizedItems.reduce((sum: number, item: any) => sum + Number(item.freeQty || 0), 0)}</span> | Overall Total: <span className="font-mono font-bold text-blue-700">{summarizedItems.reduce((sum: number, item: any) => sum + Number(item.totalQty || 0) + Number(item.freeQty || 0), 0)}</span>
+                  <div className="text-xs font-bold text-blue-900">
+                    Selected Orders: <span className="font-mono">{selectedApprovedIds.length}</span>
+                  </div>
+                  <div className="text-[11px] text-slate-600 flex flex-wrap gap-x-2 mt-0.5 tabular-nums">
+                    <span>Items: <b className="text-slate-900">{summarizedItems.length}</b></span>
+                    <span>•</span>
+                    <span>Billed: <b className="text-slate-900">{summarizedItems.reduce((sum: number, item: any) => sum + Number(item.totalQty || 0), 0)}</b></span>
+                    <span>•</span>
+                    <span>Free: <b className="text-purple-700">{summarizedItems.reduce((sum: number, item: any) => sum + Number(item.freeQty || 0), 0)}</b></span>
+                    <span>•</span>
+                    <span>Total: <b className="text-blue-700">{summarizedItems.reduce((sum: number, item: any) => sum + Number(item.totalQty || 0) + Number(item.freeQty || 0), 0)}</b></span>
                   </div>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex gap-1.5">
                   <Button
                     size="sm"
+                    className="h-7 px-2.5 text-xs"
                     onClick={handleCreateSummary}
                     disabled={
                       creatingSummary ||
@@ -1743,106 +1753,105 @@ export default function DeliveryOrdersPage() {
                   <Button
                     size="sm"
                     variant="outline"
+                    className="h-7 px-2.5 text-xs"
                     onClick={handlePrintSummaryPDF}
                     disabled={summarizedItems.length === 0}
                   >
                     Print Summary
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => setShowApprovedSummaryDialog(false)}>Close</Button>
+                  <Button size="sm" variant="ghost" className="h-7 px-2 text-xs" onClick={() => setShowApprovedSummaryDialog(false)}>Close</Button>
                 </div>
               </div>
 
               {/* Items Table */}
-              <div className="border rounded-lg">
-                <Table>
-                  <TableHeader>
-                    <TableRow className="bg-gray-50">
-                      <TableHead className="font-semibold">#</TableHead>
-                      <TableHead className="font-semibold">Item Name</TableHead>
-                      <TableHead className="font-semibold">Billed Qty</TableHead>
-                      <TableHead className="font-semibold">Free Qty</TableHead>
-                      <TableHead className="font-semibold">Total Qty</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {summarizedItems.length === 0 ? (
-                      <TableRow>
-                        <TableCell colSpan={5} className="text-center text-muted-foreground py-6">No items found in selected orders.</TableCell>
+              <div className="border rounded-md overflow-hidden">
+                <div className="max-h-[300px] overflow-y-auto">
+                  <Table className="text-[11px]">
+                    <TableHeader className="sticky top-0 z-10 bg-slate-100">
+                      <TableRow className="h-7 hover:bg-slate-100">
+                        <TableHead className="py-1 px-2 h-7 w-10">#</TableHead>
+                        <TableHead className="py-1 px-2 h-7">Item Name</TableHead>
+                        <TableHead className="py-1 px-2 h-7 text-right">Billed Qty</TableHead>
+                        <TableHead className="py-1 px-2 h-7 text-right">Free Qty</TableHead>
+                        <TableHead className="py-1 px-2 h-7 text-right">Total Qty</TableHead>
                       </TableRow>
-                    ) : (
-                      summarizedItems.map((item: any, idx: number) => (
-                        <TableRow key={idx} className="hover:bg-gray-50">
-                          <TableCell className="text-xs text-gray-500">{idx + 1}</TableCell>
-                          <TableCell className="font-medium">{item.itemName}</TableCell>
-                          <TableCell className="font-semibold text-blue-700">{item.totalQty}</TableCell>
-                          <TableCell className="font-semibold text-purple-700">{item.freeQty > 0 ? `+${item.freeQty}` : '0'}</TableCell>
-                          <TableCell className="font-bold text-gray-900">{Number(item.totalQty || 0) + Number(item.freeQty || 0)}</TableCell>
+                    </TableHeader>
+                    <TableBody>
+                      {summarizedItems.length === 0 ? (
+                        <TableRow>
+                          <TableCell colSpan={5} className="text-center text-muted-foreground py-5 text-xs">No items found in selected orders.</TableCell>
                         </TableRow>
-                      ))
-                    )}
-                  </TableBody>
-                </Table>
+                      ) : (
+                        summarizedItems.map((item: any, idx: number) => (
+                          <TableRow key={idx} className="hover:bg-slate-50/80">
+                            <TableCell className="py-1 px-2 text-muted-foreground tabular-nums">{idx + 1}</TableCell>
+                            <TableCell className="py-1 px-2 font-medium text-slate-900">{item.itemName}</TableCell>
+                            <TableCell className="py-1 px-2 text-right font-semibold text-blue-700 tabular-nums">{item.totalQty}</TableCell>
+                            <TableCell className="py-1 px-2 text-right font-semibold text-purple-700 tabular-nums">{item.freeQty > 0 ? `+${item.freeQty}` : '0'}</TableCell>
+                            <TableCell className="py-1 px-2 text-right font-bold text-slate-900 tabular-nums">{Number(item.totalQty || 0) + Number(item.freeQty || 0)}</TableCell>
+                          </TableRow>
+                        ))
+                      )}
+                    </TableBody>
+                  </Table>
+                </div>
               </div>
 
               {/* Success Message */}
               {createdSummaryCode && (
-                <div className="mt-4 p-3 bg-green-50 border border-green-200 rounded flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-                  <div>
-                    <div className="font-bold text-green-700">Summary Created!</div>
-                    <div className="text-sm">Summary Code: <span className="font-mono text-lg">{createdSummaryCode}</span></div>
+                <div className="px-3 py-2 bg-green-50 border border-green-200 rounded-md flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs">
+                    <span className="font-bold text-green-700">Summary Created!</span>
+                    <span>Code: <span className="font-mono font-semibold text-sm text-green-900">{createdSummaryCode}</span></span>
                   </div>
-                  <Button size="sm" className="mt-2 md:mt-0" onClick={handlePrintSummaryPDF}>Print</Button>
+                  <Button size="sm" className="h-7 px-2.5 text-xs" onClick={handlePrintSummaryPDF}>Print</Button>
                 </div>
               )}
             </div>
           </DialogContent>
         </Dialog>
-        {/* ...existing code... */}
-        <div className="flex items-center justify-between">
+
+        {/* Page Header */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h1 className="text-3xl font-bold">Delivery Orders</h1>
-            <p className="text-muted-foreground">Manage and track product deliveries to customers</p>
+            <h1 className="text-xl font-bold leading-tight">Delivery Orders</h1>
+            <p className="text-xs text-muted-foreground">Manage and track product deliveries to customers</p>
           </div>
 
-
-
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-1.5">
             <Dialog open={summaryDialogOpen} onOpenChange={handleSummaryDialogChange}>
               <DialogTrigger asChild>
-                {/* <Button variant="outline">
-                <BarChart3 className="h-4 w-4 mr-2" />
-                Stock Release Summary
-              </Button> */}
+                {/* Trigger hidden / opened programmatically */}
               </DialogTrigger>
-              <DialogContent className="max-w-6xl max-h-[80vh] overflow-y-auto">
-                <DialogHeader>
-                  <DialogTitle>Stock Release Summary for Vehicle</DialogTitle>
+              <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto p-3.5 gap-2">
+                <DialogHeader className="pb-1.5 border-b space-y-0">
+                  <DialogTitle className="text-base font-bold tracking-tight">Stock Release Summary for Vehicle</DialogTitle>
                 </DialogHeader>
-                <div className="space-y-4">
+                <div className="space-y-2.5 text-xs">
                   {/* Summary Filters */}
-                  <div className="grid grid-cols-4 gap-4 p-4 bg-gray-50 rounded-lg">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2 p-2.5 bg-slate-50 border border-slate-200/80 rounded-md">
                     <div>
-                      <Label htmlFor="summaryDate">Filter by Delivery Date *</Label>
+                      <Label htmlFor="summaryDate" className="text-[11px] text-slate-600">Delivery Date *</Label>
                       <Input
                         id="summaryDate"
                         type="date"
                         value={summaryFilters.deliveryDate}
                         onChange={(e) => setSummaryFilters(prev => ({ ...prev, deliveryDate: e.target.value }))}
-                        className="w-full"
+                        className="h-7 text-xs mt-0.5 bg-white w-full"
                       />
                     </div>
                     <div>
-                      <Label htmlFor="summaryRoute">Filter by Route *</Label>
+                      <Label htmlFor="summaryRoute" className="text-[11px] text-slate-600">Route *</Label>
                       <Select
                         value={summaryFilters.routeId}
                         onValueChange={(value) => setSummaryFilters(prev => ({ ...prev, routeId: value }))}
                       >
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select a specific route" />
+                        <SelectTrigger className="h-7 text-xs mt-0.5 bg-white">
+                          <SelectValue placeholder="Select route" />
                         </SelectTrigger>
                         <SelectContent>
                           {routes.map((route) => (
-                            <SelectItem key={route.id} value={String(route.id)}>
+                            <SelectItem className="text-xs" key={route.id} value={String(route.id)}>
                               {route.routeName || route.name}
                             </SelectItem>
                           ))}
@@ -1850,134 +1859,110 @@ export default function DeliveryOrdersPage() {
                       </Select>
                     </div>
                     <div>
-                      <div className="text-xs text-muted-foreground mb-2">Driver</div>
-                      <div>{summaryFilters.drivername ? summaryFilters.drivername : <span className="text-muted-foreground">Not assigned</span>}</div>
+                      <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Driver</div>
+                      <div className="text-xs font-medium mt-1">{summaryFilters.drivername ? summaryFilters.drivername : <span className="text-muted-foreground">Not assigned</span>}</div>
                     </div>
                     <div>
-                      <div className="text-xs text-muted-foreground mb-2">Vehicle</div>
-                      <div>{summaryFilters.vehiclename ? summaryFilters.vehiclename : <span className="text-muted-foreground">Not assigned</span>}</div>
-                    </div>
-
-                  </div>
-
-                  <div className="space-y-2">
-                    {!summaryFilters.routeId && (
-                      <div className="text-sm text-orange-600 bg-orange-50 p-2 rounded border border-orange-200">
-                        <span className="font-medium">Route Required:</span> Please select a specific route to generate the stock release summary.
-                      </div>
-                    )}
-                    <div className="flex gap-2">
-                      {/* <Button
-                      onClick={handleGenerateSummary}
-                      disabled={summaryLoading || !summaryFilters.routeId}
-                      className="flex-1"
-                    >
-                      {summaryLoading ? "Generating..." : "Generate Stock Release List"}
-                    </Button> */}
-                      {summaryData && (
-                        <Button
-                          variant="outline"
-                          onClick={handlePrintSummary}
-                          className="flex items-center gap-2"
-                        >
-                          <FileText className="h-4 w-4" />
-                          Print PDF
-                        </Button>
-                      )}
+                      <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Vehicle</div>
+                      <div className="text-xs font-medium mt-1">{summaryFilters.vehiclename ? summaryFilters.vehiclename : <span className="text-muted-foreground">Not assigned</span>}</div>
                     </div>
                   </div>
+
+                  {!summaryFilters.routeId && (
+                    <div className="text-xs text-orange-700 bg-orange-50 px-2.5 py-1.5 rounded-md border border-orange-200">
+                      <span className="font-semibold">Route Required:</span> Please select a specific route to generate the stock release summary.
+                    </div>
+                  )}
+
+                  {summaryData && (
+                    <div className="flex justify-end">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={handlePrintSummary}
+                        className="h-7 px-2.5 text-xs flex items-center gap-1.5"
+                      >
+                        <FileText className="h-3.5 w-3.5" />
+                        Print PDF
+                      </Button>
+                    </div>
+                  )}
 
                   {summaryError && (
-                    <div className="text-red-600 bg-red-50 p-3 rounded-lg">
+                    <div className="text-xs text-red-700 bg-red-50 px-2.5 py-1.5 rounded-md border border-red-200">
                       {summaryError}
                     </div>
                   )}
 
                   {summaryData && (
-                    <div className="space-y-4">
-                      {/* Summary Header */}
-                      <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
-                        <h3 className="text-lg font-semibold text-blue-800 mb-2">Stock Release Summary</h3>
-                        <div className="grid grid-cols-2 gap-4 text-sm">
-                          <div><span className="font-medium">Route:</span> {summaryData.routeName}</div>
-                          <div><span className="font-medium">Delivery Date:</span> {summaryData.deliveryDate}</div>
+                    <div className="space-y-2.5">
+                      <div className="bg-blue-50/80 px-3 py-2 rounded-md border border-blue-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold text-blue-900">Route: {summaryData.routeName}</span>
+                        <span className="text-blue-800">Delivery Date: <b>{summaryData.deliveryDate}</b></span>
+                      </div>
+
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                        <div className="border rounded-md px-2.5 py-1.5 text-center bg-white">
+                          <div className="text-base font-bold text-blue-600 tabular-nums">{summaryData.totalItems || 0}</div>
+                          <div className="text-[10px] text-muted-foreground">Items to Release</div>
+                        </div>
+                        <div className="border rounded-md px-2.5 py-1.5 text-center bg-white">
+                          <div className="text-base font-bold text-green-600 tabular-nums">{summaryData.totalQty || 0}</div>
+                          <div className="text-[10px] text-muted-foreground">Total Quantity</div>
+                        </div>
+                        <div className="border rounded-md px-2.5 py-1.5 text-center bg-white">
+                          <div className="text-base font-bold text-green-600 tabular-nums">{summaryData.itemsCanFulfill || 0}</div>
+                          <div className="text-[10px] text-muted-foreground">Can Fulfill</div>
+                        </div>
+                        <div className="border rounded-md px-2.5 py-1.5 text-center bg-white">
+                          <div className="text-base font-bold text-red-600 tabular-nums">{summaryData.itemsWithShortage || 0}</div>
+                          <div className="text-[10px] text-muted-foreground">Shortage</div>
                         </div>
                       </div>
 
-                      {/* Summary Statistics */}
-                      <div className="grid grid-cols-4 gap-4">
-                        <Card className="p-4 text-center">
-                          <div className="text-2xl font-bold text-blue-600">{summaryData.totalItems || 0}</div>
-                          <div className="text-sm text-gray-600">Total Items to Release</div>
-                        </Card>
-                        <Card className="p-4 text-center">
-                          <div className="text-2xl font-bold text-green-600">{summaryData.totalQty || 0}</div>
-                          <div className="text-sm text-gray-600">Total Quantity</div>
-                        </Card>
-                        <Card className="p-4 text-center">
-                          <div className="text-2xl font-bold text-green-600">{summaryData.itemsCanFulfill || 0}</div>
-                          <div className="text-sm text-gray-600">Items Can Fulfill</div>
-                        </Card>
-                        <Card className="p-4 text-center">
-                          <div className="text-2xl font-bold text-red-600">{summaryData.itemsWithShortage || 0}</div>
-                          <div className="text-sm text-gray-600">Items with Shortage</div>
-                        </Card>
-                      </div>
-
-                      {/* Items Release List */}
                       {summaryData.items && summaryData.items.length > 0 && (
-                        <div>
-                          <h3 className="text-lg font-semibold mb-3">Items to Release for Vehicle</h3>
-                          <div className="border rounded-lg">
-                            <Table>
-                              <TableHeader>
-                                <TableRow className="bg-gray-50">
-                                  <TableHead className="font-semibold">Item Name</TableHead>
-                                  <TableHead className="font-semibold">Wanted Qty</TableHead>
-                                  <TableHead className="font-semibold">Available Qty</TableHead>
-                                  <TableHead className="font-semibold">Status</TableHead>
-                                  <TableHead className="font-semibold">Assigned Batches</TableHead>
+                        <div className="border rounded-md overflow-hidden">
+                          <div className="max-h-[260px] overflow-y-auto">
+                            <Table className="text-[11px]">
+                              <TableHeader className="sticky top-0 z-10 bg-slate-100">
+                                <TableRow className="h-7 hover:bg-slate-100">
+                                  <TableHead className="py-1 px-2 h-7">Item Name</TableHead>
+                                  <TableHead className="py-1 px-2 h-7 text-right">Wanted</TableHead>
+                                  <TableHead className="py-1 px-2 h-7 text-right">Available</TableHead>
+                                  <TableHead className="py-1 px-2 h-7">Status</TableHead>
+                                  <TableHead className="py-1 px-2 h-7">Assigned Batches</TableHead>
                                 </TableRow>
                               </TableHeader>
                               <TableBody>
                                 {summaryData.items.map((item: any, index: number) => (
-                                  <TableRow key={index} className={`hover:bg-gray-50 ${!item.canFulfill ? 'bg-red-50' : ''}`}>
-                                    <TableCell className="font-medium">{item.itemColor + ' ' + item.itemName + ' ' + item.itemCountry}</TableCell>
-                                    <TableCell className="text-lg font-semibold text-blue-600">{item.wantedQty || item.totalQty}</TableCell>
-                                    <TableCell className="text-sm">
-                                      <div className={`font-medium ${item.totalAvailableQty >= item.wantedQty ? 'text-green-600' : 'text-red-600'}`}>
+                                  <TableRow key={index} className={`hover:bg-slate-50 ${!item.canFulfill ? 'bg-red-50/70' : ''}`}>
+                                    <TableCell className="py-1 px-2 font-medium">{item.itemColor + ' ' + item.itemName + ' ' + item.itemCountry}</TableCell>
+                                    <TableCell className="py-1 px-2 text-right font-semibold text-blue-700 tabular-nums">{item.wantedQty || item.totalQty}</TableCell>
+                                    <TableCell className="py-1 px-2 text-right tabular-nums">
+                                      <span className={`font-semibold ${item.totalAvailableQty >= item.wantedQty ? 'text-green-600' : 'text-red-600'}`}>
                                         {item.totalAvailableQty}
-                                      </div>
+                                      </span>
                                     </TableCell>
-                                    <TableCell>
-                                      <div className="flex items-center gap-2">
-                                        {item.canFulfill ? (
-                                          <Badge variant="default" className="bg-green-600">
-                                            Can Fulfill
-                                          </Badge>
-                                        ) : (
-                                          <div className="space-y-1">
-                                            <Badge variant="destructive">
-                                              Shortage
-                                            </Badge>
-                                            <div className="text-xs text-red-600">
-                                              Short: {item.shortageQty}
-                                            </div>
-                                          </div>
-                                        )}
-                                      </div>
+                                    <TableCell className="py-1 px-2">
+                                      {item.canFulfill ? (
+                                        <Badge variant="default" className="bg-green-600 text-[10px] px-1.5 py-0 h-4">Can Fulfill</Badge>
+                                      ) : (
+                                        <div className="flex items-center gap-1">
+                                          <Badge variant="destructive" className="text-[10px] px-1.5 py-0 h-4">Shortage</Badge>
+                                          <span className="text-[10px] text-red-600 font-medium">(-{item.shortageQty})</span>
+                                        </div>
+                                      )}
                                     </TableCell>
-                                    <TableCell>
-                                      <div className="space-y-1">
+                                    <TableCell className="py-1 px-2">
+                                      <div className="flex flex-wrap gap-1">
                                         {item.batches && item.batches.length > 0 ? (
                                           item.batches.map((batch: any, idx: number) => (
-                                            <div key={idx} className="text-sm bg-blue-100 p-1 rounded inline-block mr-1 mb-1">
-                                              <span className="font-medium">{batch.batchNumber}</span>
-                                              <span className="text-blue-600 ml-1">({batch.availableQty})</span>
-                                            </div>
+                                            <span key={idx} className="text-[10px] bg-blue-50 text-blue-700 border border-blue-200 px-1 py-0 rounded font-mono">
+                                              {batch.batchNumber} ({batch.availableQty})
+                                            </span>
                                           ))
                                         ) : (
-                                          <span className="text-gray-500 text-sm">No Batch assigned</span>
+                                          <span className="text-muted-foreground">None</span>
                                         )}
                                       </div>
                                     </TableCell>
@@ -1989,26 +1974,15 @@ export default function DeliveryOrdersPage() {
                         </div>
                       )}
 
-                      {/* Instructions for Stock Keeper */}
-                      <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
-                        <h4 className="font-semibold text-yellow-800 mb-2">Instructions for Stock Keeper:</h4>
-                        <ol className="text-sm text-yellow-700 space-y-1 list-decimal list-inside">
-                          <li>Check the wanted quantity for each item as listed above</li>
-                          <li>Release items ONLY from the assigned Batch numbers shown in blue badges</li>
-                          <li>For items with "Shortage" status, release only the available quantity</li>
-                          <li>Items marked as "Can Fulfill" should be released in full quantity</li>
-                          <li>Verify all items against this list before releasing to driver</li>
-                          <li>Report any discrepancies immediately to the warehouse supervisor</li>
-                        </ol>
+                      <div className="bg-yellow-50/80 px-2.5 py-2 rounded-md border border-yellow-200/80 text-[11px] text-yellow-800">
+                        <span className="font-semibold">Stock Keeper Notes:</span> Release items only from assigned batches, release available qty on shortage items, and verify all quantities before handing over to driver.
                       </div>
                     </div>
                   )}
 
                   {summaryData && summaryData.items && summaryData.items.length === 0 && (
-                    <div className="text-center py-8 text-gray-500">
-                      <FileText className="h-12 w-12 mx-auto mb-3 text-gray-400" />
-                      <p>No items found for the selected route and date.</p>
-                      <p className="text-sm">Try selecting a different route or date.</p>
+                    <div className="text-center py-6 text-xs text-muted-foreground">
+                      No items found for the selected route and date.
                     </div>
                   )}
                 </div>
@@ -2016,26 +1990,23 @@ export default function DeliveryOrdersPage() {
             </Dialog>
             <Dialog onOpenChange={handleDialogOpen}>
               <DialogTrigger asChild>
-                {/* <Button>
-                <Plus className="h-4 w-4 mr-2" />
-                Create Delivery Order
-              </Button> */}
+                {/* Trigger hidden */}
               </DialogTrigger>
-              <DialogContent className="max-w-3xl">
-                <DialogHeader>
-                  <DialogTitle>Create Delivery Order</DialogTitle>
+              <DialogContent className="max-w-3xl p-3.5 gap-2">
+                <DialogHeader className="pb-1.5 border-b space-y-0">
+                  <DialogTitle className="text-base font-bold tracking-tight">Create Delivery Order</DialogTitle>
                 </DialogHeader>
-                <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2.5 text-xs">
+                  <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <Label htmlFor="salesOrder">Sales Order</Label>
+                      <Label htmlFor="salesOrder" className="text-[11px] text-slate-600">Sales Order</Label>
                       <Select value={selectedSalesOrder} onValueChange={setSelectedSalesOrder} disabled={dialogLoading || !!dialogError}>
-                        <SelectTrigger>
+                        <SelectTrigger className="h-7 text-xs mt-0.5">
                           <SelectValue placeholder={dialogLoading ? "Loading..." : dialogError ? dialogError : "Select sales order"} />
                         </SelectTrigger>
                         <SelectContent>
                           {salesOrders.map((so) => (
-                            <SelectItem key={so.id} value={so.id}>
+                            <SelectItem className="text-xs" key={so.id} value={so.id}>
                               {so.orderNumber} - {so.Customer?.name || so.customerName}
                             </SelectItem>
                           ))}
@@ -2043,26 +2014,26 @@ export default function DeliveryOrdersPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label htmlFor="scheduledDate">Scheduled Date</Label>
-                      <Input id="scheduledDate" type="date" value={scheduledDate} onChange={e => setScheduledDate(e.target.value)} disabled={dialogLoading} />
+                      <Label htmlFor="scheduledDate" className="text-[11px] text-slate-600">Scheduled Date</Label>
+                      <Input id="scheduledDate" type="date" className="h-7 text-xs mt-0.5" value={scheduledDate} onChange={e => setScheduledDate(e.target.value)} disabled={dialogLoading} />
                     </div>
                   </div>
 
                   <div>
-                    <Label htmlFor="deliveryAddress">Delivery Address</Label>
-                    <Input id="deliveryAddress" placeholder="Enter delivery address" value={deliveryAddress} onChange={e => setDeliveryAddress(e.target.value)} disabled={dialogLoading} />
+                    <Label htmlFor="deliveryAddress" className="text-[11px] text-slate-600">Delivery Address</Label>
+                    <Input id="deliveryAddress" className="h-7 text-xs mt-0.5" placeholder="Enter delivery address" value={deliveryAddress} onChange={e => setDeliveryAddress(e.target.value)} disabled={dialogLoading} />
                   </div>
 
-                  <div className="grid grid-cols-3 gap-4">
+                  <div className="grid grid-cols-3 gap-2">
                     <div>
-                      <Label htmlFor="driver">Driver</Label>
+                      <Label htmlFor="driver" className="text-[11px] text-slate-600">Driver</Label>
                       <Select value={selectedDriver} onValueChange={setSelectedDriver} disabled={dialogLoading || !!dialogError}>
-                        <SelectTrigger>
+                        <SelectTrigger className="h-7 text-xs mt-0.5">
                           <SelectValue placeholder={dialogLoading ? "Loading..." : dialogError ? dialogError : "Select driver"} />
                         </SelectTrigger>
                         <SelectContent>
                           {drivers.map((driver) => (
-                            <SelectItem key={driver.id} value={driver.id}>
+                            <SelectItem className="text-xs" key={driver.id} value={driver.id}>
                               {driver.name}
                             </SelectItem>
                           ))}
@@ -2070,14 +2041,14 @@ export default function DeliveryOrdersPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label htmlFor="vehicle">Vehicle</Label>
+                      <Label htmlFor="vehicle" className="text-[11px] text-slate-600">Vehicle</Label>
                       <Select value={selectedVehicle} onValueChange={setSelectedVehicle} disabled={dialogLoading || !!dialogError}>
-                        <SelectTrigger>
+                        <SelectTrigger className="h-7 text-xs mt-0.5">
                           <SelectValue placeholder={dialogLoading ? "Loading..." : dialogError ? dialogError : "Select vehicle"} />
                         </SelectTrigger>
                         <SelectContent>
                           {vehicles.map((vehicle) => (
-                            <SelectItem key={vehicle.id} value={vehicle.id}>
+                            <SelectItem className="text-xs" key={vehicle.id} value={vehicle.id}>
                               {vehicle.vehicleNumber} - {vehicle.vehicleType}
                             </SelectItem>
                           ))}
@@ -2085,14 +2056,14 @@ export default function DeliveryOrdersPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label htmlFor="route">Route</Label>
+                      <Label htmlFor="route" className="text-[11px] text-slate-600">Route</Label>
                       <Select value={selectedRoute} onValueChange={setSelectedRoute} disabled={dialogLoading || !!dialogError}>
-                        <SelectTrigger>
+                        <SelectTrigger className="h-7 text-xs mt-0.5">
                           <SelectValue placeholder={dialogLoading ? "Loading..." : dialogError ? dialogError : "Select route"} />
                         </SelectTrigger>
                         <SelectContent>
                           {routes.map((route) => (
-                            <SelectItem key={route.id} value={route.id}>
+                            <SelectItem className="text-xs" key={route.id} value={route.id}>
                               {route.name || route.routeName}
                             </SelectItem>
                           ))}
@@ -2102,24 +2073,24 @@ export default function DeliveryOrdersPage() {
                   </div>
 
                   <div>
-                    <Label>Delivery Items</Label>
-                    <div className="border rounded-lg p-4 space-y-3">
-                      <div className="grid grid-cols-4 gap-2 text-sm font-medium">
+                    <Label className="text-[11px] text-slate-600">Delivery Items</Label>
+                    <div className="border rounded-md p-2.5 space-y-1.5 mt-0.5">
+                      <div className="grid grid-cols-4 gap-2 text-[11px] font-medium text-muted-foreground">
                         <span>Item</span>
                         <span>Quantity</span>
                         <span>Unit</span>
                         <span>Weight</span>
                       </div>
                       <div className="grid grid-cols-4 gap-2">
-                        <Input placeholder="Item name" disabled />
-                        <Input type="number" placeholder="0" disabled />
-                        <Input placeholder="kg" disabled />
-                        <Input placeholder="0.00" disabled />
+                        <Input className="h-7 text-xs" placeholder="Item name" disabled />
+                        <Input className="h-7 text-xs" type="number" placeholder="0" disabled />
+                        <Input className="h-7 text-xs" placeholder="kg" disabled />
+                        <Input className="h-7 text-xs" placeholder="0.00" disabled />
                       </div>
                     </div>
                   </div>
 
-                  <Button className="w-full">Create Delivery Order</Button>
+                  <Button size="sm" className="w-full h-8 text-xs">Create Delivery Order</Button>
                 </div>
               </DialogContent>
             </Dialog>
@@ -2127,17 +2098,20 @@ export default function DeliveryOrdersPage() {
             {/* Export Excel Option */}
             <Button
               variant="outline"
+              size="sm"
               onClick={exportDeliveryOrdersExcel}
               disabled={exporting}
-              className="border-green-600 text-green-700 hover:bg-green-50"
+              className="h-8 text-xs border-green-600 text-green-700 hover:bg-green-50"
             >
-              {exporting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <FileDown className="h-4 w-4 mr-2" />}
+              {exporting ? <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" /> : <FileDown className="h-3.5 w-3.5 mr-1.5" />}
               {exporting ? "Exporting..." : "Export Excel"}
             </Button>
 
             {/* Stock Release Summary Button */}
             <Button
               variant="outline"
+              size="sm"
+              className="h-8 text-xs"
               onClick={() => handleShowSummaryDialog()}
               disabled={
                 selectedApprovedIds.length === 0 ||
@@ -2145,1182 +2119,1127 @@ export default function DeliveryOrdersPage() {
                   getSelectedOrders().some((o: any) => o.status === "Approved"))
               }
             >
-              <BarChart3 className="h-4 w-4 mr-2" />
+              <BarChart3 className="h-3.5 w-3.5 mr-1.5" />
               Stock Release Summary ({selectedApprovedIds.length})
             </Button>
           </div>
         </div>
 
-
-        {/* Summary Cards */}
-        <div className="grid gap-2 md:grid-cols-4">
-          <Card className="h-24 flex flex-col justify-center">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 pt-2 px-3">
-              <CardTitle className="text-xs font-medium">Total Deliveries</CardTitle>
-              <Truck className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent className="py-1 px-3">
-              <div className="text-lg font-bold">{summary?.total || 0}</div>
-              <p className="text-xs text-muted-foreground leading-tight">
-                Pending: {summary?.Pending || 0}
-              </p>
+        {/* Summary Cards - Compact */}
+        <div className="grid gap-2.5 grid-cols-2 md:grid-cols-4">
+          <Card className="border-l-4 border-l-slate-600">
+            <CardContent className="px-3 py-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium text-muted-foreground">Total Deliveries</span>
+                <Truck className="h-3.5 w-3.5 text-slate-500" />
+              </div>
+              <div className="flex items-baseline justify-between gap-2 mt-1">
+                <span className="text-lg font-bold leading-none tabular-nums">{summary?.total || 0}</span>
+                <span className="text-[11px] text-muted-foreground">Pending: {summary?.Pending || 0}</span>
+              </div>
             </CardContent>
           </Card>
 
-          <Card className="h-24 flex flex-col justify-center">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 pt-2 px-3">
-              <CardTitle className="text-xs font-medium">Scheduled</CardTitle>
-              <Clock className="h-4 w-4 text-blue-500" />
-            </CardHeader>
-            <CardContent className="py-1 px-3">
-              <div className="text-lg font-bold">
-                {summary?.Scheduled || 0}
+          <Card className="border-l-4 border-l-blue-500">
+            <CardContent className="px-3 py-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium text-muted-foreground">Scheduled</span>
+                <Clock className="h-3.5 w-3.5 text-blue-500" />
               </div>
-              <p className="text-xs text-muted-foreground leading-tight">Scheduled deliveries</p>
+              <div className="flex items-baseline justify-between gap-2 mt-1">
+                <span className="text-lg font-bold leading-none tabular-nums">{summary?.Scheduled || 0}</span>
+                <span className="text-[11px] text-muted-foreground">Scheduled</span>
+              </div>
             </CardContent>
           </Card>
 
-          <Card className="h-24 flex flex-col justify-center">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 pt-2 px-3">
-              <CardTitle className="text-xs font-medium">In Transit</CardTitle>
-              <Truck className="h-4 w-4 text-yellow-500" />
-            </CardHeader>
-            <CardContent className="py-1 px-3">
-              <div className="text-lg font-bold">
-                {summary?.['In Transit'] || 0}
+          <Card className="border-l-4 border-l-amber-500">
+            <CardContent className="px-3 py-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium text-muted-foreground">In Transit</span>
+                <Truck className="h-3.5 w-3.5 text-amber-500" />
               </div>
-              <p className="text-xs text-muted-foreground leading-tight">Currently delivering</p>
+              <div className="flex items-baseline justify-between gap-2 mt-1">
+                <span className="text-lg font-bold leading-none tabular-nums">{summary?.['In Transit'] || 0}</span>
+                <span className="text-[11px] text-muted-foreground">Delivering</span>
+              </div>
             </CardContent>
           </Card>
 
-          <Card className="h-24 flex flex-col justify-center">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 pt-2 px-3">
-              <CardTitle className="text-xs font-medium">Delivered</CardTitle>
-              <CheckCircle className="h-4 w-4 text-green-500" />
-            </CardHeader>
-            <CardContent className="py-1 px-3">
-              <div className="text-lg font-bold">
-                {summary?.Delivered || 0}
+          <Card className="border-l-4 border-l-green-500">
+            <CardContent className="px-3 py-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium text-muted-foreground">Delivered</span>
+                <CheckCircle className="h-3.5 w-3.5 text-green-500" />
               </div>
-              <p className="text-xs text-muted-foreground leading-tight">Successfully delivered</p>
+              <div className="flex items-baseline justify-between gap-2 mt-1">
+                <span className="text-lg font-bold leading-none tabular-nums">{summary?.Delivered || 0}</span>
+                <span className="text-[11px] text-muted-foreground">Completed</span>
+              </div>
             </CardContent>
           </Card>
         </div>
 
         {/* Delivery Orders List */}
         <Card>
-          <CardHeader className="p-4">
-            <div className="flex items-center justify-between">
-              {/* <CardTitle>Delivery Orders</CardTitle> */}
-              <div className="flex items-center gap-4 w-full justify-between">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                  <Input
-                    placeholder="Search deliveries..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 w-48"
-                  />
-                </div>
-                {/* Customer filter */}
-                <CustomerSelect
-                  customers={customers}
-                  value={customerFilter === ALL_CUSTOMERS ? "" : customerFilter}
-                  onValueChange={(value) => setCustomerFilter(value ? String(value) : ALL_CUSTOMERS)}
-                  placeholder="All Customers"
-                  showMainBadge={true}
-                  className="font-normal "
-                />
-                {/* Driver filter */}
-                <Select
-                  value={driverFilter}
-                  onValueChange={setDriverFilter}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="All Drivers" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value={ALL_DRIVERS}>All Drivers</SelectItem>
-                    {drivers.map((driver) => (
-                      <SelectItem key={driver.id} value={String(driver.id)}>{driver.name}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {/* Route filter */}
-                <Select
-                  value={routeFilter}
-                  onValueChange={setRouteFilter}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="All Routes" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value={ALL_ROUTES}>All Routes</SelectItem>
-                    {routes.map((route) => (
-                      <SelectItem key={route.id} value={String(route.id)}>{route.name || route.routeName}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {/* Status filter */}
-                <Select
-                  value={statusFilter}
-                  onValueChange={setStatusFilter}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="All Statuses" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value={ALL_STATUS}>All Statuses</SelectItem>
-                    <SelectItem value="Pending">Pending</SelectItem>
-                    <SelectItem value="Approved">Approved</SelectItem>
-                    <SelectItem value="Scheduled">Scheduled</SelectItem>
-                    <SelectItem value="Dispatched">Dispatched</SelectItem>
-                    <SelectItem value="In Transit">In Transit</SelectItem>
-                    <SelectItem value="Delivered">Delivered</SelectItem>
-                    <SelectItem value="Finalized">Finalized</SelectItem>
-                    <SelectItem value="Failed">Failed</SelectItem>
-                    <SelectItem value="Cancelled">Cancelled</SelectItem>
-                  </SelectContent>
-                </Select>
-                {/* Date filter */}
+          <CardHeader className="p-2 bg-slate-50/70 border-b border-slate-200/80">
+            <div className="flex flex-wrap items-center gap-1.5 w-full text-[11px]">
+              <div className="relative">
+                <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 text-gray-400 h-3 w-3" />
                 <Input
-                  type="date"
-                  value={dateFilter}
-                  onChange={e => setDateFilter(e.target.value)}
-                  className="w-36"
-                  placeholder="Date"
-                  min=""
+                  placeholder="Search deliveries..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-7 h-7 text-[11px] w-44 sm:w-48 bg-white"
                 />
-                {(searchTerm || customerFilter !== ALL_CUSTOMERS || statusFilter !== ALL_STATUS || driverFilter !== ALL_DRIVERS || routeFilter !== ALL_ROUTES || dateFilter) && (
-                  <Button
-                    variant="ghost"
-                    onClick={clearFilters}
-                    size="sm"
-                    className="h-8 px-2 text-gray-500 hover:text-red-600"
-                  >
-                    <X className="mr-1 h-4 w-4" />
-                    Clear Filters
-                  </Button>
-                )}
               </div>
+              {/* Customer filter */}
+              <CustomerSelect
+                customers={customers}
+                value={customerFilter === ALL_CUSTOMERS ? "" : customerFilter}
+                onValueChange={(value) => setCustomerFilter(value ? String(value) : ALL_CUSTOMERS)}
+                placeholder="All Customers"
+                showMainBadge={true}
+                className="h-7 text-[11px] font-normal w-[180px] sm:w-[200px] bg-white"
+              />
+              {/* Driver filter */}
+              <Select
+                value={driverFilter}
+                onValueChange={setDriverFilter}
+              >
+                <SelectTrigger className="h-7 text-[11px] w-[135px] bg-white">
+                  <SelectValue placeholder="All Drivers" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem className="text-xs" value={ALL_DRIVERS}>All Drivers</SelectItem>
+                  {drivers.map((driver) => (
+                    <SelectItem className="text-xs" key={driver.id} value={String(driver.id)}>{driver.name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {/* Route filter */}
+              <Select
+                value={routeFilter}
+                onValueChange={setRouteFilter}
+              >
+                <SelectTrigger className="h-7 text-[11px] w-[125px] bg-white">
+                  <SelectValue placeholder="All Routes" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem className="text-xs" value={ALL_ROUTES}>All Routes</SelectItem>
+                  {routes.map((route) => (
+                    <SelectItem className="text-xs" key={route.id} value={String(route.id)}>{route.name || route.routeName}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {/* Status filter */}
+              <Select
+                value={statusFilter}
+                onValueChange={setStatusFilter}
+              >
+                <SelectTrigger className="h-7 text-[11px] w-[120px] bg-white">
+                  <SelectValue placeholder="All Statuses" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem className="text-xs" value={ALL_STATUS}>All Statuses</SelectItem>
+                  <SelectItem className="text-xs" value="Pending">Pending</SelectItem>
+                  <SelectItem className="text-xs" value="Approved">Approved</SelectItem>
+                  <SelectItem className="text-xs" value="Scheduled">Scheduled</SelectItem>
+                  <SelectItem className="text-xs" value="Dispatched">Dispatched</SelectItem>
+                  <SelectItem className="text-xs" value="In Transit">In Transit</SelectItem>
+                  <SelectItem className="text-xs" value="Delivered">Delivered</SelectItem>
+                  <SelectItem className="text-xs" value="Finalized">Finalized</SelectItem>
+                  <SelectItem className="text-xs" value="Failed">Failed</SelectItem>
+                  <SelectItem className="text-xs" value="Cancelled">Cancelled</SelectItem>
+                </SelectContent>
+              </Select>
+              {/* Date filter */}
+              <Input
+                type="date"
+                value={dateFilter}
+                onChange={e => setDateFilter(e.target.value)}
+                className="h-7 text-[11px] w-[130px] bg-white"
+                placeholder="Date"
+                min=""
+              />
+              {(searchTerm || customerFilter !== ALL_CUSTOMERS || statusFilter !== ALL_STATUS || driverFilter !== ALL_DRIVERS || routeFilter !== ALL_ROUTES || dateFilter) && (
+                <Button
+                  variant="ghost"
+                  onClick={clearFilters}
+                  size="sm"
+                  className="h-7 px-2 text-[11px] text-slate-500 hover:text-red-600 ml-auto flex items-center gap-1"
+                >
+                  <X className="h-3 w-3" />
+                  Clear
+                </Button>
+              )}
             </div>
           </CardHeader>
           <CardContent className="p-0">
-            <Table className="text-xs">
-              <TableHeader>
-                <TableRow className="bg-gray-100">
-                  <TableHead className="w-5">
-                    <input
-                      type="checkbox"
-                      className="h-4 w-4 cursor-pointer"
-                      checked={
-                        deliveryOrders.length > 0 &&
-                        deliveryOrders.filter(o => o.status === "Pending" || o.status === "Approved").length > 0 &&
-                        deliveryOrders.filter(o => o.status === "Pending" || o.status === "Approved").every(o => selectedApprovedIds?.includes(o.id))
-                      }
-                      onChange={(e) => {
-                        const selectableOrders = deliveryOrders.filter(o => o.status === "Pending" || o.status === "Approved");
-                        const selectableIds = selectableOrders.map(o => o.id);
-
-                        if (e.target.checked) {
-                          // Add visible selectable IDs and order objects to the current selection
-                          setSelectedApprovedIds(Array.from(new Set([...(selectedApprovedIds || []), ...selectableIds])));
-                          setSelectedOrdersMap(prev => {
-                            const next = { ...prev };
-                            selectableOrders.forEach(o => { next[o.id] = o; });
-                            return next;
-                          });
-                        } else {
-                          // Remove visible selectable IDs from the current selection
-                          setSelectedApprovedIds((selectedApprovedIds || []).filter(id => !selectableIds.includes(id)));
-                          setSelectedOrdersMap(prev => {
-                            const next = { ...prev };
-                            selectableIds.forEach(id => { delete next[id]; });
-                            return next;
-                          });
+            <div className="overflow-x-auto">
+              <Table className="text-[11px]">
+                <TableHeader>
+                  <TableRow className="bg-slate-100/90 h-7 hover:bg-slate-100/90">
+                    <TableHead className="w-7 py-1 px-2 h-7">
+                      <input
+                        type="checkbox"
+                        className="h-3.5 w-3.5 cursor-pointer"
+                        checked={
+                          deliveryOrders.length > 0 &&
+                          deliveryOrders.filter(o => o.status === "Pending" || o.status === "Approved").length > 0 &&
+                          deliveryOrders.filter(o => o.status === "Pending" || o.status === "Approved").every(o => selectedApprovedIds?.includes(o.id))
                         }
-                      }}
-                    />
-                  </TableHead>
-                  <TableHead>Delivery No.</TableHead>
-                  <TableHead>Order Date</TableHead>
-                  <TableHead>Customer</TableHead>
-                  <TableHead>Dispatch Date</TableHead>
-                  <TableHead>Delivery Date</TableHead>
-                  <TableHead>Route</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {deliveryOrders.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={8} className="text-center text-muted-foreground py-8">
-                      {loading ? "Loading delivery orders..." : "No delivery orders found"}
-                    </TableCell>
-                  </TableRow>
-                ) : (
-                  deliveryOrders.map((order: any) => (
-                    <TableRow key={order.id}>
-                      <TableCell className="py-2">
-                        {(order.status === "Pending" || order.status === "Approved") && (
-                          <input
-                            className={`h-4 w-4 cursor-pointer ${order.status === "Approved" ? "accent-green-600" : "accent-amber-600"}`}
-                            type="checkbox"
-                            checked={selectedApprovedIds?.includes(order.id)}
-                            onChange={e => {
-                              if (e.target.checked) {
-                                setSelectedApprovedIds([...selectedApprovedIds, order.id]);
-                                setSelectedOrdersMap(prev => ({ ...prev, [order.id]: order }));
-                              } else {
-                                setSelectedApprovedIds(selectedApprovedIds.filter((id: any) => id !== order.id));
-                                setSelectedOrdersMap(prev => {
-                                  const copy = { ...prev };
-                                  delete copy[order.id];
-                                  return copy;
-                                });
-                              }
-                            }}
-                          />
-                        )}
-                      </TableCell>
-                      <TableCell className="py-2">
-                        <div>
-                          <div className="font-medium text-[11px]">{order.doNumber}</div>
-                          <div className="text-muted-foreground text-[11px]">{order.SalesOrder.orderNumber}</div>
-                        </div>
-                      </TableCell>
-                      <TableCell className="py-2 text-[11px]">
-                        {format(new Date(order.orderDate), "yyyy-MM-dd")}
-                      </TableCell>
-                      <TableCell className="py-2">
-                        {order.SalesOrder.Customer.name}
-                      </TableCell>
-                      <TableCell className="py-2">
-                        <div className="text-[11px]">{format(new Date(order.SalesOrder.dispatchDate), "yyyy-MM-dd")}</div>
-                      </TableCell>
-                      <TableCell className="py-2">
-                        <div className="text-[11px]">{order.deliveryDate ? format(new Date(order.deliveryDate), "yyyy-MM-dd") : "-"}</div>
-                      </TableCell>
-                      <TableCell className="py-2">
-                        <div className="flex items-center gap-2 text-[11px]">
-                          <Route className="h-4 w-4 text-muted-foreground" />
-                          {order.vehicleId ? order.Route?.routeName : <div className="text-xs text-muted-foreground">Not assigned</div>}
-                        </div>
-                      </TableCell>
-                      <TableCell className="py-2">
-                        <div className="flex text-[11px] items-center gap-2">
-                          {getStatusIcon(order.status)}
-                          {getStatusBadge(order.status)}
-                        </div>
-                      </TableCell>
-                      <TableCell className="py-2">
-                        <div className="flex items-center space-x-2">
-                          <Button className="h-7 w-7" variant="outline" size="sm" onClick={() => handleViewDetails(order)}>
-                            <Eye className="h-4 w-4 text-blue-500" />
-                          </Button>
-                          <Button className="h-7 w-7" variant="outline" size="sm" onClick={() => handlePrintPDF(order)} title="Print PDF">
-                            <Printer className="h-4 w-4 text-green-500" />
-                          </Button>
-                          {(order.status === "Pending") ? (
-                            <>
-                              <Button className="h-7 w-7" variant="outline" size="sm" onClick={() => handleEditOrder(order)}>
-                                <Edit className="h-4 w-4" />
-                              </Button>
-                              {hasPermission("delivery-orders:delete") && (
-                                <AlertDialog>
-                                  <AlertDialogTrigger asChild>
-                                    <Button className="h-7 w-7" variant="outline" size="sm">
-                                      <Trash2 className="h-4 w-4 text-red-500" />
-                                    </Button>
-                                  </AlertDialogTrigger>
-                                  <AlertDialogContent>
-                                    <AlertDialogHeader>
-                                      <AlertDialogTitle className="text-red-600">Are you sure?</AlertDialogTitle>
-                                      <AlertDialogDescription>
-                                        This action cannot be undone. This will permanently delete the Delivery Order.
-                                      </AlertDialogDescription>
-                                    </AlertDialogHeader>
-                                    <AlertDialogFooter>
-                                      <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                      <AlertDialogAction
-                                        className="bg-red-600 hover:bg-red-700 focus:ring-red-500"
-                                        onClick={() => handleDelete(order.id!)}
-                                      >Delete</AlertDialogAction>
-                                    </AlertDialogFooter>
-                                  </AlertDialogContent>
-                                </AlertDialog>
-                              )}
-                            </>
-                          ) : (
-                            <>
-                            </>
-                          )}
-                        </div>
-                      </TableCell>
-                      {/* View Details Dialog */}
-                      <Dialog open={viewDialogOpen} onOpenChange={setViewDialogOpen}>
-                        <DialogContent className="max-w-6xl max-h-[85vh] overflow-y-auto">
-                          <DialogHeader>
-                            <DialogTitle>Delivery Order Details</DialogTitle>
-                          </DialogHeader>
-                          {selectedOrder && (
-                            <div className="space-y-4">
-                              <div className="grid grid-cols-3 gap-4">
-                                <div>
-                                  <div className="text-xs text-muted-foreground">Delivery No.</div>
-                                  <div className="font-semibold">{selectedOrder.doNumber}</div>
-                                </div>
-                                <div>
-                                  <div className="text-xs text-muted-foreground">Sales Order</div>
-                                  <div>{selectedOrder.SalesOrder?.orderNumber}</div>
-                                </div>
-                                <div>
-                                  <div className="text-xs text-muted-foreground">Order Date</div>
-                                  <div>{format(new Date(selectedOrder.orderDate), "yyyy-MM-dd")}</div>
-                                </div>
-                                <div>
-                                  <div className="text-xs text-muted-foreground">Customer</div>
-                                  <div>{selectedOrder.SalesOrder?.Customer?.name}</div>
-                                </div>
-                                <div>
-                                  <div className="text-xs text-muted-foreground">Delivery Address</div>
-                                  <div>{selectedOrder.deliveryAddress}</div>
-                                </div>
-                                <div className="font-medium">
-                                  <div className="text-xs text-muted-foreground">Order Type</div>
-                                  <span className={`px-2 py-1 rounded text-xs font-medium ${selectedOrder.SalesOrder.isDelivery
-                                    ? 'bg-green-100 text-green-700'
-                                    : 'bg-blue-100 text-blue-700'
-                                    }`}>
-                                    {selectedOrder.SalesOrder.isDelivery ? 'Delivery' : 'Pickup'}
-                                  </span>
-                                </div>
-                                <div>
-                                  <div className="text-xs text-muted-foreground">Delivery Date</div>
-                                  <div>{selectedOrder.deliveryDate ? format(new Date(selectedOrder.deliveryDate), "yyyy-MM-dd") : "-"}</div>
-                                </div>
-                                <div>
-                                  <div className="text-xs text-muted-foreground">Dispatch Date</div>
-                                  <div>{selectedOrder.SalesOrder.dispatchDate ? format(new Date(selectedOrder.SalesOrder.dispatchDate), "yyyy-MM-dd") : "-"}</div>
-                                </div>
-                                {/* <div>
-                                  <div className="text-xs text-muted-foreground">Delivery Time</div>
-                                  <div>{selectedOrder.SalesOrder.timeslot}</div>
-                                </div> */}
-                                {selectedOrder.SalesOrder.isDelivery && (
-                                  <div>
-                                    <div className="text-xs text-muted-foreground">Driver</div>
-                                    <div>{selectedOrder.Driver?.name || <span className="text-muted-foreground">Not assigned</span>}</div>
-                                  </div>
-                                )}
-                                {selectedOrder.SalesOrder.isDelivery && (
-                                  <div>
-                                    <div className="text-xs text-muted-foreground">Vehicle</div>
-                                    <div>{selectedOrder.Vehicle?.vehicleNumber || <span className="text-muted-foreground">Not assigned</span>}</div>
-                                  </div>
-                                )}
-                                {selectedOrder.SalesOrder.isDelivery && (
-                                  <div>
-                                    <div className="text-xs text-muted-foreground">Route</div>
-                                    <div>{selectedOrder.Route?.routeName || <span className="text-muted-foreground">Not assigned</span>}</div>
-                                  </div>
-                                )}
-                                <div>
-                                  <div className="text-xs text-muted-foreground">Status</div>
-                                  <div>{getStatusBadge(selectedOrder.status)}</div>
-                                </div>
-                                {selectedOrder.status === "Cancelled" && selectedOrder.cancelReason && (
-                                  <div className="col-span-3 bg-red-50 p-3 rounded-lg border border-red-200">
-                                    <div className="text-xs font-semibold text-red-800">Cancellation Reason:</div>
-                                    <div className="text-sm text-red-700 mt-1">{selectedOrder.cancelReason}</div>
-                                  </div>
-                                )}
-                                {/* <div>
-                                  <div className="text-xs text-muted-foreground">Total Weight</div>
-                                  <div>{selectedOrder.totalWeight} kg</div>
-                                </div> */}
+                        onChange={(e) => {
+                          const selectableOrders = deliveryOrders.filter(o => o.status === "Pending" || o.status === "Approved");
+                          const selectableIds = selectableOrders.map(o => o.id);
 
-                              </div>
-                              <div>
-                                <div className="font-semibold mb-2">Delivery Items</div>
-                                <div className="border rounded-lg">
-                                  <Table className="text-xs">
-                                    <TableHeader>
-                                      <TableRow className="bg-gray-100">
-                                        <TableHead className="font-semibold">Item</TableHead>
-                                        <TableHead className="font-semibold">Quantity</TableHead>
-                                        {/* <TableHead className="font-semibold">Release Status</TableHead> */}
-                                        <TableHead className="font-semibold">Assigned Batch</TableHead>
-                                        <TableHead className="font-semibold">Release Store</TableHead>
-                                      </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                      {selectedOrder.DeliveryOrderItems && selectedOrder.DeliveryOrderItems.length > 0 ? (
-                                        selectedOrder.DeliveryOrderItems.map((item: any, idx: number) => {
-                                          // Find summary items for this delivery order item
-                                          const summaryItems = selectedOrder.SummaryItems?.filter((summary: any) =>
-                                            summary.deliveryOrderItemId === item.id
-                                          ) || []
-
-                                          return (
-                                            <TableRow key={idx} className="hover:bg-gray-50">
-                                              <TableCell className="font-medium py-2">{item.Item?.name}</TableCell>
-                                              <TableCell className="py-2">
-                                                <div>
-                                                  <span className="font-medium">{item.qty} {item.Item?.unit}</span>
-                                                  {Number(item.freeQty || 0) > 0 && (
-                                                    <Badge variant="secondary" className="ml-2 bg-purple-100 text-purple-700 font-semibold border-purple-200">
-                                                      +{item.freeQty} Free
-                                                    </Badge>
-                                                  )}
-                                                  <br />
-                                                  <span className="text-xs text-muted-foreground">{selectedOrder?.status === "Finalized" || selectedOrder?.status === "Delivered" ? item.acceptedQty + ' ' + item.Item?.unit : ""}</span>
-                                                </div>
-                                              </TableCell>
-                                              {/* <TableCell className="py-2">
-                                                {summaryItems.length > 0 ? (
-                                                  <div className="space-y-1">
-                                                    {summaryItems.map((summary: any, summaryIdx: number) => (
-                                                      <div key={summaryIdx} className="flex items-center gap-2">
-                                                        {summary.isReleased ? (
-                                                          <Badge variant="default" className="bg-green-600">
-                                                            Released ({summary.qty})
-                                                          </Badge>
-                                                        ) : (
-                                                          <Badge variant="outline" className="border-orange-500 text-orange-600">
-                                                            Pending ({summary.qty})
-                                                          </Badge>
-                                                        )}
-                                                      </div>
-                                                    ))}
-                                                  </div>
-                                                ) : (
-                                                  <Badge variant="outline" className="border-gray-400 text-gray-600">
-                                                    Not Assigned
-                                                  </Badge>
-                                                )}
-                                              </TableCell> */}
-                                              <TableCell className="py-2">
-                                                {item?.Batch ? (
-                                                  <span>{item?.Batch?.batchNumber}</span>
-                                                ) : (
-                                                  <span className="text-gray-500 text-sm">No Batch assigned</span>
-                                                )}
-                                              </TableCell>
-                                              <TableCell className="py-2">
-                                                {item.storeId ? (
-                                                  <div className="text-sm font-medium text-blue-600">
-                                                    {item.ReleaseStore?.name || stores.find(s => s.id === item.storeId)?.name || 'Store not found'}
-                                                  </div>
-                                                ) : summaryItems.length > 0 ? (
-                                                  <div className="space-y-1">
-                                                    {summaryItems.map((summary: any, summaryIdx: number) => (
-                                                      <div key={summaryIdx} className="text-sm text-gray-600">
-                                                        {summary.ReleaseStore?.name || 'Not assigned'}
-                                                      </div>
-                                                    ))}
-                                                  </div>
-                                                ) : (
-                                                  <span className="text-gray-500 text-sm">No store assigned</span>
-                                                )}
-                                              </TableCell>
-                                            </TableRow>
-                                          )
-                                        })
-                                      ) : (
-                                        <TableRow>
-                                          <TableCell colSpan={6} className="text-center text-muted-foreground py-4">
-                                            No delivery items found
-                                          </TableCell>
-                                        </TableRow>
-                                      )}
-                                    </TableBody>
-                                  </Table>
-                                </div>
-                              </div>
-
-                              {/* Finalization section for In Transit orders */}
-                              {selectedOrder?.status === "In Transit" && (
-                                <div className="space-y-4">
-                                  <div className="bg-orange-50 p-4 rounded-lg border border-orange-200">
-                                    <div className="flex items-center justify-between">
-                                      <div>
-                                        <h4 className="font-semibold text-orange-800 mb-2">Delivery Finalization</h4>
-                                        <p className="text-sm text-orange-700">
-                                          Please record the actual quantities received for each item. This will update inventory and complete the delivery.
-                                        </p>
-                                      </div>
-                                      <Button
-                                        variant="outline"
-                                        size="sm"
-                                        onClick={handleQuickFillAccepted}
-                                        disabled={finalizeLoading}
-                                        className="text-green-600 border-green-300 hover:bg-green-50"
-                                      >
-                                        Quick Fill - All Accepted
-                                      </Button>
-                                    </div>
-                                  </div>
-
-                                  {finalizeError && (
-                                    <div className="bg-red-50 p-3 rounded-lg border border-red-200">
-                                      <p className="text-red-700 text-sm">{finalizeError}</p>
-                                    </div>
-                                  )}
-
-                                  <div className="border rounded-lg">
-                                    <Table>
-                                      <TableHeader>
-                                        <TableRow className="bg-gray-50">
-                                          <TableHead className="font-semibold">Item</TableHead>
-                                          <TableHead className="font-semibold">Original Qty</TableHead>
-                                          <TableHead className="font-semibold">Accepted</TableHead>
-                                          <TableHead className="font-semibold">Rejected</TableHead>
-                                          <TableHead className="font-semibold">Damaged</TableHead>
-                                          <TableHead className="font-semibold">Weight Diff</TableHead>
-                                          <TableHead className="font-semibold">Total Check</TableHead>
-                                        </TableRow>
-                                      </TableHeader>
-                                      <TableBody>
-                                        {selectedOrder.DeliveryOrderItems?.map((item: any, idx: number) => {
-                                          const quantities = itemQuantities[item.id] || {
-                                            acceptedQty: item.qty,
-                                            rejectedQty: 0,
-                                            damagedQty: 0,
-                                            weightDiffQty: 0
-                                          }
-
-                                          const totalCheck = quantities.acceptedQty + quantities.rejectedQty +
-                                            quantities.damagedQty + quantities.weightDiffQty
-                                          const isValid = totalCheck === item.qty
-
-                                          return (
-                                            <TableRow key={idx} className={`hover:bg-gray-50 ${!isValid ? 'bg-red-50' : ''}`}>
-                                              <TableCell className="font-medium">
-                                                {item.Item?.name}
-                                                <div className="text-xs text-gray-500">{item.Item?.unit}</div>
-                                              </TableCell>
-                                              <TableCell className="font-semibold text-blue-600">
-                                                {item.qty}
-                                              </TableCell>
-                                              <TableCell>
-                                                <Input
-                                                  type="number"
-                                                  min="0"
-                                                  max={item.qty}
-                                                  value={quantities.acceptedQty}
-                                                  onChange={(e) => updateItemQuantity(item.id, 'acceptedQty', Number(e.target.value))}
-                                                  className="w-20 h-8"
-                                                  disabled={finalizeLoading}
-                                                />
-                                              </TableCell>
-                                              <TableCell>
-                                                <Input
-                                                  type="number"
-                                                  min="0"
-                                                  value={quantities.rejectedQty}
-                                                  onChange={(e) => updateItemQuantity(item.id, 'rejectedQty', Number(e.target.value))}
-                                                  className="w-20 h-8"
-                                                  disabled={finalizeLoading}
-                                                />
-                                              </TableCell>
-                                              <TableCell>
-                                                <Input
-                                                  type="number"
-                                                  min="0"
-                                                  value={quantities.damagedQty}
-                                                  onChange={(e) => updateItemQuantity(item.id, 'damagedQty', Number(e.target.value))}
-                                                  className="w-20 h-8"
-                                                  disabled={finalizeLoading}
-                                                />
-                                              </TableCell>
-                                              <TableCell>
-                                                <Input
-                                                  type="number"
-                                                  value={quantities.weightDiffQty}
-                                                  onChange={(e) => updateItemQuantity(item.id, 'weightDiffQty', Number(e.target.value))}
-                                                  className="w-20 h-8"
-                                                  disabled={finalizeLoading}
-                                                />
-                                              </TableCell>
-                                              <TableCell>
-                                                <div className={`font-semibold ${isValid ? 'text-green-600' : 'text-red-600'}`}>
-                                                  {totalCheck}
-                                                  {!isValid && (
-                                                    <div className="text-xs text-red-500">
-                                                      {totalCheck > item.qty ? 'Over' : 'Under'} by {Math.abs(totalCheck - item.qty)}
-                                                    </div>
-                                                  )}
-                                                </div>
-                                              </TableCell>
-                                            </TableRow>
-                                          )
-                                        })}
-                                      </TableBody>
-                                    </Table>
-                                  </div>
-
-                                  {/* Finalization summary */}
-                                  <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
-                                    <h5 className="font-semibold text-blue-800 mb-2">Finalization Summary</h5>
-                                    <div className="grid grid-cols-4 gap-4 text-sm">
-                                      <div className="text-center">
-                                        <div className="text-lg font-bold text-green-600">
-                                          {Object.values(itemQuantities).reduce((sum, qty) => sum + qty.acceptedQty, 0)}
-                                        </div>
-                                        <div className="text-green-700">Total Accepted</div>
-                                      </div>
-                                      <div className="text-center">
-                                        <div className="text-lg font-bold text-red-600">
-                                          {Object.values(itemQuantities).reduce((sum, qty) => sum + qty.rejectedQty, 0)}
-                                        </div>
-                                        <div className="text-red-700">Total Rejected</div>
-                                      </div>
-                                      <div className="text-center">
-                                        <div className="text-lg font-bold text-orange-600">
-                                          {Object.values(itemQuantities).reduce((sum, qty) => sum + qty.damagedQty, 0)}
-                                        </div>
-                                        <div className="text-orange-700">Total Damaged</div>
-                                      </div>
-                                      <div className="text-center">
-                                        <div className="text-lg font-bold text-purple-600">
-                                          {Object.values(itemQuantities).reduce((sum, qty) => sum + qty.weightDiffQty, 0)}
-                                        </div>
-                                        <div className="text-purple-700">Weight Difference</div>
-                                      </div>
-                                    </div>
-                                  </div>
-
-                                  {/* Finalize button */}
-                                  <div className="flex justify-end space-x-2 pt-4 border-t">
-                                    <Button
-                                      variant="outline"
-                                      onClick={() => setViewDialogOpen(false)}
-                                      disabled={finalizeLoading}
-                                    >
-                                      Cancel
-                                    </Button>
-                                    <Button
-                                      onClick={handleFinalizeDelivery}
-                                      disabled={
-                                        finalizeLoading ||
-                                        Object.keys(itemQuantities).length === 0 ||
-                                        selectedOrder?.DeliveryOrderItems?.some((item: any) => {
-                                          const quantities = itemQuantities[item.id] || {}
-                                          const total = (quantities.acceptedQty || 0) + (quantities.rejectedQty || 0) +
-                                            (quantities.damagedQty || 0) + (quantities.weightDiffQty || 0)
-                                          return total !== item.qty
-                                        })
-                                      }
-                                      className="bg-green-600 hover:bg-green-700"
-                                    >
-                                      {finalizeLoading ? "Finalizing..." : "Finalize Delivery"}
-                                    </Button>
-                                  </div>
-                                </div>
-                              )}
-
-                              {/* Confirm Delivery section for Dispatched orders */}
-                              {selectedOrder?.status === "Dispatched" && (
-                                <div className="space-y-4">
-                                  <div className="bg-green-50 p-4 rounded-lg border border-green-200">
-                                    <div className="flex items-center justify-between">
-                                      <div>
-                                        <h4 className="font-semibold text-green-800 mb-2">Delivery Dispatched</h4>
-                                        <p className="text-sm text-green-700">
-                                          This delivery has been dispatched. Click confirm to mark as delivered.
-                                        </p>
-                                      </div>
-                                    </div>
-                                  </div>
-
-                                  {confirmError && (
-                                    <div className="bg-red-50 p-3 rounded-lg border border-red-200">
-                                      <p className="text-red-700 text-sm">{confirmError}</p>
-                                    </div>
-                                  )}
-
-                                  {/* Confirm Delivered button */}
-                                  <div className="flex justify-end space-x-2 pt-4 border-t">
-                                    <Button
-                                      variant="outline"
-                                      onClick={() => setViewDialogOpen(false)}
-                                      disabled={confirmLoading}
-                                    >
-                                      Close
-                                    </Button>
-                                    <Button
-                                      onClick={handleConfirmDelivered}
-                                      disabled={confirmLoading}
-                                      className="bg-blue-600 hover:bg-blue-700"
-                                    >
-                                      {confirmLoading ? "Confirming..." : "Confirm Delivered"}
-                                    </Button>
-                                  </div>
-                                </div>
-                              )}
-
-                              {/* Stock Release Summary */}
-                              {selectedOrder.SummaryItems && selectedOrder.SummaryItems.length > 0 && selectedOrder.status === "Scheduled" && (
-                                <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
-                                  <h4 className="font-semibold text-blue-800 mb-3">Stock Release Summary</h4>
-                                  <div className="grid grid-cols-4 gap-4 text-sm">
-                                    <div className="text-center">
-                                      <div className="text-lg font-bold text-blue-600">
-                                        {selectedOrder.SummaryItems.length}
-                                      </div>
-                                      <div className="text-blue-700">Total Items</div>
-                                    </div>
-                                    <div className="text-center">
-                                      <div className="text-lg font-bold text-purple-600">
-                                        {selectedOrder.SummaryItems.reduce((acc: number, item: any) => acc + Number(item.qty || 0), 0)}
-                                      </div>
-                                      <div className="text-purple-700">Total Qty</div>
-                                    </div>
-                                    <div className="text-center">
-                                      <div className="text-lg font-bold text-green-600">
-                                        {selectedOrder.SummaryItems.filter((item: any) => item.isReleased).reduce((acc: number, item: any) => acc + Number(item.qty || 0), 0)}
-                                      </div>
-                                      <div className="text-green-700">Released Qty</div>
-                                    </div>
-                                    <div className="text-center">
-                                      <div className="text-lg font-bold text-orange-600">
-                                        {selectedOrder.SummaryItems.filter((item: any) => !item.isReleased).reduce((acc: number, item: any) => acc + Number(item.qty || 0), 0)}
-                                      </div>
-                                      <div className="text-orange-700">Pending Qty</div>
-                                    </div>
-                                  </div>
-
-                                  {/* Summary by Date */}
-                                  {Array.from(new Set(selectedOrder.SummaryItems.map((item: any) => item.summaryDate?.split('T')[0]))).map((date: any) => (
-                                    <div key={date} className="mt-3 pt-3 border-t border-blue-200">
-                                      <div className="text-sm font-medium text-blue-800 mb-1">
-                                        Summary Date: {date ? format(new Date(date), "dd/MM/yyyy") : 'No date'}
-                                      </div>
-                                      <div className="text-xs text-blue-600">
-                                        Items for this date: {selectedOrder.SummaryItems.filter((item: any) => item.summaryDate?.split('T')[0] === date).length} | Total Qty: {selectedOrder.SummaryItems.filter((item: any) => item.summaryDate?.split('T')[0] === date).reduce((acc: number, item: any) => acc + Number(item.qty || 0), 0)}
-                                      </div>
-                                    </div>
-                                  ))}
-                                </div>
-                              )}
-
-                              {/* Stock Release Instructions */}
-                              {selectedOrder.SummaryItems && selectedOrder.SummaryItems.length > 0 && selectedOrder.status === "Scheduled" && (
-                                <div className="bg-yellow-50 p-3 rounded-lg border border-yellow-200">
-                                  <div className="font-medium text-yellow-800 mb-2 text-sm">Stock Release Instructions:</div>
-                                  <ul className="text-xs text-yellow-700 space-y-1 list-disc list-inside">
-                                    <li>Release items only from the assigned Batch numbers shown above</li>
-                                    <li>Check the release status before proceeding with stock release</li>
-                                    <li>Items marked as "Released" have already been processed</li>
-                                    <li>Items marked as "Pending" are waiting for release approval</li>
-                                    <li>Verify quantities against Batch records before release</li>
-                                    <li>Report any discrepancies immediately to the warehouse supervisor</li>
-                                  </ul>
-                                </div>
-                              )}
-                              {/* Approve button for assigned route & driver, all items have storeId not empty */}
-                              {((selectedOrder.Route?.id && selectedOrder.Driver?.id)
-                                || !selectedOrder.SalesOrder.isDelivery)
-                                && selectedOrder.status !== "Approved"
-                                && selectedOrder.status !== "Scheduled"
-                                && selectedOrder.status !== "Dispatched"
-                                && selectedOrder.status !== "Delivered"
-                                && selectedOrder.DeliveryOrderItems.every((item: any) => item.storeId)
-                                && (
-                                  <div className="flex justify-end pt-2">
-                                    <Button
-                                      className="bg-green-600 text-white hover:bg-green-700"
-                                      onClick={() => handleApproveOrder(selectedOrder)}
-                                      disabled={approveLoading}
-                                    >
-                                      {approveLoading ? (
-                                        <>
-                                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                          Approving...
-                                        </>
-                                      ) : (
-                                        "Approve Delivery Order"
-                                      )}
-                                    </Button>
-                                  </div>
-                                )}
-                              {/* Cancel Delivery Order button for Approved orders */}
-                              {selectedOrder?.status === "Approved" && (
-                                <div className="flex justify-end pt-4 border-t mt-4">
-                                  <Button
-                                    variant="outline"
-                                    className="text-red-600 border-red-300 hover:bg-red-50 hover:text-red-700"
-                                    onClick={() => {
-                                      setCancelReason("")
-                                      setCancelReasonError("")
-                                      setCancelDialogOpen(true)
-                                    }}
-                                  >
-                                    <XCircle className="h-4 w-4 mr-2" />
-                                    Cancel Delivery Order
-                                  </Button>
-                                </div>
-                              )}
-                            </div>
-                          )}
-                        </DialogContent>
-                      </Dialog>
-                      {/* Cancel Delivery Order Dialog */}
-                      <Dialog open={cancelDialogOpen} onOpenChange={(open) => {
-                        if (!cancelLoading) {
-                          setCancelDialogOpen(open)
-                          if (!open) {
-                            setCancelReason("")
-                            setCancelReasonError("")
+                          if (e.target.checked) {
+                            setSelectedApprovedIds(Array.from(new Set([...(selectedApprovedIds || []), ...selectableIds])));
+                            setSelectedOrdersMap(prev => {
+                              const next = { ...prev };
+                              selectableOrders.forEach(o => { next[o.id] = o; });
+                              return next;
+                            });
+                          } else {
+                            setSelectedApprovedIds((selectedApprovedIds || []).filter(id => !selectableIds.includes(id)));
+                            setSelectedOrdersMap(prev => {
+                              const next = { ...prev };
+                              selectableIds.forEach(id => { delete next[id]; });
+                              return next;
+                            });
                           }
-                        }
-                      }}>
-                        <DialogContent className="max-w-md">
-                          <DialogHeader>
-                            <DialogTitle className="text-red-600 flex items-center gap-2">
-                              <XCircle className="h-5 w-5 text-red-600" />
-                              Cancel Delivery Order
-                            </DialogTitle>
-                          </DialogHeader>
-                          <div className="space-y-4 py-2">
-                            <p className="text-sm text-muted-foreground">
-                              Are you sure you want to cancel Delivery Order <strong>{selectedOrder?.doNumber}</strong>?
-                              {selectedOrder?.SalesOrder?.orderNumber && (
-                                <>
-                                  <br />
-                                  This will also cancel the associated Sales Order <strong>{selectedOrder.SalesOrder.orderNumber}</strong>.
-                                </>
-                              )}
-                            </p>
-
-                            <div className="space-y-2">
-                              <Label htmlFor="cancelReasonInput" className="text-sm font-medium">
-                                Cancellation Reason <span className="text-red-500">*</span>
-                              </Label>
-                              <Textarea
-                                id="cancelReasonInput"
-                                placeholder="Enter reason for cancellation (required)..."
-                                value={cancelReason}
-                                onChange={(e) => {
-                                  setCancelReason(e.target.value)
-                                  if (cancelReasonError && e.target.value.trim()) {
-                                    setCancelReasonError("")
-                                  }
-                                }}
-                                className={cn(
-                                  "min-h-[90px] resize-none",
-                                  cancelReasonError && "border-red-500 focus-visible:ring-red-500"
-                                )}
-                              />
-                              {cancelReasonError && (
-                                <p className="text-xs text-red-600 font-medium">{cancelReasonError}</p>
-                              )}
-                            </div>
-                          </div>
-                          <div className="flex justify-end gap-2 pt-2">
-                            <Button
-                              type="button"
-                              variant="outline"
-                              onClick={() => setCancelDialogOpen(false)}
-                              disabled={cancelLoading}
-                            >
-                              Keep Order
-                            </Button>
-                            <Button
-                              type="button"
-                              className="bg-red-600 hover:bg-red-700 text-white"
-                              onClick={handleCancelOrder}
-                              disabled={cancelLoading || !cancelReason.trim()}
-                            >
-                              {cancelLoading ? (
-                                <>
-                                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                  Cancelling...
-                                </>
-                              ) : (
-                                "Yes, Cancel Order"
-                              )}
-                            </Button>
-                          </div>
-                        </DialogContent>
-                      </Dialog>
-                      {/* Edit Delivery Order Dialog */}
-                      <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
-                        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto">
-                          <DialogHeader>
-                            <DialogTitle>Edit Delivery Order</DialogTitle>
-                          </DialogHeader>
-                          {editOrder && (
-                            <div className="space-y-2">
-                              <div className="grid grid-cols-3 gap-4">
-                                <div>
-                                  <Label htmlFor="doNumber">Delivery Order</Label>
-                                  <Input id="doNumber" value={editOrder.doNumber} disabled />
-                                </div>
-                                <div>
-                                  <Label htmlFor="salesOrderNumber">Sales Order</Label>
-                                  <Input id="salesOrderNumber" value={editOrder.SalesOrder?.orderNumber} disabled />
-                                </div>
-                                <div>
-                                  <Label htmlFor="customerName">Customer</Label>
-                                  <Input id="customerName" value={editOrder.SalesOrder?.Customer?.name} disabled />
-                                </div>
-                                <div>
-                                  <Label htmlFor="scheduledDate">Delivery Date</Label>
-                                  <Input id="scheduledDate" type="date" value={editScheduledDate} onChange={e => setEditScheduledDate(e.target.value)} disabled />
-                                </div>
-                                <div>
-                                  <Label htmlFor="dispatchDate">Dispatch Date</Label>
-                                  <Input id="dispatchDate" type="date" value={format(new Date(editOrder.SalesOrder.dispatchDate), "yyyy-MM-dd")} disabled />
-                                </div>
-                                {/* <div>
-                                  <Label htmlFor="scheduledTime">Delivery Time</Label>
-                                  <Input id="scheduledTime" type="time" value={editOrder.SalesOrder?.timeslot} disabled />
-                                </div> */}
-                              </div>
-                              <div className="grid grid-cols-3 gap-4">
-                                <div className="col-span-2">
-                                  <Label htmlFor="deliveryAddress">Delivery Address</Label>
-                                  <Input id="deliveryAddress" placeholder="Enter delivery address" value={editDeliveryAddress} onChange={e => setEditDeliveryAddress(e.target.value)} disabled={editLoading} />
-                                </div>
-                                <div>
-                                  <Label htmlFor="scheduledTime">Order Type</Label><br />
-                                  <span className={`px-2 py-1 rounded text-xs font-medium ${editOrder.SalesOrder.isDelivery
-                                    ? 'bg-green-100 text-green-700'
-                                    : 'bg-blue-100 text-blue-700'
-                                    }`}>
-                                    {editOrder.SalesOrder.isDelivery ? 'Delivery' : 'Pickup'}
-                                  </span>
-                                </div>
-                              </div>
-                              {editOrder.SalesOrder.isDelivery && (
-                                <div className="grid grid-cols-3 gap-4">
-                                  <div>
-                                    <Label htmlFor="route">Route *</Label>
-                                    <Select value={editRoute} onValueChange={setEditRoute} disabled={editLoading}>
-                                      <SelectTrigger>
-                                        <SelectValue placeholder="Select route" />
-                                      </SelectTrigger>
-                                      <SelectContent>
-                                        {routes.map((route) => (
-                                          <SelectItem key={route.id} value={String(route.id)}>
-                                            {route.name || route.routeName}
-                                          </SelectItem>
-                                        ))}
-                                      </SelectContent>
-                                    </Select>
-                                  </div>
-                                  <div>
-                                    <Label htmlFor="driver">Driver</Label>
-                                    <Select value={editDriver} onValueChange={setEditDriver} disabled={editLoading}>
-                                      <SelectTrigger>
-                                        <SelectValue placeholder="Select driver" />
-                                      </SelectTrigger>
-                                      <SelectContent>
-                                        {drivers.map((driver) => (
-                                          <SelectItem key={driver.id} value={String(driver.id)}>
-                                            {driver.name}
-                                          </SelectItem>
-                                        ))}
-                                      </SelectContent>
-                                    </Select>
-                                  </div>
-                                  <div>
-                                    <Label htmlFor="vehicle">Vehicle</Label>
-                                    <Select value={editVehicle} onValueChange={setEditVehicle} disabled={editLoading}>
-                                      <SelectTrigger>
-                                        <SelectValue placeholder="Select vehicle" />
-                                      </SelectTrigger>
-                                      <SelectContent>
-                                        {vehicles.map((vehicle) => (
-                                          <SelectItem key={vehicle.id} value={String(vehicle.id)}>
-                                            {vehicle.vehicleNumber} - {vehicle.vehicleType}
-                                          </SelectItem>
-                                        ))}
-                                      </SelectContent>
-                                    </Select>
-                                  </div>
-                                </div>
-                              )}
-
-                              <div>
-                                <Label>Delivery Items</Label>
-                                <div className="border rounded-lg overflow-hidden">
-                                  <Table>
-                                    <TableHeader>
-                                      <TableRow className="bg-gray-50">
-                                        <TableHead className="font-semibold">Item</TableHead>
-                                        <TableHead className="font-semibold">Quantity</TableHead>
-                                        <TableHead className="font-semibold">Unit</TableHead>
-                                        <TableHead className="font-semibold">Assigned Batch</TableHead>
-                                        <TableHead className="font-semibold">Release Store</TableHead>
-                                      </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                      {editItems.map((item, index) => {
-                                        const unit = item.Item?.unit || ""
-                                        const batchAvailability = item.batchAvailability
-                                        const selectedBatchId = editItemBatches[item.id]
-                                        const selectedBatch = batchAvailability?.batches?.find((b: any) => String(b.batchId) === selectedBatchId)
-                                        const selectedStoreId = editItemStores[item.id]
-
-                                        // Calculate item availability for the selected store from the fetched stock data
-                                        const itemStocks = editItemStocks[item.id] || []
-                                        const currentStoreStock = itemStocks.find((s: any) => String(s.storeId) === selectedStoreId)
-                                        const storeTotalAvailable = currentStoreStock ? currentStoreStock.availableQty : 0
-
-                                        // Prioritize selected batch qty if one is chosen, otherwise use the selected store's total
-                                        const displayAvailableQty = selectedBatch ? selectedBatch.availableQuantity : storeTotalAvailable
-                                        const hasSufficientStock = displayAvailableQty >= item.qty
-                                        const stockShortage = Math.max(0, item.qty - displayAvailableQty)
-
-                                        return (
-                                          <TableRow key={index} className="hover:bg-gray-50">
-                                            <TableCell className="font-medium">
-                                              <div>
-                                                <div>{item.Item?.name}</div>
-                                                {item.Item?.barcode && (
-                                                  <div className="text-xs text-muted-foreground">{item.Item.barcode}</div>
-                                                )}
-                                              </div>
-                                            </TableCell>
-                                            <TableCell>
-                                              <div className="flex items-center gap-2">
-                                                <Input
-                                                  type="number"
-                                                  placeholder="Qty"
-                                                  value={item.qty}
-                                                  onChange={e => {
-                                                    const updated = [...editItems]
-                                                    updated[index].qty = Number(e.target.value)
-                                                    setEditItems(updated)
-                                                  }}
-                                                  className="w-20"
-                                                />
-                                                {Number(item.freeQty || item.freeIssueQty || 0) > 0 && (
-                                                  <Badge variant="secondary" className="bg-purple-100 text-purple-700 font-semibold border-purple-200 whitespace-nowrap">
-                                                    +{item.freeQty || item.freeIssueQty} Free
-                                                  </Badge>
-                                                )}
-                                              </div>
-                                            </TableCell>
-                                            <TableCell>{unit}</TableCell>
-                                            <TableCell>
-                                              {batchAvailability?.batches && batchAvailability.batches.length > 0 ? (
-                                                <div className="space-y-2">
-                                                  <Select
-                                                    value={selectedBatchId}
-                                                    onValueChange={(value) => {
-                                                      setEditItemBatches(prev => ({
-                                                        ...prev,
-                                                        [item.id]: value
-                                                      }))
-                                                    }}
-                                                    disabled={editLoading}
-                                                  >
-                                                    <SelectTrigger className="w-full">
-                                                      <SelectValue placeholder="Select batch" />
-                                                    </SelectTrigger>
-                                                    <SelectContent>
-                                                      {batchAvailability.batches.map((batch: any) => (
-                                                        <SelectItem key={batch.batchId} value={String(batch.batchId)}>
-                                                          <div className="flex flex-col">
-                                                            <span className="font-medium">{batch.batchNumber}</span>
-                                                            <span className="text-xs text-muted-foreground">
-                                                              Qty: {batch.availableQuantity} | GRN: {batch.grnNumber}
-                                                              {batch.expireDate && ` | Exp: ${format(new Date(batch.expireDate), "yyyy-MM-dd")}`}
-                                                            </span>
-                                                          </div>
-                                                        </SelectItem>
-                                                      ))}
-                                                    </SelectContent>
-                                                  </Select>
-                                                </div>
-                                              ) : (
-                                                <span className="text-gray-500 text-sm">No batches available</span>
-                                              )}
-                                            </TableCell>
-                                            <TableCell>
-                                              {/* Store list dropdown */}
-                                              <Select
-                                                value={editItemStores[item.id]}
-                                                onValueChange={(value) => {
-                                                  setEditItemStores(prev => ({
-                                                    ...prev,
-                                                    [item.id]: value
-                                                  }))
-                                                }}
-                                                disabled={editLoading}
-                                              >
-                                                <SelectTrigger className="w-full">
-                                                  <SelectValue placeholder="Select store" />
-                                                </SelectTrigger>
-                                                <SelectContent>
-                                                  {stores.map((store: any) => {
-                                                    const itemStock = (editItemStocks[item.id] || []).find((s: any) => s.storeId === store.id)
-                                                    const availableQty = itemStock?.availableQty || 0
-                                                    const hasSufficient = availableQty >= item.qty
-
-                                                    return (
-                                                      <SelectItem key={store.id} value={String(store.id)}>
-                                                        <div className="flex items-center justify-between w-full min-w-[200px] gap-2">
-                                                          <span>{store.name}</span>
-                                                          <Badge
-                                                            variant={hasSufficient ? "outline" : "secondary"}
-                                                            className={hasSufficient
-                                                              ? "text-green-600 border-green-200 bg-green-50"
-                                                              : "text-red-500 bg-red-50"
-                                                            }
-                                                          >
-                                                            {availableQty} {unit}
-                                                          </Badge>
-                                                        </div>
-                                                      </SelectItem>
-                                                    )
-                                                  })}
-                                                </SelectContent>
-                                              </Select>
-                                            </TableCell>
-                                          </TableRow>
-                                        )
-                                      })}
-                                    </TableBody>
-                                  </Table>
-                                </div>
-                              </div>
-                              <div className="flex justify-between items-center pt-4 border-t">
-                                <div>
-                                  {/* <div className="text-sm text-muted-foreground">
-                                    Total Weight: {(() => {
-                                      let total = 0;
-                                      for (const item of editItems) {
-                                        const unitWeight = item.Item?.weight || 1;
-                                        total += item.qty * unitWeight;
-                                      }
-                                      return total;
-                                    })()} Kg
-                                  </div> */}
-                                </div>
-                                <Button onClick={handleSaveEdit} disabled={editLoading}>Save Changes</Button>
-                              </div>
-                              {editError && <div className="text-red-600">{editError}</div>}
-                            </div>
-                          )}
-                        </DialogContent>
-                      </Dialog>
+                        }}
+                      />
+                    </TableHead>
+                    <TableHead className="py-1 px-2 h-7">Delivery No.</TableHead>
+                    <TableHead className="py-1 px-2 h-7">Order Date</TableHead>
+                    <TableHead className="py-1 px-2 h-7">Customer</TableHead>
+                    <TableHead className="py-1 px-2 h-7">Dispatch</TableHead>
+                    <TableHead className="py-1 px-2 h-7">Delivery</TableHead>
+                    <TableHead className="py-1 px-2 h-7">Route</TableHead>
+                    <TableHead className="py-1 px-2 h-7">Status</TableHead>
+                    <TableHead className="py-1 px-2 h-7">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {deliveryOrders.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={9} className="text-center text-muted-foreground py-6 text-xs">
+                        {loading ? "Loading delivery orders..." : "No delivery orders found"}
+                      </TableCell>
                     </TableRow>
-                  ))
-                )}
-              </TableBody>
-            </Table>
+                  ) : (
+                    deliveryOrders.map((order: any) => (
+                      <TableRow key={order.id} className="hover:bg-slate-50/90 transition">
+                        <TableCell className="py-1.5 px-2">
+                          {(order.status === "Pending" || order.status === "Approved") && (
+                            <input
+                              className={`h-3.5 w-3.5 cursor-pointer ${order.status === "Approved" ? "accent-green-600" : "accent-amber-600"}`}
+                              type="checkbox"
+                              checked={selectedApprovedIds?.includes(order.id)}
+                              onChange={e => {
+                                if (e.target.checked) {
+                                  setSelectedApprovedIds([...selectedApprovedIds, order.id]);
+                                  setSelectedOrdersMap(prev => ({ ...prev, [order.id]: order }));
+                                } else {
+                                  setSelectedApprovedIds(selectedApprovedIds.filter((id: any) => id !== order.id));
+                                  setSelectedOrdersMap(prev => {
+                                    const copy = { ...prev };
+                                    delete copy[order.id];
+                                    return copy;
+                                  });
+                                }
+                              }}
+                            />
+                          )}
+                        </TableCell>
+                        <TableCell className="py-1.5 px-2 whitespace-nowrap">
+                          <div className="font-semibold text-blue-700 leading-tight">{order.doNumber}</div>
+                          <div className="text-muted-foreground text-[10px]">{order.SalesOrder.orderNumber}</div>
+                        </TableCell>
+                        <TableCell className="py-1.5 px-2 whitespace-nowrap tabular-nums">
+                          {format(new Date(order.orderDate), "yyyy-MM-dd")}
+                        </TableCell>
+                        <TableCell className="py-1.5 px-2 font-medium text-slate-900">
+                          {order.SalesOrder.Customer.name}
+                        </TableCell>
+                        <TableCell className="py-1.5 px-2 whitespace-nowrap tabular-nums">
+                          {format(new Date(order.SalesOrder.dispatchDate), "yyyy-MM-dd")}
+                        </TableCell>
+                        <TableCell className="py-1.5 px-2 whitespace-nowrap tabular-nums">
+                          {order.deliveryDate ? format(new Date(order.deliveryDate), "yyyy-MM-dd") : "-"}
+                        </TableCell>
+                        <TableCell className="py-1.5 px-2 whitespace-nowrap">
+                          <div className="flex items-center gap-1">
+                            <Route className="h-3 w-3 text-muted-foreground shrink-0" />
+                            {order.vehicleId ? (
+                              <span className="font-medium text-slate-700">{order.Route?.routeName}</span>
+                            ) : (
+                              <span className="text-muted-foreground text-[10px]">Not assigned</span>
+                            )}
+                          </div>
+                        </TableCell>
+                        <TableCell className="py-1.5 px-2 whitespace-nowrap">
+                          <div className="flex items-center gap-1">
+                            {getStatusIcon(order.status)}
+                            {getStatusBadge(order.status)}
+                          </div>
+                        </TableCell>
+                        <TableCell className="py-1.5 px-2">
+                          <div className="flex items-center gap-1">
+                            <Button className="h-6 w-6 p-0" variant="outline" size="sm" onClick={() => handleViewDetails(order)} title="View details">
+                              <Eye className="h-3.5 w-3.5 text-blue-600" />
+                            </Button>
+                            <Button className="h-6 w-6 p-0" variant="outline" size="sm" onClick={() => handlePrintPDF(order)} title="Print PDF">
+                              <Printer className="h-3.5 w-3.5 text-green-600" />
+                            </Button>
+                            {order.status === "Pending" && (
+                              <>
+                                <Button className="h-6 w-6 p-0" variant="outline" size="sm" onClick={() => handleEditOrder(order)} title="Edit">
+                                  <Edit className="h-3.5 w-3.5" />
+                                </Button>
+                                {hasPermission("delivery-orders:delete") && (
+                                  <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                      <Button className="h-6 w-6 p-0 hover:bg-red-50 hover:border-red-200" variant="outline" size="sm" title="Delete">
+                                        <Trash2 className="h-3.5 w-3.5 text-red-500" />
+                                      </Button>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                      <AlertDialogHeader>
+                                        <AlertDialogTitle className="text-red-600">Are you sure?</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                          This action cannot be undone. This will permanently delete the Delivery Order.
+                                        </AlertDialogDescription>
+                                      </AlertDialogHeader>
+                                      <AlertDialogFooter>
+                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                        <AlertDialogAction
+                                          className="bg-red-600 hover:bg-red-700 focus:ring-red-500"
+                                          onClick={() => handleDelete(order.id!)}
+                                        >Delete</AlertDialogAction>
+                                      </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                  </AlertDialog>
+                                )}
+                              </>
+                            )}
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
+                </TableBody>
+              </Table>
+            </div>
 
             {/* Results Summary and Pagination */}
             <ResultsSummary />
             <PaginationControls />
           </CardContent>
         </Card>
+
+        {/* View Details Dialog - Compact */}
+        <Dialog open={viewDialogOpen} onOpenChange={setViewDialogOpen}>
+          <DialogContent className="max-w-5xl max-h-[92vh] overflow-y-auto p-3.5 gap-2">
+            <DialogHeader className="pb-2 border-b space-y-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 pr-6">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <DialogTitle className="text-base font-bold tracking-tight">
+                    Delivery Order {selectedOrder?.doNumber}
+                  </DialogTitle>
+                  {selectedOrder && (
+                    <>
+                      {getStatusBadge(selectedOrder.status)}
+                      <span className={`px-1.5 py-0 rounded text-[10px] font-medium leading-5 ${selectedOrder.SalesOrder?.isDelivery
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-blue-100 text-blue-700'
+                        }`}>
+                        {selectedOrder.SalesOrder?.isDelivery ? 'Delivery' : 'Pickup'}
+                      </span>
+                    </>
+                  )}
+                </div>
+                {selectedOrder?.orderDate && (
+                  <span className="text-[11px] text-muted-foreground font-medium">
+                    {format(new Date(selectedOrder.orderDate), "dd MMM yyyy")}
+                  </span>
+                )}
+              </div>
+            </DialogHeader>
+            {selectedOrder && (
+              <div className="space-y-2.5 text-xs">
+                {/* Cancellation Alert */}
+                {selectedOrder.status === "Cancelled" && selectedOrder.cancelReason && (
+                  <div className="bg-red-50 px-2.5 py-1.5 rounded-md border border-red-200 flex items-center gap-2 text-xs">
+                    <span className="font-semibold text-red-800 shrink-0">Cancelled:</span>
+                    <span className="text-red-700">{selectedOrder.cancelReason}</span>
+                  </div>
+                )}
+
+                {/* Metadata Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-x-3 gap-y-1.5 bg-slate-50 border border-slate-200/80 px-2.5 py-2 rounded-md">
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Delivery No.</div>
+                    <div className="text-xs font-semibold text-slate-900">{selectedOrder.doNumber}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Sales Order</div>
+                    <div className="text-xs font-medium">{selectedOrder.SalesOrder?.orderNumber || "-"}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Order Date</div>
+                    <div className="text-xs font-medium">{format(new Date(selectedOrder.orderDate), "yyyy-MM-dd")}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Dispatch Date</div>
+                    <div className="text-xs font-medium">{selectedOrder.SalesOrder?.dispatchDate ? format(new Date(selectedOrder.SalesOrder.dispatchDate), "yyyy-MM-dd") : "-"}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Delivery Date</div>
+                    <div className="text-xs font-medium">{selectedOrder.deliveryDate ? format(new Date(selectedOrder.deliveryDate), "yyyy-MM-dd") : "-"}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Route</div>
+                    <div className="text-xs font-medium truncate">{selectedOrder.Route?.routeName || <span className="text-muted-foreground">Not assigned</span>}</div>
+                  </div>
+                </div>
+
+                {/* Customer & Logistics Strip */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                  <div className={cn(
+                    "border border-blue-200/70 rounded-md px-2.5 py-1.5 bg-blue-50/60",
+                    selectedOrder.SalesOrder?.isDelivery ? "md:col-span-2" : "md:col-span-3"
+                  )}>
+                    <div className="text-[10px] font-semibold uppercase tracking-wide text-blue-800 mb-0.5">Customer & Address</div>
+                    <div className="font-semibold text-xs text-slate-900 leading-tight">{selectedOrder.SalesOrder?.Customer?.name}</div>
+                    {selectedOrder.deliveryAddress && (
+                      <div className="text-[11px] text-slate-600 mt-0.5 truncate">{selectedOrder.deliveryAddress}</div>
+                    )}
+                  </div>
+                  {selectedOrder.SalesOrder?.isDelivery && (
+                    <div className="border border-amber-200/70 rounded-md px-2.5 py-1.5 bg-amber-50/60">
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-amber-800 mb-0.5">Driver & Vehicle</div>
+                      <div className="font-semibold text-xs text-slate-900 leading-tight">
+                        {selectedOrder.Driver?.name || <span className="text-muted-foreground font-normal">Driver not assigned</span>}
+                      </div>
+                      <div className="text-[11px] text-slate-600 mt-0.5">
+                        {selectedOrder.Vehicle?.vehicleNumber || <span className="text-muted-foreground">Vehicle not assigned</span>}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Delivery Items Table */}
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                    Delivery Items ({selectedOrder.DeliveryOrderItems?.length || 0})
+                  </div>
+                  <div className="border rounded-md overflow-hidden">
+                    <div className="max-h-[240px] overflow-y-auto">
+                      <Table className="text-[11px]">
+                        <TableHeader className="sticky top-0 z-10 bg-slate-100">
+                          <TableRow className="h-7 hover:bg-slate-100">
+                            <TableHead className="py-1 px-2 h-7">Item</TableHead>
+                            <TableHead className="py-1 px-2 h-7 text-right">Quantity</TableHead>
+                            <TableHead className="py-1 px-2 h-7">Assigned Batch</TableHead>
+                            <TableHead className="py-1 px-2 h-7">Release Store</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {selectedOrder.DeliveryOrderItems && selectedOrder.DeliveryOrderItems.length > 0 ? (
+                            selectedOrder.DeliveryOrderItems.map((item: any, idx: number) => {
+                              const summaryItems = selectedOrder.SummaryItems?.filter((summary: any) =>
+                                summary.deliveryOrderItemId === item.id
+                              ) || []
+
+                              return (
+                                <TableRow key={idx} className="hover:bg-slate-50/80">
+                                  <TableCell className="font-medium py-1 px-2 text-slate-900">{item.Item?.name}</TableCell>
+                                  <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                    <span className="font-medium">{item.qty} {item.Item?.unit}</span>
+                                    {Number(item.freeQty || 0) > 0 && (
+                                      <Badge variant="secondary" className="ml-1 bg-purple-50 text-purple-700 font-semibold border border-purple-200 text-[10px] px-1 py-0 h-4">
+                                        +{item.freeQty}F
+                                      </Badge>
+                                    )}
+                                    {(selectedOrder?.status === "Finalized" || selectedOrder?.status === "Delivered") && (
+                                      <span className="ml-1.5 text-[10px] text-green-700 font-medium">
+                                        (Acc: {item.acceptedQty} {item.Item?.unit})
+                                      </span>
+                                    )}
+                                  </TableCell>
+                                  <TableCell className="py-1 px-2">
+                                    {item?.Batch ? (
+                                      <span className="font-mono text-[10px] bg-slate-100 px-1.5 py-0.5 rounded">{item?.Batch?.batchNumber}</span>
+                                    ) : (
+                                      <span className="text-muted-foreground">No batch</span>
+                                    )}
+                                  </TableCell>
+                                  <TableCell className="py-1 px-2">
+                                    {item.storeId ? (
+                                      <span className="font-medium text-blue-700">
+                                        {item.ReleaseStore?.name || stores.find(s => s.id === item.storeId)?.name || 'Store not found'}
+                                      </span>
+                                    ) : summaryItems.length > 0 ? (
+                                      <div className="flex flex-wrap gap-1">
+                                        {summaryItems.map((summary: any, summaryIdx: number) => (
+                                          <span key={summaryIdx} className="text-slate-600">
+                                            {summary.ReleaseStore?.name || 'Not assigned'}
+                                          </span>
+                                        ))}
+                                      </div>
+                                    ) : (
+                                      <span className="text-muted-foreground">No store</span>
+                                    )}
+                                  </TableCell>
+                                </TableRow>
+                              )
+                            })
+                          ) : (
+                            <TableRow>
+                              <TableCell colSpan={4} className="text-center text-muted-foreground py-4 text-xs">
+                                No delivery items found
+                              </TableCell>
+                            </TableRow>
+                          )}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Finalization section for In Transit orders */}
+                {selectedOrder?.status === "In Transit" && (
+                  <div className="space-y-2">
+                    <div className="bg-orange-50 px-2.5 py-2 rounded-md border border-orange-200 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <span className="font-semibold text-orange-900">Delivery Finalization:</span>
+                        <span className="text-[11px] text-orange-700 ml-1.5">Record actual quantities received to update inventory and complete delivery.</span>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={handleQuickFillAccepted}
+                        disabled={finalizeLoading}
+                        className="h-7 px-2 text-xs text-green-700 border-green-300 hover:bg-green-50 bg-white"
+                      >
+                        Quick Fill - All Accepted
+                      </Button>
+                    </div>
+
+                    {finalizeError && (
+                      <div className="bg-red-50 px-2.5 py-1.5 rounded-md border border-red-200 text-red-700 text-xs">
+                        {finalizeError}
+                      </div>
+                    )}
+
+                    <div className="border rounded-md overflow-hidden">
+                      <div className="max-h-[220px] overflow-y-auto">
+                        <Table className="text-[11px]">
+                          <TableHeader className="sticky top-0 z-10 bg-slate-100">
+                            <TableRow className="h-7 hover:bg-slate-100">
+                              <TableHead className="py-1 px-2 h-7">Item</TableHead>
+                              <TableHead className="py-1 px-2 h-7 text-right">Orig. Qty</TableHead>
+                              <TableHead className="py-1 px-2 h-7">Accepted</TableHead>
+                              <TableHead className="py-1 px-2 h-7">Rejected</TableHead>
+                              <TableHead className="py-1 px-2 h-7">Damaged</TableHead>
+                              <TableHead className="py-1 px-2 h-7">Weight Diff</TableHead>
+                              <TableHead className="py-1 px-2 h-7 text-right">Check</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {selectedOrder.DeliveryOrderItems?.map((item: any, idx: number) => {
+                              const quantities = itemQuantities[item.id] || {
+                                acceptedQty: item.qty,
+                                rejectedQty: 0,
+                                damagedQty: 0,
+                                weightDiffQty: 0
+                              }
+
+                              const totalCheck = quantities.acceptedQty + quantities.rejectedQty +
+                                quantities.damagedQty + quantities.weightDiffQty
+                              const isValid = totalCheck === item.qty
+
+                              return (
+                                <TableRow key={idx} className={`hover:bg-slate-50 ${!isValid ? 'bg-red-50/70' : ''}`}>
+                                  <TableCell className="py-1 px-2 font-medium">
+                                    {item.Item?.name}
+                                    {item.Item?.unit && <span className="ml-1 text-[10px] text-muted-foreground">({item.Item.unit})</span>}
+                                  </TableCell>
+                                  <TableCell className="py-1 px-2 text-right font-semibold text-blue-700 tabular-nums">
+                                    {item.qty}
+                                  </TableCell>
+                                  <TableCell className="py-1 px-2">
+                                    <Input
+                                      type="number"
+                                      min="0"
+                                      max={item.qty}
+                                      value={quantities.acceptedQty}
+                                      onChange={(e) => updateItemQuantity(item.id, 'acceptedQty', Number(e.target.value))}
+                                      className="w-16 h-7 px-1.5 text-xs"
+                                      disabled={finalizeLoading}
+                                    />
+                                  </TableCell>
+                                  <TableCell className="py-1 px-2">
+                                    <Input
+                                      type="number"
+                                      min="0"
+                                      value={quantities.rejectedQty}
+                                      onChange={(e) => updateItemQuantity(item.id, 'rejectedQty', Number(e.target.value))}
+                                      className="w-16 h-7 px-1.5 text-xs"
+                                      disabled={finalizeLoading}
+                                    />
+                                  </TableCell>
+                                  <TableCell className="py-1 px-2">
+                                    <Input
+                                      type="number"
+                                      min="0"
+                                      value={quantities.damagedQty}
+                                      onChange={(e) => updateItemQuantity(item.id, 'damagedQty', Number(e.target.value))}
+                                      className="w-16 h-7 px-1.5 text-xs"
+                                      disabled={finalizeLoading}
+                                    />
+                                  </TableCell>
+                                  <TableCell className="py-1 px-2">
+                                    <Input
+                                      type="number"
+                                      value={quantities.weightDiffQty}
+                                      onChange={(e) => updateItemQuantity(item.id, 'weightDiffQty', Number(e.target.value))}
+                                      className="w-16 h-7 px-1.5 text-xs"
+                                      disabled={finalizeLoading}
+                                    />
+                                  </TableCell>
+                                  <TableCell className="py-1 px-2 text-right tabular-nums">
+                                    <span className={`font-semibold ${isValid ? 'text-green-600' : 'text-red-600'}`}>
+                                      {totalCheck}
+                                    </span>
+                                    {!isValid && (
+                                      <div className="text-[10px] text-red-500 leading-tight">
+                                        {totalCheck > item.qty ? 'Over' : 'Under'} {Math.abs(totalCheck - item.qty)}
+                                      </div>
+                                    )}
+                                  </TableCell>
+                                </TableRow>
+                              )
+                            })}
+                          </TableBody>
+                        </Table>
+                      </div>
+                    </div>
+
+                    {/* Compact Finalization Summary */}
+                    <div className="bg-blue-50/70 px-3 py-2 rounded-md border border-blue-200/80 grid grid-cols-4 gap-2 text-center text-xs tabular-nums">
+                      <div>
+                        <div className="font-bold text-sm text-green-700">{Object.values(itemQuantities).reduce((sum, qty) => sum + qty.acceptedQty, 0)}</div>
+                        <div className="text-[10px] text-green-800">Accepted</div>
+                      </div>
+                      <div>
+                        <div className="font-bold text-sm text-red-600">{Object.values(itemQuantities).reduce((sum, qty) => sum + qty.rejectedQty, 0)}</div>
+                        <div className="text-[10px] text-red-700">Rejected</div>
+                      </div>
+                      <div>
+                        <div className="font-bold text-sm text-orange-600">{Object.values(itemQuantities).reduce((sum, qty) => sum + qty.damagedQty, 0)}</div>
+                        <div className="text-[10px] text-orange-700">Damaged</div>
+                      </div>
+                      <div>
+                        <div className="font-bold text-sm text-purple-600">{Object.values(itemQuantities).reduce((sum, qty) => sum + qty.weightDiffQty, 0)}</div>
+                        <div className="text-[10px] text-purple-700">Weight Diff</div>
+                      </div>
+                    </div>
+
+                    <div className="flex justify-end gap-1.5 pt-2 border-t">
+                      <Button size="sm" variant="outline" className="h-7 px-2.5 text-xs" onClick={() => setViewDialogOpen(false)} disabled={finalizeLoading}>
+                        Cancel
+                      </Button>
+                      <Button
+                        size="sm"
+                        onClick={handleFinalizeDelivery}
+                        disabled={
+                          finalizeLoading ||
+                          Object.keys(itemQuantities).length === 0 ||
+                          selectedOrder?.DeliveryOrderItems?.some((item: any) => {
+                            const quantities = itemQuantities[item.id] || {}
+                            const total = (quantities.acceptedQty || 0) + (quantities.rejectedQty || 0) +
+                              (quantities.damagedQty || 0) + (quantities.weightDiffQty || 0)
+                            return total !== item.qty
+                          })
+                        }
+                        className="h-7 px-2.5 text-xs bg-green-600 hover:bg-green-700"
+                      >
+                        {finalizeLoading ? "Finalizing..." : "Finalize Delivery"}
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Confirm Delivery section for Dispatched orders */}
+                {selectedOrder?.status === "Dispatched" && (
+                  <div className="space-y-2">
+                    <div className="bg-green-50 px-3 py-2 rounded-md border border-green-200 flex items-center justify-between gap-2">
+                      <div className="text-xs text-green-800">
+                        <span className="font-semibold">Delivery Dispatched:</span> Click confirm to mark this order as delivered.
+                      </div>
+                      <div className="flex gap-1.5 shrink-0">
+                        <Button size="sm" variant="outline" className="h-7 px-2.5 text-xs bg-white" onClick={() => setViewDialogOpen(false)} disabled={confirmLoading}>
+                          Close
+                        </Button>
+                        <Button size="sm" onClick={handleConfirmDelivered} disabled={confirmLoading} className="h-7 px-2.5 text-xs bg-blue-600 hover:bg-blue-700">
+                          {confirmLoading ? "Confirming..." : "Confirm Delivered"}
+                        </Button>
+                      </div>
+                    </div>
+                    {confirmError && (
+                      <div className="bg-red-50 px-2.5 py-1.5 rounded-md border border-red-200 text-red-700 text-xs">
+                        {confirmError}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Stock Release Summary for Scheduled orders */}
+                {selectedOrder.SummaryItems && selectedOrder.SummaryItems.length > 0 && selectedOrder.status === "Scheduled" && (
+                  <div className="bg-blue-50/70 px-3 py-2 rounded-md border border-blue-200/80 space-y-2">
+                    <div className="grid grid-cols-4 gap-2 text-center tabular-nums">
+                      <div>
+                        <div className="text-sm font-bold text-blue-700">{selectedOrder.SummaryItems.length}</div>
+                        <div className="text-[10px] text-blue-800">Items</div>
+                      </div>
+                      <div>
+                        <div className="text-sm font-bold text-purple-700">
+                          {selectedOrder.SummaryItems.reduce((acc: number, item: any) => acc + Number(item.qty || 0), 0)}
+                        </div>
+                        <div className="text-[10px] text-purple-800">Total Qty</div>
+                      </div>
+                      <div>
+                        <div className="text-sm font-bold text-green-700">
+                          {selectedOrder.SummaryItems.filter((item: any) => item.isReleased).reduce((acc: number, item: any) => acc + Number(item.qty || 0), 0)}
+                        </div>
+                        <div className="text-[10px] text-green-800">Released</div>
+                      </div>
+                      <div>
+                        <div className="text-sm font-bold text-orange-600">
+                          {selectedOrder.SummaryItems.filter((item: any) => !item.isReleased).reduce((acc: number, item: any) => acc + Number(item.qty || 0), 0)}
+                        </div>
+                        <div className="text-[10px] text-orange-700">Pending</div>
+                      </div>
+                    </div>
+                    {Array.from(new Set(selectedOrder.SummaryItems.map((item: any) => item.summaryDate?.split('T')[0]))).map((date: any) => (
+                      <div key={date} className="pt-1.5 border-t border-blue-200/70 flex flex-wrap justify-between text-[11px] text-blue-800">
+                        <span>Summary Date: <b>{date ? format(new Date(date), "dd/MM/yyyy") : 'No date'}</b></span>
+                        <span>
+                          Items: <b>{selectedOrder.SummaryItems.filter((item: any) => item.summaryDate?.split('T')[0] === date).length}</b> • Qty: <b>{selectedOrder.SummaryItems.filter((item: any) => item.summaryDate?.split('T')[0] === date).reduce((acc: number, item: any) => acc + Number(item.qty || 0), 0)}</b>
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Compact Footer Actions (when not In Transit / Dispatched) */}
+                {selectedOrder?.status !== "In Transit" && selectedOrder?.status !== "Dispatched" && (
+                  <div className="flex justify-between items-center pt-2 border-t gap-2">
+                    <div>
+                      {selectedOrder?.status === "Approved" && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="h-7 px-2.5 text-xs text-red-600 border-red-300 hover:bg-red-50 hover:text-red-700"
+                          onClick={() => {
+                            setCancelReason("")
+                            setCancelReasonError("")
+                            setCancelDialogOpen(true)
+                          }}
+                        >
+                          <XCircle className="h-3.5 w-3.5 mr-1.5" />
+                          Cancel Delivery Order
+                        </Button>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      {((selectedOrder.Route?.id && selectedOrder.Driver?.id) || !selectedOrder.SalesOrder?.isDelivery)
+                        && selectedOrder.status !== "Approved"
+                        && selectedOrder.status !== "Scheduled"
+                        && selectedOrder.status !== "Dispatched"
+                        && selectedOrder.status !== "Delivered"
+                        && selectedOrder.status !== "Cancelled"
+                        && selectedOrder.DeliveryOrderItems?.every((item: any) => item.storeId)
+                        && (
+                          <Button
+                            size="sm"
+                            className="h-7 px-2.5 text-xs bg-green-600 text-white hover:bg-green-700"
+                            onClick={() => handleApproveOrder(selectedOrder)}
+                            disabled={approveLoading}
+                          >
+                            {approveLoading ? (
+                              <>
+                                <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                                Approving...
+                              </>
+                            ) : (
+                              "Approve Delivery Order"
+                            )}
+                          </Button>
+                        )}
+                      <Button size="sm" variant="outline" className="h-7 px-2.5 text-xs" onClick={() => setViewDialogOpen(false)}>
+                        Close
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+
+        {/* Cancel Delivery Order Dialog - Compact */}
+        <Dialog open={cancelDialogOpen} onOpenChange={(open) => {
+          if (!cancelLoading) {
+            setCancelDialogOpen(open)
+            if (!open) {
+              setCancelReason("")
+              setCancelReasonError("")
+            }
+          }
+        }}>
+          <DialogContent className="max-w-md p-3.5 gap-2">
+            <DialogHeader className="pb-1.5 border-b space-y-0">
+              <DialogTitle className="text-sm font-bold text-red-600 flex items-center gap-1.5">
+                <XCircle className="h-4 w-4 text-red-600" />
+                Cancel Delivery Order
+              </DialogTitle>
+            </DialogHeader>
+            <div className="space-y-2.5 text-xs">
+              <p className="text-muted-foreground leading-relaxed">
+                Are you sure you want to cancel Delivery Order <strong className="text-slate-900">{selectedOrder?.doNumber}</strong>?
+                {selectedOrder?.SalesOrder?.orderNumber && (
+                  <> This will also cancel Sales Order <strong className="text-slate-900">{selectedOrder.SalesOrder.orderNumber}</strong>.</>
+                )}
+              </p>
+
+              <div className="space-y-1">
+                <Label htmlFor="cancelReasonInput" className="text-[11px] font-medium text-slate-700">
+                  Cancellation Reason <span className="text-red-500">*</span>
+                </Label>
+                <Textarea
+                  id="cancelReasonInput"
+                  placeholder="Enter reason for cancellation (required)..."
+                  value={cancelReason}
+                  onChange={(e) => {
+                    setCancelReason(e.target.value)
+                    if (cancelReasonError && e.target.value.trim()) {
+                      setCancelReasonError("")
+                    }
+                  }}
+                  className={cn(
+                    "min-h-[75px] text-xs resize-none",
+                    cancelReasonError && "border-red-500 focus-visible:ring-red-500"
+                  )}
+                />
+                {cancelReasonError && (
+                  <p className="text-[11px] text-red-600 font-medium">{cancelReasonError}</p>
+                )}
+              </div>
+            </div>
+            <div className="flex justify-end gap-1.5 pt-2 border-t">
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="h-7 px-2.5 text-xs"
+                onClick={() => setCancelDialogOpen(false)}
+                disabled={cancelLoading}
+              >
+                Keep Order
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                className="h-7 px-2.5 text-xs bg-red-600 hover:bg-red-700 text-white"
+                onClick={handleCancelOrder}
+                disabled={cancelLoading || !cancelReason.trim()}
+              >
+                {cancelLoading ? (
+                  <>
+                    <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                    Cancelling...
+                  </>
+                ) : (
+                  "Yes, Cancel Order"
+                )}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Edit Delivery Order Dialog - Compact */}
+        <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+          <DialogContent className="max-w-6xl max-h-[92vh] overflow-y-auto p-3.5 gap-2">
+            <DialogHeader className="pb-1.5 border-b space-y-0">
+              <div className="flex items-center justify-between gap-2 pr-6">
+                <div className="flex items-center gap-2">
+                  <DialogTitle className="text-base font-bold tracking-tight">
+                    Edit Delivery Order {editOrder?.doNumber ? `— ${editOrder.doNumber}` : ""}
+                  </DialogTitle>
+                  {editOrder && (
+                    <span className={`px-1.5 py-0 rounded text-[10px] font-medium leading-5 ${editOrder.SalesOrder?.isDelivery
+                      ? 'bg-green-100 text-green-700'
+                      : 'bg-blue-100 text-blue-700'
+                      }`}>
+                      {editOrder.SalesOrder?.isDelivery ? 'Delivery' : 'Pickup'}
+                    </span>
+                  )}
+                </div>
+                {editOrder?.SalesOrder?.orderNumber && (
+                  <span className="text-[11px] text-muted-foreground font-mono">SO: {editOrder.SalesOrder.orderNumber}</span>
+                )}
+              </div>
+            </DialogHeader>
+            {editOrder && (
+              <div className="space-y-2.5 text-xs">
+                {/* Compact Form Strip */}
+                <div className="bg-slate-50/70 border border-slate-200/80 rounded-md p-2.5 space-y-2">
+                  <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
+                    <div>
+                      <Label htmlFor="doNumber" className="text-[11px] text-slate-600">Delivery Order</Label>
+                      <Input id="doNumber" className="h-7 text-xs mt-0.5 bg-white" value={editOrder.doNumber} disabled />
+                    </div>
+                    <div>
+                      <Label htmlFor="salesOrderNumber" className="text-[11px] text-slate-600">Sales Order</Label>
+                      <Input id="salesOrderNumber" className="h-7 text-xs mt-0.5 bg-white" value={editOrder.SalesOrder?.orderNumber} disabled />
+                    </div>
+                    <div className="col-span-2">
+                      <Label htmlFor="customerName" className="text-[11px] text-slate-600">Customer</Label>
+                      <Input id="customerName" className="h-7 text-xs mt-0.5 bg-white" value={editOrder.SalesOrder?.Customer?.name} disabled />
+                    </div>
+                    <div>
+                      <Label htmlFor="scheduledDate" className="text-[11px] text-slate-600">Delivery Date</Label>
+                      <Input id="scheduledDate" type="date" className="h-7 text-xs mt-0.5 bg-white" value={editScheduledDate} onChange={e => setEditScheduledDate(e.target.value)} disabled />
+                    </div>
+                    <div>
+                      <Label htmlFor="dispatchDate" className="text-[11px] text-slate-600">Dispatch Date</Label>
+                      <Input id="dispatchDate" type="date" className="h-7 text-xs mt-0.5 bg-white" value={format(new Date(editOrder.SalesOrder.dispatchDate), "yyyy-MM-dd")} disabled />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
+                    <div className={editOrder.SalesOrder?.isDelivery ? "col-span-2 md:col-span-3" : "col-span-2 md:col-span-6"}>
+                      <Label htmlFor="deliveryAddress" className="text-[11px] text-slate-600">Delivery Address</Label>
+                      <Input
+                        id="deliveryAddress"
+                        className="h-7 text-xs mt-0.5 bg-white"
+                        placeholder="Enter delivery address"
+                        value={editDeliveryAddress}
+                        onChange={e => setEditDeliveryAddress(e.target.value)}
+                        disabled={editLoading}
+                      />
+                    </div>
+                    {editOrder.SalesOrder?.isDelivery && (
+                      <>
+                        <div>
+                          <Label htmlFor="route" className="text-[11px] text-slate-600">Route *</Label>
+                          <Select value={editRoute} onValueChange={setEditRoute} disabled={editLoading}>
+                            <SelectTrigger className="h-7 text-xs mt-0.5 bg-white">
+                              <SelectValue placeholder="Select route" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {routes.map((route) => (
+                                <SelectItem className="text-xs" key={route.id} value={String(route.id)}>
+                                  {route.name || route.routeName}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label htmlFor="driver" className="text-[11px] text-slate-600">Driver</Label>
+                          <Select value={editDriver} onValueChange={setEditDriver} disabled={editLoading}>
+                            <SelectTrigger className="h-7 text-xs mt-0.5 bg-white">
+                              <SelectValue placeholder="Select driver" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {drivers.map((driver) => (
+                                <SelectItem className="text-xs" key={driver.id} value={String(driver.id)}>
+                                  {driver.name}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label htmlFor="vehicle" className="text-[11px] text-slate-600">Vehicle</Label>
+                          <Select value={editVehicle} onValueChange={setEditVehicle} disabled={editLoading}>
+                            <SelectTrigger className="h-7 text-xs mt-0.5 bg-white">
+                              <SelectValue placeholder="Select vehicle" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {vehicles.map((vehicle) => (
+                                <SelectItem className="text-xs" key={vehicle.id} value={String(vehicle.id)}>
+                                  {vehicle.vehicleNumber} - {vehicle.vehicleType}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                {/* Compact Delivery Items Table */}
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                    Delivery Items ({editItems.length})
+                  </div>
+                  <div className="border rounded-md overflow-hidden">
+                    <div className="max-h-[280px] overflow-y-auto">
+                      <Table className="text-[11px]">
+                        <TableHeader className="sticky top-0 z-10 bg-slate-100">
+                          <TableRow className="h-7 hover:bg-slate-100">
+                            <TableHead className="py-1 px-2 h-7">Item</TableHead>
+                            <TableHead className="py-1 px-2 h-7">Quantity</TableHead>
+                            <TableHead className="py-1 px-2 h-7">Unit</TableHead>
+                            <TableHead className="py-1 px-2 h-7">Assigned Batch</TableHead>
+                            <TableHead className="py-1 px-2 h-7">Release Store</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {editItems.map((item, index) => {
+                            const unit = item.Item?.unit || ""
+                            const batchAvailability = item.batchAvailability
+                            const selectedBatchId = editItemBatches[item.id]
+
+                            return (
+                              <TableRow key={index} className="hover:bg-slate-50/70">
+                                <TableCell className="py-1 px-2 font-medium">
+                                  <div className="text-slate-900 leading-tight">{item.Item?.name}</div>
+                                  {item.Item?.barcode && (
+                                    <div className="text-[10px] text-muted-foreground">{item.Item.barcode}</div>
+                                  )}
+                                </TableCell>
+                                <TableCell className="py-1 px-2">
+                                  <div className="flex items-center gap-1.5">
+                                    <Input
+                                      type="number"
+                                      placeholder="Qty"
+                                      value={item.qty}
+                                      onChange={e => {
+                                        const updated = [...editItems]
+                                        updated[index].qty = Number(e.target.value)
+                                        setEditItems(updated)
+                                      }}
+                                      className="w-20 h-7 px-1.5 text-xs"
+                                    />
+                                    {Number(item.freeQty || item.freeIssueQty || 0) > 0 && (
+                                      <Badge variant="secondary" className="bg-purple-50 text-purple-700 font-semibold border border-purple-200 text-[10px] px-1 py-0 h-4 whitespace-nowrap">
+                                        +{item.freeQty || item.freeIssueQty}F
+                                      </Badge>
+                                    )}
+                                  </div>
+                                </TableCell>
+                                <TableCell className="py-1 px-2 text-muted-foreground">{unit}</TableCell>
+                                <TableCell className="py-1 px-2">
+                                  {batchAvailability?.batches && batchAvailability.batches.length > 0 ? (
+                                    <Select
+                                      value={selectedBatchId}
+                                      onValueChange={(value) => {
+                                        setEditItemBatches(prev => ({
+                                          ...prev,
+                                          [item.id]: value
+                                        }))
+                                      }}
+                                      disabled={editLoading}
+                                    >
+                                      <SelectTrigger className="w-full h-7 text-xs">
+                                        <SelectValue placeholder="Select batch" />
+                                      </SelectTrigger>
+                                      <SelectContent>
+                                        {batchAvailability.batches.map((batch: any) => (
+                                          <SelectItem className="text-xs" key={batch.batchId} value={String(batch.batchId)}>
+                                            <div className="flex flex-col">
+                                              <span className="font-medium">{batch.batchNumber}</span>
+                                              <span className="text-[10px] text-muted-foreground">
+                                                Qty: {batch.availableQuantity} | GRN: {batch.grnNumber}
+                                                {batch.expireDate && ` | Exp: ${format(new Date(batch.expireDate), "yyyy-MM-dd")}`}
+                                              </span>
+                                            </div>
+                                          </SelectItem>
+                                        ))}
+                                      </SelectContent>
+                                    </Select>
+                                  ) : (
+                                    <span className="text-muted-foreground">No batches</span>
+                                  )}
+                                </TableCell>
+                                <TableCell className="py-1 px-2">
+                                  <Select
+                                    value={editItemStores[item.id]}
+                                    onValueChange={(value) => {
+                                      setEditItemStores(prev => ({
+                                        ...prev,
+                                        [item.id]: value
+                                      }))
+                                    }}
+                                    disabled={editLoading}
+                                  >
+                                    <SelectTrigger className="w-full h-7 text-xs">
+                                      <SelectValue placeholder="Select store" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      {stores.map((store: any) => {
+                                        const itemStock = (editItemStocks[item.id] || []).find((s: any) => s.storeId === store.id)
+                                        const availableQty = itemStock?.availableQty || 0
+                                        const hasSufficient = availableQty >= item.qty
+
+                                        return (
+                                          <SelectItem className="text-xs" key={store.id} value={String(store.id)}>
+                                            <div className="flex items-center justify-between w-full min-w-[180px] gap-2">
+                                              <span>{store.name}</span>
+                                              <Badge
+                                                variant={hasSufficient ? "outline" : "secondary"}
+                                                className={cn(
+                                                  "text-[10px] px-1 py-0 h-4",
+                                                  hasSufficient
+                                                    ? "text-green-600 border-green-200 bg-green-50"
+                                                    : "text-red-500 bg-red-50"
+                                                )}
+                                              >
+                                                {availableQty} {unit}
+                                              </Badge>
+                                            </div>
+                                          </SelectItem>
+                                        )
+                                      })}
+                                    </SelectContent>
+                                  </Select>
+                                </TableCell>
+                              </TableRow>
+                            )
+                          })}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Compact Footer */}
+                <div className="flex justify-between items-center pt-2 border-t gap-2">
+                  <span className="text-[11px] text-muted-foreground">
+                    Items: <b className="text-slate-900">{editItems.length}</b>
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <Button size="sm" variant="outline" className="h-8 px-3 text-xs" onClick={() => setEditDialogOpen(false)} disabled={editLoading}>
+                      Cancel
+                    </Button>
+                    <Button size="sm" className="h-8 px-3 text-xs" onClick={handleSaveEdit} disabled={editLoading}>
+                      {editLoading ? "Saving..." : "Save Changes"}
+                    </Button>
+                  </div>
+                </div>
+                {editError && <div className="text-xs text-red-600 font-medium">{editError}</div>}
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     </ERPLayout>
   )

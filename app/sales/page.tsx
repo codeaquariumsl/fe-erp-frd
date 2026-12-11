@@ -840,12 +840,12 @@ export default function SalesPage() {
     const endIndex = Math.min(currentPage * itemsPerPage, totalOrders)
 
     return (
-      <div className="flex items-center justify-between text-xs text-muted-foreground py-2 border-t">
+      <div className="flex items-center justify-between text-[11px] text-muted-foreground px-3 py-1.5 border-t bg-slate-50/40">
         <span>
           Showing {startIndex}-{endIndex} of {totalOrders} orders
         </span>
         {isFilterActive && (
-          <span className="flex items-center">
+          <span className="flex items-center text-blue-600 font-medium">
             <Search className="mr-1 h-3 w-3" />
             Filters active
           </span>
@@ -886,31 +886,31 @@ export default function SalesPage() {
     }
 
     return (
-      <div className="flex items-center justify-between py-4">
-        <div className="flex items-center space-x-2">
-          <span className="text-sm text-gray-700">Show</span>
+      <div className="flex items-center justify-between px-3 py-2 border-t text-xs">
+        <div className="flex items-center gap-1.5">
+          <span className="text-[11px] text-muted-foreground">Show</span>
           <Select value={itemsPerPage.toString()} onValueChange={handleItemsPerPageChange}>
-            <SelectTrigger className="w-20 h-8">
+            <SelectTrigger className="w-16 h-7 text-xs">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="5">5</SelectItem>
-              <SelectItem value="10">10</SelectItem>
-              <SelectItem value="25">25</SelectItem>
-              <SelectItem value="50">50</SelectItem>
-              <SelectItem value="100">100</SelectItem>
+              <SelectItem className="text-xs" value="5">5</SelectItem>
+              <SelectItem className="text-xs" value="10">10</SelectItem>
+              <SelectItem className="text-xs" value="25">25</SelectItem>
+              <SelectItem className="text-xs" value="50">50</SelectItem>
+              <SelectItem className="text-xs" value="100">100</SelectItem>
             </SelectContent>
           </Select>
-          <span className="text-sm text-gray-700">entries</span>
+          <span className="text-[11px] text-muted-foreground">entries</span>
         </div>
 
-        <div className="flex items-center space-x-1">
+        <div className="flex items-center gap-1">
           <Button
             variant="outline"
             size="sm"
             onClick={() => handlePageChange(1)}
             disabled={currentPage === 1}
-            className="h-8 w-8 p-0"
+            className="h-7 w-7 p-0 text-xs"
           >
             {'<<'}
           </Button>
@@ -919,7 +919,7 @@ export default function SalesPage() {
             size="sm"
             onClick={() => handlePageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="h-8 w-8 p-0"
+            className="h-7 w-7 p-0 text-xs"
           >
             {'<'}
           </Button>
@@ -931,7 +931,7 @@ export default function SalesPage() {
               size="sm"
               onClick={() => typeof page === 'number' && handlePageChange(page)}
               disabled={typeof page !== 'number'}
-              className="h-8 w-8 p-0"
+              className="h-7 min-w-7 px-1.5 text-xs"
             >
               {page}
             </Button>
@@ -942,7 +942,7 @@ export default function SalesPage() {
             size="sm"
             onClick={() => handlePageChange(currentPage + 1)}
             disabled={currentPage === total}
-            className="h-8 w-8 p-0"
+            className="h-7 w-7 p-0 text-xs"
           >
             {'>'}
           </Button>
@@ -951,7 +951,7 @@ export default function SalesPage() {
             size="sm"
             onClick={() => handlePageChange(total)}
             disabled={currentPage === total}
-            className="h-8 w-8 p-0"
+            className="h-7 w-7 p-0 text-xs"
           >
             {'>>'}
           </Button>
@@ -1243,53 +1243,54 @@ export default function SalesPage() {
   }
 
   const getStatusBadge = (status: string) => {
+    const base = "px-1.5 py-0 h-5 text-[10px] font-medium"
     switch (status) {
       case "Pending":
         return (
-          <Badge variant="secondary" className="bg-gray-100 text-gray-800">
+          <Badge variant="secondary" className={cn(base, "bg-gray-100 text-gray-700")}>
             Pending
           </Badge>
         )
       case "Approved":
         return (
-          <Badge variant="secondary" className="bg-green-100 text-green-800">
+          <Badge variant="secondary" className={cn(base, "bg-green-100 text-green-800")}>
             Approved
           </Badge>
         )
       case "Dispatched":
         return (
-          <Badge variant="secondary" className="bg-indigo-100 text-indigo-800">
+          <Badge variant="secondary" className={cn(base, "bg-indigo-100 text-indigo-800")}>
             Dispatched
           </Badge>
         )
       case "Scheduled":
         return (
-          <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+          <Badge variant="secondary" className={cn(base, "bg-blue-100 text-blue-800")}>
             Scheduled
           </Badge>
         )
       case "In Transit":
         return (
-          <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">
+          <Badge variant="secondary" className={cn(base, "bg-yellow-100 text-yellow-800")}>
             In Transit
           </Badge>
         )
       case "Finalized":
         return (
-          <Badge variant="secondary" className="bg-purple-100 text-purple-800">
+          <Badge variant="secondary" className={cn(base, "bg-purple-100 text-purple-800")}>
             Finalized
           </Badge>
         )
       case "Delivered":
         return (
-          <Badge variant="default" className="bg-green-600 text-white">
+          <Badge variant="default" className={cn(base, "bg-green-600 text-white")}>
             Delivered
           </Badge>
         )
       case "Cancelled":
-        return <Badge variant="destructive">Cancelled</Badge>
+        return <Badge variant="destructive" className={base}>Cancelled</Badge>
       default:
-        return <Badge variant="outline">{status}</Badge>
+        return <Badge variant="outline" className={base}>{status}</Badge>
     }
   }
 
@@ -1391,14 +1392,14 @@ export default function SalesPage() {
     const routeName = order.Route?.routeName || routes.find(r => String(r.id) === String(order.routeId))?.routeName
     return (
       <div className="flex items-center gap-1 flex-wrap">
-        <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${order.isDelivery
+        <span className={`px-1 py-0 rounded text-[10px] font-medium leading-4 ${order.isDelivery
           ? 'bg-green-100 text-green-700'
           : 'bg-blue-100 text-blue-700'
           }`}>
           {order.isDelivery ? 'Delivery' : 'Pickup'}
         </span>
         {routeName && (
-          <span className="px-1.5 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-700">
+          <span className="px-1 py-0 rounded text-[10px] font-medium leading-4 bg-purple-100 text-purple-700">
             {routeName}
           </span>
         )}
@@ -1432,7 +1433,7 @@ export default function SalesPage() {
     return (
       <Badge
         variant="outline"
-        className={cn("text-[11px] px-1.5 py-0 max-w-[160px] truncate", colorClass)}
+        className={cn("text-[10px] px-1.5 py-0 h-5 max-w-[140px] truncate", colorClass)}
         title={pm}
       >
         {pm}
@@ -1441,21 +1442,21 @@ export default function SalesPage() {
   }
 
   const renderOrderActions = (order: SalesOrder) => (
-    <div className="flex items-center space-x-2">
-      <Button className="h-8 w-8" variant="outline" size="sm" onClick={() => setViewOrder(order)}>
-        <Eye className="h-4 w-4 text-blue-700" />
+    <div className="flex items-center gap-1">
+      <Button className="h-6 w-6 p-0" variant="outline" size="sm" onClick={() => setViewOrder(order)} title="View order">
+        <Eye className="h-3.5 w-3.5 text-blue-700" />
       </Button>
 
       {(order.status === "Pending" || order.status === "Processing") && (
-        <Button className="h-8 w-8" variant="outline" size="sm" onClick={() => setEditOrder(order)}>
-          <Edit className="h-4 w-4" />
+        <Button className="h-6 w-6 p-0" variant="outline" size="sm" onClick={() => setEditOrder(order)} title="Edit order">
+          <Edit className="h-3.5 w-3.5" />
         </Button>
       )}
       {(order.status === "Pending" || order.status === "Processing" || order.status === "Cancelled") && (
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="outline" size="sm" className="h-8 w-8 hover:bg-red-50 hover:border-red-200">
-              <Trash2 className="h-4 w-4 text-red-600" />
+            <Button variant="outline" size="sm" className="h-6 w-6 p-0 hover:bg-red-50 hover:border-red-200" title="Delete order">
+              <Trash2 className="h-3.5 w-3.5 text-red-600" />
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
@@ -2077,27 +2078,28 @@ export default function SalesPage() {
 
   return (
     <ERPLayout>
-      <div className="space-y-2">
-        <div className="flex items-center justify-between">
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h1 className="text-3xl font-bold">Sales Orders</h1>
-            <p className="text-muted-foreground">Manage customer orders and deliveries</p>
+            <h1 className="text-xl font-bold leading-tight">Sales Orders</h1>
+            <p className="text-xs text-muted-foreground">Manage customer orders and deliveries</p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <Button
               variant="outline"
+              size="sm"
               onClick={exportSalesOrdersExcel}
               disabled={exporting}
-              className="border-green-600 text-green-700 hover:bg-green-50"
+              className="h-8 text-xs border-green-600 text-green-700 hover:bg-green-50"
             >
-              {exporting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <FileDown className="h-4 w-4 mr-2" />}
+              {exporting ? <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" /> : <FileDown className="h-3.5 w-3.5 mr-1.5" />}
               {exporting ? "Exporting..." : "Export Excel"}
             </Button>
 
             <Dialog open={openDialog} onOpenChange={setOpenDialog}>
               <DialogTrigger asChild>
-                <Button onClick={() => {
+                <Button size="sm" className="h-8 text-xs" onClick={() => {
                   setNewOrder({
                     customerId: "",
                     routeId: "",
@@ -2114,474 +2116,239 @@ export default function SalesPage() {
                   })
                   setOpenDialog(true)
                 }}>
-                  <Plus className="h-4 w-4 mr-2" />
+                  <Plus className="h-3.5 w-3.5 mr-1.5" />
                   Create New Order
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto">
-                <DialogHeader>
-                  <DialogTitle>Create New Sales Order</DialogTitle>
+              <DialogContent className="max-w-6xl max-h-[92vh] overflow-y-auto p-3.5 gap-2">
+                <DialogHeader className="pb-1.5 border-b space-y-0">
+                  <DialogTitle className="text-base font-bold tracking-tight">Create New Sales Order</DialogTitle>
                 </DialogHeader>
-                <div className="space-y-4">
-                  <div className="grid grid-cols-5 gap-4">
-                    <div>
-                      <Label htmlFor="orderDate">Order Date <span className="text-red-600">*</span></Label>
-                      <Input
-                        disabled
-                        id="orderDate"
-                        type="date"
-                        value={newOrder.orderDate}
-                        onChange={(e) => setNewOrder({ ...newOrder, orderDate: e.target.value })}
-                      />
-                    </div>
-                    <div className="col-span-2">
-                      <Label htmlFor="customer">Customer <span className="text-red-600">*</span></Label>
-                      <CustomerSelect
-                        customers={customers}
-                        value={newOrder.customerId}
-                        onValueChange={(id) => {
-                          const value = id ? String(id) : ""
-                          setNewOrder((prev) => {
-                            const selectedCust = customers.find((cust) => String(cust.id) === value)
-                            const defaultDeliveryDate = selectedCust?.type !== "Supermarket" ? getToday() : ""
+                <div className="space-y-2.5 text-xs">
+                  {/* Compact Order Details Form Strip */}
+                  <div className="bg-slate-50/70 border border-slate-200/80 rounded-md p-2.5 space-y-2">
+                    <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
+                      <div>
+                        <Label htmlFor="orderDate" className="text-[11px] text-slate-600">Order Date <span className="text-red-600">*</span></Label>
+                        <Input
+                          disabled
+                          id="orderDate"
+                          type="date"
+                          className="h-7 text-xs mt-0.5 bg-white"
+                          value={newOrder.orderDate}
+                          onChange={(e) => setNewOrder({ ...newOrder, orderDate: e.target.value })}
+                        />
+                      </div>
+                      <div className="col-span-2 md:col-span-3">
+                        <Label htmlFor="customer" className="text-[11px] text-slate-600">Customer <span className="text-red-600">*</span></Label>
+                        <div className="mt-0.5">
+                          <CustomerSelect
+                            customers={customers}
+                            value={newOrder.customerId}
+                            onValueChange={(id) => {
+                              const value = id ? String(id) : ""
+                              setNewOrder((prev) => {
+                                const selectedCust = customers.find((cust) => String(cust.id) === value)
+                                const defaultDeliveryDate = selectedCust?.type !== "Supermarket" ? getToday() : ""
 
-                            return {
-                              ...prev,
-                              customerId: value,
-                              routeId: (selectedCust as any)?.routes?.[0]?.id ? String((selectedCust as any).routes[0].id) : "",
-                              deliveryAddress: selectedCust?.address || "",
-                              isTaxInvoice: selectedCust?.isTaxInclusive || false,
-                              deliveryDate: defaultDeliveryDate,
-                              dispatchDate: "",
-                              timeSlot: ""
-                            }
-                          })
-                        }}
-                        placeholder="Select customer..."
-                        showMainBadge={true}
-                        className="w-full font-normal"
-                      />
-                      {isCheckingLimit && (
-                        <div className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1">
-                          <HourglassIcon className="h-3 w-3 animate-spin" />
-                          <span>Checking credit limit & discounts...</span>
+                                return {
+                                  ...prev,
+                                  customerId: value,
+                                  routeId: (selectedCust as any)?.routes?.[0]?.id ? String((selectedCust as any).routes[0].id) : "",
+                                  deliveryAddress: selectedCust?.address || "",
+                                  isTaxInvoice: selectedCust?.isTaxInclusive || false,
+                                  deliveryDate: defaultDeliveryDate,
+                                  dispatchDate: "",
+                                  timeSlot: ""
+                                }
+                              })
+                            }}
+                            placeholder="Select customer..."
+                            showMainBadge={true}
+                            className="w-full h-7 text-xs font-normal bg-white"
+                          />
                         </div>
-                      )}
-                      {customerOutstanding?.creditExceeded && (
-                        <div className="bg-red-50 border border-red-200 text-red-800 p-3 rounded-md flex items-start gap-3 mt-2 animate-in fade-in slide-in-from-top-1">
-                          <AlertTriangle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
-                          <div className="flex-1">
-                            <p className="font-semibold text-xs">Credit Limit Exceeded!</p>
-                            <p className="text-[10px] leading-tight mt-0.5">
-                              Customer has exceeded their assigned credit limit.
-                            </p>
-                            <div className="grid grid-cols-2 gap-x-4 gap-y-1 mt-2 text-[10px]">
-                              <span>Outstanding:</span>
-                              <span className="font-mono font-bold text-red-700">LKR {parseFloat(customerOutstanding.totalOutstanding).toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
-                              <span>Credit Limit:</span>
-                              <span className="font-mono">LKR {parseFloat(customerOutstanding.creditLimit).toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
+                      </div>
+                      <div>
+                        <Label htmlFor="isDelivery" className="text-[11px] text-slate-600">Order Type</Label>
+                        <div className="flex items-center gap-2 h-7 mt-0.5">
+                          <span className={`text-[11px] ${!newOrder.isDelivery ? 'text-blue-600 font-semibold' : 'text-muted-foreground'}`}>
+                            Pickup
+                          </span>
+                          <Switch
+                            id="isDelivery"
+                            checked={newOrder.isDelivery}
+                            onCheckedChange={(checked) => {
+                              const updatedOrder = {
+                                ...newOrder,
+                                isDelivery: checked,
+                                deliveryDate: !checked ? getToday() : newOrder.deliveryDate,
+                                dispatchDate: "",
+                                timeSlot: ""
+                              }
+                              setNewOrder(updatedOrder)
+                            }}
+                          />
+                          <span className={`text-[11px] ${newOrder.isDelivery ? 'text-green-600 font-semibold' : 'text-muted-foreground'}`}>
+                            Delivery
+                          </span>
+                        </div>
+                      </div>
+                      <div>
+                        <Label htmlFor="isTaxInvoice" className="text-[11px] text-slate-600">Invoice Type</Label>
+                        <div className="flex items-center gap-2 h-7 mt-0.5">
+                          <span className={`text-[11px] ${!newOrder.isTaxInvoice ? 'text-blue-600 font-semibold' : 'text-muted-foreground'}`}>
+                            Regular
+                          </span>
+                          <Switch
+                            id="isTaxInvoice"
+                            checked={newOrder.isTaxInvoice && (selectedCustomer?.isTaxInclusive || false)}
+                            disabled={!selectedCustomer?.isTaxInclusive}
+                            onCheckedChange={(checked) => {
+                              setNewOrder({ ...newOrder, isTaxInvoice: checked && (selectedCustomer?.isTaxInclusive || false) })
+                            }}
+                          />
+                          <span className={`text-[11px] ${newOrder.isTaxInvoice && selectedCustomer?.isTaxInclusive ? 'text-green-600 font-semibold' : 'text-muted-foreground'}`}>
+                            Tax
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Inline Customer Status / Credit Alerts */}
+                    {(isCheckingLimit || customerOutstanding?.creditExceeded || (!isCheckingLimit && newOrder.customerId && !customerOutstanding?.creditExceeded && customerOutstanding?.creditLimit > 0) || (selectedCustomer?.isTaxInclusive && newOrder.isTaxInvoice && selectedCustomer?.taxNumber) || (newOrder.customerId && availableItems.length === 0)) && (
+                      <div className="flex flex-wrap items-center gap-2">
+                        {isCheckingLimit && (
+                          <div className="text-[10px] text-muted-foreground flex items-center gap-1">
+                            <HourglassIcon className="h-3 w-3 animate-spin" />
+                            <span>Checking credit limit & discounts...</span>
+                          </div>
+                        )}
+                        {customerOutstanding?.creditExceeded && (
+                          <div className="w-full bg-red-50 border border-red-200 text-red-800 px-2.5 py-1.5 rounded-md flex items-center justify-between gap-2 text-[11px]">
+                            <div className="flex items-center gap-1.5">
+                              <AlertTriangle className="h-3.5 w-3.5 text-red-600 shrink-0" />
+                              <span className="font-semibold">Credit Limit Exceeded!</span>
+                            </div>
+                            <div className="flex items-center gap-3 font-mono text-[10px]">
+                              <span>Out: <b className="text-red-700">LKR {parseFloat(customerOutstanding.totalOutstanding).toLocaleString('en-US', { minimumFractionDigits: 2 })}</b></span>
+                              <span>Limit: <b>LKR {parseFloat(customerOutstanding.creditLimit).toLocaleString('en-US', { minimumFractionDigits: 2 })}</b></span>
                             </div>
                           </div>
-                        </div>
-                      )}
-                      {!isCheckingLimit && newOrder.customerId && !customerOutstanding?.creditExceeded && customerOutstanding?.creditLimit > 0 && (
-                        <div className="bg-green-50 border border-green-100 text-green-800 p-2 rounded-md mt-2 flex items-center gap-2 text-[10px]">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-green-600" />
-                          <span>Credit OK. Available Limit: LKR {(parseFloat(customerOutstanding.creditLimit) - parseFloat(customerOutstanding.totalOutstanding)).toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
-                        </div>
-                      )}
-                      {newOrder.customerId && availableItems.length === 0 && (
-                        <p className="text-xs text-orange-600 mt-1 flex items-center gap-1">
-                          <span>⚠️</span>
-                          <span>No items available for this customer.</span>
-                        </p>
-                      )}
-                    </div>
-                    <div>
-                      <Label htmlFor="isDelivery">Order Type</Label>
-                      <div className="flex items-center space-x-3 mt-2">
-                        <span className={`text-sm ${!newOrder.isDelivery ? 'text-blue-600 font-medium' : 'text-muted-foreground'}`}>
-                          Pickup
-                        </span>
-                        <Switch
-                          id="isDelivery"
-                          checked={newOrder.isDelivery}
-                          onCheckedChange={(checked) => {
-                            // If switching to pickup (checked = false), set delivery date to today
-                            const updatedOrder = {
-                              ...newOrder,
-                              isDelivery: checked,
-                              // Auto-set today's date when switching to pickup
-                              deliveryDate: !checked ? getToday() : newOrder.deliveryDate,
-                              dispatchDate: "",
-                              timeSlot: ""
-                            }
-                            setNewOrder(updatedOrder)
-                          }}
-                        />
-                        <span className={`text-sm ${newOrder.isDelivery ? 'text-green-600 font-medium' : 'text-muted-foreground'}`}>
-                          Delivery
-                        </span>
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        {newOrder.isDelivery ? "Order will be delivered to customer" : "Customer will pickup the order"}
-                      </p>
-                    </div>
-                    <div>
-                      <Label htmlFor="isTaxInvoice">Tax Invoice</Label>
-                      <div className="flex items-center space-x-3 mt-2">
-                        <span className={`text-sm ${!newOrder.isTaxInvoice ? 'text-blue-600 font-medium' : 'text-muted-foreground'}`}>
-                          Regular
-                        </span>
-                        <Switch
-                          id="isTaxInvoice"
-                          checked={newOrder.isTaxInvoice && (selectedCustomer?.isTaxInclusive || false)}
-                          disabled={!selectedCustomer?.isTaxInclusive}
-                          onCheckedChange={(checked) => {
-                            setNewOrder({ ...newOrder, isTaxInvoice: checked && (selectedCustomer?.isTaxInclusive || false) })
-                          }}
-                        />
-                        <span className={`text-sm ${newOrder.isTaxInvoice && selectedCustomer?.isTaxInclusive ? 'text-green-600 font-medium' : 'text-muted-foreground'}`}>
-                          Tax Invoice
-                        </span>
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        {selectedCustomer?.isTaxInclusive
-                          ? newOrder.isTaxInvoice
-                            ? `Tax Number: ${selectedCustomer.taxNumber}`
-                            : "Regular invoice"
-                          : "Customer does not support tax invoices"}
-                      </p>
-                    </div>
-
-                  </div>
-
-                  <div className="grid-cols-5 grid gap-4">
-                    <div>
-                      <Label htmlFor="deliveryDate">{newOrder.isDelivery ? "Delivery Date" : "Pickup Date"}<span className="text-red-600">*</span></Label>
-                      <Input
-                        id="deliveryDate"
-                        type="date"
-                        value={newOrder.deliveryDate}
-                        onChange={(e) => setNewOrder({ ...newOrder, deliveryDate: e.target.value })}
-                        min={getToday()}
-                        disabled={!newOrder.customerId}
-                        placeholder="Select customer first"
-                      />
-                    </div>
-                    <div className="col-span-2">
-                      <Label htmlFor="deliveryAddress">
-                        {newOrder.isDelivery ? "Delivery Address" : "Address"}
-                        <span className="text-red-600">*</span>
-                      </Label>
-                      <Input
-                        id="deliveryAddress"
-                        placeholder={newOrder.isDelivery ? "Enter delivery address" : "Enter address"}
-                        value={newOrder.deliveryAddress}
-                        onChange={(e) => setNewOrder({ ...newOrder, deliveryAddress: e.target.value })}
-                      />
-                    </div>
-
-                    {newOrder.isDelivery && (
-                      <div>
-                        <Label htmlFor="dispatchDate">Dispatch Date<span className="text-red-600">*</span></Label>
-                        <Input
-                          id="dispatchDate"
-                          type="date"
-                          value={newOrder.dispatchDate}
-                          onChange={(e) => setNewOrder({ ...newOrder, dispatchDate: e.target.value })}
-                          min={getToday()}
-                          disabled={!newOrder.customerId}
-                          placeholder="Select customer first"
-                        />
+                        )}
+                        {!isCheckingLimit && newOrder.customerId && !customerOutstanding?.creditExceeded && customerOutstanding?.creditLimit > 0 && (
+                          <div className="bg-green-50 border border-green-200/80 text-green-800 px-2 py-0.5 rounded flex items-center gap-1.5 text-[10px]">
+                            <CheckCircle2 className="h-3 w-3 text-green-600" />
+                            <span>Credit OK • Available: <b>LKR {(parseFloat(customerOutstanding.creditLimit) - parseFloat(customerOutstanding.totalOutstanding)).toLocaleString('en-US', { minimumFractionDigits: 2 })}</b></span>
+                          </div>
+                        )}
+                        {selectedCustomer?.isTaxInclusive && newOrder.isTaxInvoice && selectedCustomer?.taxNumber && (
+                          <span className="bg-blue-50 border border-blue-200/80 text-blue-800 px-2 py-0.5 rounded font-mono text-[10px]">
+                            TIN: {selectedCustomer.taxNumber}
+                          </span>
+                        )}
+                        {newOrder.customerId && availableItems.length === 0 && (
+                          <span className="text-[10px] text-orange-700 bg-orange-50 border border-orange-200 px-2 py-0.5 rounded">
+                            No items available for this customer
+                          </span>
+                        )}
                       </div>
                     )}
-                    <div>
-                      <Label htmlFor="salesPerson">Sales Person</Label>
-                      <Select
-                        value={newOrder.idSalesPerson}
-                        onValueChange={(value) => {
-                          setNewOrder({ ...newOrder, idSalesPerson: value })
-                        }}
-                      >
-                        <SelectTrigger id="salesPerson">
-                          <SelectValue placeholder="Select sales person" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {salesPersons.map((sp) => (
-                            <SelectItem key={sp.id} value={String(sp.id)}>
-                              {sp.fullName}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div>
-                      <Label htmlFor="poNumber">
-                        PO Number
-                      </Label>
-                      <Input
-                        id="poNumber"
-                        placeholder="Enter PO Number"
-                        value={newOrder.poNumber}
-                        onChange={(e) => setNewOrder({ ...newOrder, poNumber: e.target.value })}
-                      />
+
+                    <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
+                      <div>
+                        <Label htmlFor="deliveryDate" className="text-[11px] text-slate-600">
+                          {newOrder.isDelivery ? "Delivery Date" : "Pickup Date"} <span className="text-red-600">*</span>
+                        </Label>
+                        <Input
+                          id="deliveryDate"
+                          type="date"
+                          className="h-7 text-xs mt-0.5 bg-white"
+                          value={newOrder.deliveryDate}
+                          onChange={(e) => setNewOrder({ ...newOrder, deliveryDate: e.target.value })}
+                          min={getToday()}
+                          disabled={!newOrder.customerId}
+                        />
+                      </div>
+                      {newOrder.isDelivery && (
+                        <div>
+                          <Label htmlFor="dispatchDate" className="text-[11px] text-slate-600">Dispatch Date <span className="text-red-600">*</span></Label>
+                          <Input
+                            id="dispatchDate"
+                            type="date"
+                            className="h-7 text-xs mt-0.5 bg-white"
+                            value={newOrder.dispatchDate}
+                            onChange={(e) => setNewOrder({ ...newOrder, dispatchDate: e.target.value })}
+                            min={getToday()}
+                            disabled={!newOrder.customerId}
+                          />
+                        </div>
+                      )}
+                      <div className={newOrder.isDelivery ? "col-span-2" : "col-span-2 md:col-span-3"}>
+                        <Label htmlFor="deliveryAddress" className="text-[11px] text-slate-600">
+                          {newOrder.isDelivery ? "Delivery Address" : "Address"} <span className="text-red-600">*</span>
+                        </Label>
+                        <Input
+                          id="deliveryAddress"
+                          className="h-7 text-xs mt-0.5 bg-white"
+                          placeholder={newOrder.isDelivery ? "Enter delivery address" : "Enter address"}
+                          value={newOrder.deliveryAddress}
+                          onChange={(e) => setNewOrder({ ...newOrder, deliveryAddress: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="salesPerson" className="text-[11px] text-slate-600">Sales Person</Label>
+                        <Select
+                          value={newOrder.idSalesPerson}
+                          onValueChange={(value) => {
+                            setNewOrder({ ...newOrder, idSalesPerson: value })
+                          }}
+                        >
+                          <SelectTrigger id="salesPerson" className="h-7 text-xs mt-0.5 bg-white">
+                            <SelectValue placeholder="Select rep" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {salesPersons.map((sp) => (
+                              <SelectItem className="text-xs" key={sp.id} value={String(sp.id)}>
+                                {sp.fullName}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label htmlFor="poNumber" className="text-[11px] text-slate-600">PO Number</Label>
+                        <Input
+                          id="poNumber"
+                          className="h-7 text-xs mt-0.5 bg-white"
+                          placeholder="PO #"
+                          value={newOrder.poNumber}
+                          onChange={(e) => setNewOrder({ ...newOrder, poNumber: e.target.value })}
+                        />
+                      </div>
                     </div>
                   </div>
 
+                  {/* Compact Order Items Section */}
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <Label>Order Items <span className="text-red-600">*</span></Label>
-                      {newOrder.customerId && (
-                        <div className="text-sm text-muted-foreground">
-                          <span className={`px-2 py-1 rounded-full text-xs font-medium ${availableItems.length > 0
+                    <div className="flex items-center justify-between mb-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-600">
+                          Order Items ({newOrder.items.length}) <span className="text-red-600">*</span>
+                        </span>
+                        {newOrder.customerId && (
+                          <span className={`px-1.5 py-0 rounded-full text-[10px] font-medium ${availableItems.length > 0
                             ? 'bg-green-100 text-green-700'
                             : 'bg-orange-100 text-orange-700'
                             }`}>
-                            {availableItems.length} item{availableItems.length !== 1 ? 's' : ''} available
+                            {availableItems.length} available
                           </span>
-                        </div>
-                      )}
-                    </div>
-                    <Table className="min-w-[700px] max-w-full text-xs">
-                      <TableHeader>
-                        <TableRow className="h-8 bg-gray-100">
-                          <TableHead className="py-1 min-w-[350px]">Item Name</TableHead>
-                          <TableHead className="py-1">Code</TableHead>
-                          <TableHead className="py-1">Quantity</TableHead>
-                          <TableHead className="py-1">Free Qty</TableHead>
-                          <TableHead className="py-1">Price</TableHead>
-                          <TableHead className="py-1">Discount (%)</TableHead>
-                          <TableHead className="py-1">Discounted Price</TableHead>
-                          {(selectedCustomer?.isTaxInclusive || false) && <TableHead className="py-1">Excluding Tax Price</TableHead>}
-                          <TableHead className="py-1">Total</TableHead>
-                          <TableHead className="py-1">Action</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {newOrder.items.length === 0 ? (
-                          <TableRow>
-                            <TableCell colSpan={newOrder.isTaxInvoice && (selectedCustomer?.isTaxInclusive || false) ? 7 : 6} className="text-center py-8 text-muted-foreground">
-                              No items added. Click "Add Item" to get started.
-                            </TableCell>
-                          </TableRow>
-                        ) : (
-                          newOrder.items.map((item, index) => {
-                            const selectedItem = availableItems.find(ai => ai.item.id === item.itemId)
-                            const sellingPrice = selectedItem?.item?.sellingPrice || 0
-                            const unit = selectedItem?.item?.unit
-                            const isTaxItem = item.isTaxItem || selectedItem?.item?.isTaxInclusive || false
-                            const taxRateValue = currentLocation ? parseFloat(currentLocation.taxRate) / 100 : 0.18
-
-                            // Use helper function to calculate item totals
-                            const itemTotals = calculateItemTotals(
-                              item.qty,
-                              sellingPrice,
-                              item.discount || 0,
-                              isTaxItem,
-                              newOrder.isTaxInvoice,
-                              taxRateValue
-                            )
-
-                            return (
-                              <TableRow key={index} className="h-10">
-                                <TableCell className="py-1">
-                                  <Popover open={itemPopoverOpen === index} onOpenChange={(open) => setItemPopoverOpen(open ? index : null)}>
-                                    <PopoverTrigger asChild>
-                                      <Button
-                                        variant="outline"
-                                        role="combobox"
-                                        className="w-full justify-between h-8 font-normal"
-                                      >
-                                        {item.itemId
-                                          ? availableItems.find((ai) => ai.item.id === item.itemId)?.item.name
-                                          : "Select item..."}
-                                        <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                                      </Button>
-                                    </PopoverTrigger>
-                                    <PopoverContent className="w-[350px] p-0" align="start">
-                                      <Command>
-                                        <CommandInput placeholder="Search item..." />
-                                        <CommandList>
-                                          <CommandEmpty>No item found.</CommandEmpty>
-                                          <CommandGroup>
-                                            {availableItems.map((availableItem) => (
-                                              <CommandItem
-                                                key={availableItem.item.id}
-                                                value={availableItem.item.name + " " + (availableItem.item.sku || "")}
-                                                onSelect={() => {
-                                                  const value = availableItem.item.id
-                                                  const selected = availableItems.find(ai => ai.item.id === value)
-                                                  const updatedItems = [...newOrder.items]
-                                                  updatedItems[index] = {
-                                                    ...updatedItems[index],
-                                                    itemId: value,
-                                                    price: selected?.item?.sellingPrice || 0,
-                                                    discount: (() => {
-                                                      const categoryId = selected?.item?.categoryId || selected?.item?.Category?.id
-                                                      const categoryDiscount = selectedCustomer?.CategoryDiscounts?.find(
-                                                        (cd: any) => cd.categoryId === categoryId
-                                                      )
-                                                      return categoryDiscount ? categoryDiscount.discountPercentage : (selectedCustomer?.discountRate || 0)
-                                                    })(),
-                                                    isTaxItem: selected?.item?.isTaxInclusive || false,
-                                                    discountedAmount: 0,
-                                                    excludingTaxAmount: 0,
-                                                    total: 0,
-                                                  }
-                                                  setNewOrder({ ...newOrder, items: updatedItems })
-                                                  setItemPopoverOpen(null)
-                                                }}
-                                              >
-                                                <Check
-                                                  className={cn(
-                                                    "mr-2 h-4 w-4",
-                                                    item.itemId === availableItem.item.id ? "opacity-100" : "opacity-0"
-                                                  )}
-                                                />
-                                                <div className="flex flex-col">
-                                                  <div className="font-medium">{availableItem.item.name}</div>
-                                                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                                                    <span>Stock: {availableItem.availability.totalAvailableQuantity}</span>
-                                                    {availableItem.item.sku && (
-                                                      <>
-                                                        <span>•</span>
-                                                        <span>{availableItem.item.sku}</span>
-                                                      </>
-                                                    )}
-                                                  </div>
-                                                </div>
-                                              </CommandItem>
-                                            ))}
-                                          </CommandGroup>
-                                        </CommandList>
-                                      </Command>
-                                    </PopoverContent>
-                                  </Popover>
-                                </TableCell>
-                                <TableCell className="py-1">
-                                  <span className="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-mono">
-                                    {selectedItem?.customerItemCode?.code}
-                                  </span>
-                                </TableCell>
-                                <TableCell className="py-1">
-                                  <div className="space-y-0.5">
-                                    <div className="flex items-center gap-1">
-                                      <Input
-                                        type="number"
-                                        min={1}
-                                        placeholder="Qty"
-                                        value={item.qty}
-                                        onChange={(e) => {
-                                          const newQty = Number(e.target.value)
-
-                                          if (newQty >= 1) {
-                                            const updatedItems = [...newOrder.items]
-                                            updatedItems[index].qty = newQty
-                                            setNewOrder({ ...newOrder, items: updatedItems })
-                                          }
-                                        }}
-                                        className={`h-8 w-24 ${selectedItem && item.qty > (selectedItem?.availability?.totalAvailableQuantity || 0) ? 'border-amber-500 focus:border-amber-500' : ''}`}
-                                      />
-                                      {unit && <span className="text-xs text-muted-foreground font-medium">{unit}</span>}
-                                    </div>
-                                    {selectedItem && item.qty > (selectedItem?.availability?.totalAvailableQuantity || 0) && (
-                                      <p className="text-xs text-amber-600 font-medium">
-                                        Insufficient stock (Available: {selectedItem.availability?.totalAvailableQuantity || 0})
-                                      </p>
-                                    )}
-                                  </div>
-                                </TableCell>
-                                <TableCell className="py-1">
-                                  {(() => {
-                                    const freeQty = calculateFreeIssueQty(selectedItem, item.qty)
-                                    return freeQty > 0 ? (
-                                      <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-300 font-semibold text-xs">
-                                        +{freeQty} Free
-                                      </Badge>
-                                    ) : (
-                                      <span className="text-xs text-muted-foreground">0</span>
-                                    )
-                                  })()}
-                                </TableCell>
-                                <TableCell className="py-1">
-                                  <span className="text-xs font-medium">LKR {sellingPrice.toLocaleString()}</span>
-                                </TableCell>
-                                <TableCell className="py-1">
-                                  <Input
-                                    type="number"
-                                    min={0}
-                                    max={100}
-                                    placeholder="0"
-                                    value={item.discount || 0}
-                                    onChange={(e) => {
-                                      const value = Number(e.target.value)
-                                      // Validate between 0 and 100
-                                      if (value >= 0 && value <= 100) {
-                                        const updatedItems = [...newOrder.items]
-                                        updatedItems[index].discount = value
-                                        setNewOrder({ ...newOrder, items: updatedItems })
-                                      }
-                                    }}
-                                    className="w-24 h-8"
-                                  />
-                                </TableCell>
-
-                                <TableCell className="py-1">
-                                  <div className="text-xs">
-                                    {isTaxItem ? (
-                                      <span className="font-medium text-green-700">LKR {itemTotals.afterDiscount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                                    ) : (
-                                      <span className="text-muted-foreground">-</span>
-                                    )}
-                                  </div>
-                                </TableCell>
-
-                                {newOrder.isTaxInvoice && (selectedCustomer?.isTaxInclusive || false) && (
-                                  <TableCell className="py-1">
-                                    <div className="text-xs">
-                                      {isTaxItem ? (
-                                        <span className="font-medium text-blue-700">LKR {itemTotals.excludingTaxAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                                      ) : (
-                                        <span className="text-muted-foreground">-</span>
-                                      )}
-                                    </div>
-                                  </TableCell>
-                                )}
-                                <TableCell className="py-1">
-                                  <div className="text-xs">
-                                    {item.discount && item.discount > 0 ? (
-                                      <div>
-                                        <p className="font-medium text-green-700">LKR {itemTotals.total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
-                                      </div>
-                                    ) : (
-                                      <p className="font-medium text-green-700">LKR {itemTotals.total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
-                                    )}
-                                  </div>
-                                </TableCell>
-                                <TableCell className="py-1">
-                                  <Button
-                                    variant="outline"
-                                    size="icon"
-                                    onClick={() => {
-                                      const updatedItems = newOrder.items.filter((_, i) => i !== index)
-                                      setNewOrder({ ...newOrder, items: updatedItems })
-                                    }}
-                                    className="h-7 w-7"
-                                  >
-                                    <Trash2 className="h-3 w-3" />
-                                  </Button>
-                                </TableCell>
-                              </TableRow>
-                            )
-                          })
                         )}
-                      </TableBody>
-                    </Table>
-                    <div className="mt-3 space-y-1">
+                      </div>
                       <Button
                         variant="outline"
                         size="sm"
+                        className="h-7 px-2 text-xs"
                         onClick={() => {
                           const updatedItems = [...newOrder.items, {
                             itemId: 0,
@@ -2605,71 +2372,303 @@ export default function SalesPage() {
                         <Plus className="h-3 w-3 mr-1" />
                         Add Item
                       </Button>
-                      {availableItems.length === 0 && (
-                        <p className="text-xs text-muted-foreground">
-                          Select a customer to add items
-                        </p>
-                      )}
-                      {(() => {
-                        const insufficientItems = newOrder.items
-                          .map((item) => {
-                            const selectedItem = availableItems.find(ai => ai.item.id === item.itemId)
-                            const availableQty = selectedItem?.availability?.totalAvailableQuantity || 0
-                            if (selectedItem && item.qty > availableQty) {
-                              return {
-                                name: selectedItem.item.name,
-                                code: selectedItem.customerItemCode?.code || selectedItem.item.sku || '',
-                                requested: item.qty,
-                                available: availableQty,
-                                unit: selectedItem.item.unit || ''
-                              }
+                    </div>
+                    {(() => {
+                      const showExclTaxCol = Boolean(newOrder.isTaxInvoice && (selectedCustomer?.isTaxInclusive || false))
+                      const effectiveTaxRatePct = currentLocation && parseFloat(currentLocation.taxRate) > 0
+                        ? parseFloat(currentLocation.taxRate)
+                        : 18
+                      const taxRateValue = effectiveTaxRatePct / 100
+
+                      return (
+                        <div className="border rounded-md overflow-hidden">
+                          <div className="max-h-[260px] overflow-y-auto">
+                            <Table className="min-w-[760px] w-full text-[11px]">
+                              <TableHeader className="sticky top-0 z-10 bg-slate-100">
+                                <TableRow className="h-7 hover:bg-slate-100">
+                                  <TableHead className="py-1 px-2 h-7 min-w-[260px]">Item Name</TableHead>
+                                  <TableHead className="py-1 px-2 h-7">Code</TableHead>
+                                  <TableHead className="py-1 px-2 h-7">Qty</TableHead>
+                                  <TableHead className="py-1 px-2 h-7 text-center">Free</TableHead>
+                                  <TableHead className="py-1 px-2 h-7 text-right">Price</TableHead>
+                                  <TableHead className="py-1 px-2 h-7">Disc %</TableHead>
+                                  <TableHead className="py-1 px-2 h-7 text-right">Disc. Price</TableHead>
+                                  {showExclTaxCol && <TableHead className="py-1 px-2 h-7 text-right">Excl. Tax</TableHead>}
+                                  <TableHead className="py-1 px-2 h-7 text-right">Total</TableHead>
+                                  <TableHead className="py-1 px-1.5 h-7 w-8"></TableHead>
+                                </TableRow>
+                              </TableHeader>
+                              <TableBody>
+                                {newOrder.items.length === 0 ? (
+                                  <TableRow>
+                                    <TableCell colSpan={showExclTaxCol ? 10 : 9} className="text-center py-5 text-xs text-muted-foreground">
+                                      {availableItems.length === 0
+                                        ? "Select a customer to add items."
+                                        : 'No items added. Click "Add Item" to get started.'}
+                                    </TableCell>
+                                  </TableRow>
+                                ) : (
+                                  newOrder.items.map((item, index) => {
+                                    const selectedItem = availableItems.find(ai => ai.item.id === item.itemId)
+                                    const sellingPrice = selectedItem?.item?.sellingPrice || 0
+                                    const unit = selectedItem?.item?.unit
+                                    const isTaxItem = item.isTaxItem || selectedItem?.item?.isTaxInclusive || false
+
+                                    const itemTotals = calculateItemTotals(
+                                      item.qty,
+                                      sellingPrice,
+                                      item.discount || 0,
+                                      isTaxItem,
+                                      newOrder.isTaxInvoice,
+                                      taxRateValue
+                                    )
+
+                                    return (
+                                      <TableRow key={index} className="hover:bg-slate-50/70">
+                                        <TableCell className="py-1 px-2">
+                                          <Popover open={itemPopoverOpen === index} onOpenChange={(open) => setItemPopoverOpen(open ? index : null)}>
+                                            <PopoverTrigger asChild>
+                                              <Button
+                                                variant="outline"
+                                                role="combobox"
+                                                className="w-full justify-between h-7 px-2 text-xs font-normal"
+                                              >
+                                                <span className="truncate">
+                                                  {item.itemId
+                                                    ? availableItems.find((ai) => ai.item.id === item.itemId)?.item.name
+                                                    : "Select item..."}
+                                                </span>
+                                                <ChevronsUpDown className="ml-1.5 h-3.5 w-3.5 shrink-0 opacity-50" />
+                                              </Button>
+                                            </PopoverTrigger>
+                                            <PopoverContent className="w-[340px] p-0" align="start">
+                                              <Command>
+                                                <CommandInput placeholder="Search item..." className="h-8 text-xs" />
+                                                <CommandList>
+                                                  <CommandEmpty>No item found.</CommandEmpty>
+                                                  <CommandGroup>
+                                                    {availableItems.map((availableItem) => (
+                                                      <CommandItem
+                                                        key={availableItem.item.id}
+                                                        value={availableItem.item.name + " " + (availableItem.item.sku || "")}
+                                                        onSelect={() => {
+                                                          const value = availableItem.item.id
+                                                          const selected = availableItems.find(ai => ai.item.id === value)
+                                                          const updatedItems = [...newOrder.items]
+                                                          updatedItems[index] = {
+                                                            ...updatedItems[index],
+                                                            itemId: value,
+                                                            price: selected?.item?.sellingPrice || 0,
+                                                            discount: (() => {
+                                                              const categoryId = selected?.item?.categoryId || selected?.item?.Category?.id
+                                                              const categoryDiscount = selectedCustomer?.CategoryDiscounts?.find(
+                                                                (cd: any) => cd.categoryId === categoryId
+                                                              )
+                                                              return categoryDiscount ? categoryDiscount.discountPercentage : (selectedCustomer?.discountRate || 0)
+                                                            })(),
+                                                            isTaxItem: selected?.item?.isTaxInclusive || false,
+                                                            discountedAmount: 0,
+                                                            excludingTaxAmount: 0,
+                                                            total: 0,
+                                                          }
+                                                          setNewOrder({ ...newOrder, items: updatedItems })
+                                                          setItemPopoverOpen(null)
+                                                        }}
+                                                      >
+                                                        <Check
+                                                          className={cn(
+                                                            "mr-2 h-3.5 w-3.5",
+                                                            item.itemId === availableItem.item.id ? "opacity-100" : "opacity-0"
+                                                          )}
+                                                        />
+                                                        <div className="flex flex-col">
+                                                          <div className="font-medium text-xs">{availableItem.item.name}</div>
+                                                          <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
+                                                            <span>Stock: {availableItem.availability.totalAvailableQuantity}</span>
+                                                            {availableItem.item.sku && (
+                                                              <>
+                                                                <span>•</span>
+                                                                <span>{availableItem.item.sku}</span>
+                                                              </>
+                                                            )}
+                                                          </div>
+                                                        </div>
+                                                      </CommandItem>
+                                                    ))}
+                                                  </CommandGroup>
+                                                </CommandList>
+                                              </Command>
+                                            </PopoverContent>
+                                          </Popover>
+                                        </TableCell>
+                                        <TableCell className="py-1 px-2 whitespace-nowrap">
+                                          {selectedItem?.customerItemCode?.code ? (
+                                            <span className="bg-blue-50 text-blue-700 border border-blue-200/70 px-1 py-0 rounded font-mono text-[10px]">
+                                              {selectedItem.customerItemCode.code}
+                                            </span>
+                                          ) : (
+                                            <span className="text-muted-foreground">-</span>
+                                          )}
+                                        </TableCell>
+                                        <TableCell className="py-1 px-2">
+                                          <div className="flex items-center gap-1">
+                                            <Input
+                                              type="number"
+                                              min={1}
+                                              placeholder="Qty"
+                                              value={item.qty}
+                                              onChange={(e) => {
+                                                const newQty = Number(e.target.value)
+                                                if (newQty >= 1) {
+                                                  const updatedItems = [...newOrder.items]
+                                                  updatedItems[index].qty = newQty
+                                                  setNewOrder({ ...newOrder, items: updatedItems })
+                                                }
+                                              }}
+                                              className={`h-7 w-20 px-1.5 text-xs ${selectedItem && item.qty > (selectedItem?.availability?.totalAvailableQuantity || 0) ? 'border-amber-500 focus:border-amber-500' : ''}`}
+                                            />
+                                            {unit && <span className="text-[10px] text-muted-foreground">{unit}</span>}
+                                          </div>
+                                          {selectedItem && item.qty > (selectedItem?.availability?.totalAvailableQuantity || 0) && (
+                                            <p className="text-[10px] text-amber-600 font-medium leading-tight mt-0.5">
+                                              Avail: {selectedItem.availability?.totalAvailableQuantity || 0}
+                                            </p>
+                                          )}
+                                        </TableCell>
+                                        <TableCell className="py-1 px-2 text-center whitespace-nowrap">
+                                          {(() => {
+                                            const freeQty = calculateFreeIssueQty(selectedItem, item.qty)
+                                            return freeQty > 0 ? (
+                                              <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-200 font-semibold text-[10px] px-1 py-0 h-4">
+                                                +{freeQty}
+                                              </Badge>
+                                            ) : (
+                                              <span className="text-muted-foreground">0</span>
+                                            )
+                                          })()}
+                                        </TableCell>
+                                        <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                          {sellingPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                        </TableCell>
+                                        <TableCell className="py-1 px-2">
+                                          <Input
+                                            type="number"
+                                            min={0}
+                                            max={100}
+                                            placeholder="0"
+                                            value={item.discount || 0}
+                                            onChange={(e) => {
+                                              const value = Number(e.target.value)
+                                              if (value >= 0 && value <= 100) {
+                                                const updatedItems = [...newOrder.items]
+                                                updatedItems[index].discount = value
+                                                setNewOrder({ ...newOrder, items: updatedItems })
+                                              }
+                                            }}
+                                            className="w-16 h-7 px-1.5 text-xs"
+                                          />
+                                        </TableCell>
+                                        <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                          <span className="font-medium text-slate-800">
+                                            {itemTotals.afterDiscount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                          </span>
+                                        </TableCell>
+                                        {showExclTaxCol && (
+                                          <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                            {isTaxItem ? (
+                                              <span className="font-medium text-blue-700">
+                                                {itemTotals.excludingTaxAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                              </span>
+                                            ) : (
+                                              <span className="text-muted-foreground">-</span>
+                                            )}
+                                          </TableCell>
+                                        )}
+                                        <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                          <span className="font-semibold text-green-700">
+                                            {itemTotals.total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                          </span>
+                                        </TableCell>
+                                        <TableCell className="py-1 px-1.5 text-center">
+                                          <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            onClick={() => {
+                                              const updatedItems = newOrder.items.filter((_, i) => i !== index)
+                                              setNewOrder({ ...newOrder, items: updatedItems })
+                                            }}
+                                            className="h-6 w-6 text-red-500 hover:text-red-700 hover:bg-red-50"
+                                          >
+                                            <Trash2 className="h-3.5 w-3.5" />
+                                          </Button>
+                                        </TableCell>
+                                      </TableRow>
+                                    )
+                                  })
+                                )}
+                              </TableBody>
+                            </Table>
+                          </div>
+                        </div>
+                      )
+                    })()}
+
+                    {/* Insufficient Stock Compact Warning */}
+                    {(() => {
+                      const insufficientItems = newOrder.items
+                        .map((item) => {
+                          const selectedItem = availableItems.find(ai => ai.item.id === item.itemId)
+                          const availableQty = selectedItem?.availability?.totalAvailableQuantity || 0
+                          if (selectedItem && item.qty > availableQty) {
+                            return {
+                              name: selectedItem.item.name,
+                              code: selectedItem.customerItemCode?.code || selectedItem.item.sku || '',
+                              requested: item.qty,
+                              available: availableQty,
+                              unit: selectedItem.item.unit || ''
                             }
-                            return null
-                          })
-                          .filter(Boolean) as { name: string; code: string; requested: number; available: number; unit: string }[]
+                          }
+                          return null
+                        })
+                        .filter(Boolean) as { name: string; code: string; requested: number; available: number; unit: string }[]
 
-                        if (insufficientItems.length === 0) return null
+                      if (insufficientItems.length === 0) return null
 
-                        return (
-                          <div className="bg-amber-50 border border-amber-200 text-amber-900 p-3 rounded-md flex items-start gap-3 mt-2">
-                            <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                            <div className="flex-1 text-xs">
-                              <p className="font-semibold text-amber-800">Insufficient Stock Warning</p>
-                              <p className="text-[11px] text-amber-700 mt-0.5">
-                                The following items exceed available stock, but you can still create the sales order:
-                              </p>
-                              <ul className="list-disc list-inside mt-1 space-y-0.5 text-[11px]">
-                                {insufficientItems.map((it, idx) => (
-                                  <li key={idx}>
-                                    <span className="font-medium">{it.name}</span>
-                                    {it.code ? ` (${it.code})` : ''}: Requested <span className="font-semibold">{it.requested} {it.unit}</span>, Available <span className="font-semibold">{it.available} {it.unit}</span>
-                                  </li>
-                                ))}
-                              </ul>
+                      return (
+                        <div className="bg-amber-50 border border-amber-200 text-amber-900 px-2.5 py-1.5 rounded-md flex items-start gap-2 mt-2 text-[11px]">
+                          <AlertTriangle className="h-3.5 w-3.5 text-amber-600 shrink-0 mt-0.5" />
+                          <div className="flex-1">
+                            <span className="font-semibold text-amber-800">Insufficient Stock Warning</span>
+                            <span className="text-amber-700 ml-1">(order can still be created):</span>
+                            <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-0.5 text-[10px]">
+                              {insufficientItems.map((it, idx) => (
+                                <span key={idx}>
+                                  <b>{it.name}</b>: Req {it.requested} / Avail {it.available} {it.unit}
+                                </span>
+                              ))}
                             </div>
                           </div>
-                        )
-                      })()}
-                    </div>
+                        </div>
+                      )
+                    })()}
                   </div>
 
-                  <div className="flex justify-between items-end pt-4 border-t">
-                    <div className="space-y-1">
-                      <div className="text-sm text-muted-foreground">
-                        Total Items: {newOrder.items.length}
-                      </div>
+                  {/* Compact Totals & Submit Bar */}
+                  <div className="flex flex-wrap justify-between items-center pt-2 border-t gap-2">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums">
                       {(() => {
                         let totalExcludingTax = 0;
-                        let totalDiscount = 0;
                         let totalTax = 0;
-                        const taxRateValue = currentLocation ? parseFloat(currentLocation.taxRate) / 100 : 0.18;
+                        const effectiveTaxRatePct = currentLocation && parseFloat(currentLocation.taxRate) > 0
+                          ? parseFloat(currentLocation.taxRate)
+                          : 18;
+                        const taxRateValue = effectiveTaxRatePct / 100;
 
                         for (const item of newOrder.items) {
                           const selectedItem = availableItems.find(ai => ai.item.id === item.itemId)
                           const sellingPrice = selectedItem?.item?.sellingPrice || 0
                           const isTaxItem = item.isTaxItem || selectedItem?.item?.isTaxInclusive || false
 
-                          // Use helper function to calculate totals
                           const itemTotals = calculateItemTotals(
                             item.qty,
                             sellingPrice,
@@ -2680,9 +2679,6 @@ export default function SalesPage() {
                           )
 
                           totalExcludingTax += itemTotals.total
-                          totalDiscount += itemTotals.discountedAmount
-
-                          // Calculate tax for this item (use total which already includes qty)
                           if (isTaxItem) {
                             totalTax += itemTotals.total * taxRateValue
                           }
@@ -2691,154 +2687,121 @@ export default function SalesPage() {
                         const finalTotal = totalExcludingTax + totalTax;
 
                         return (
-                          <div className="space-y-1">
-                            <div className="text-sm font-medium">
-                              Subtotal (Excluding Tax): LKR {totalExcludingTax.toLocaleString('en-US', {
-                                minimumFractionDigits: 2,
-                                maximumFractionDigits: 2
-                              })}
-                            </div>
+                          <>
+                            <span className="text-muted-foreground">Items: <b className="text-slate-900">{newOrder.items.length}</b></span>
+                            <span className="text-slate-600">
+                              Subtotal: <b className="text-slate-900">LKR {totalExcludingTax.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
+                            </span>
                             {totalTax > 0 && (
-                              <div className="text-sm font-medium text-blue-600">
-                                Tax ({currentLocation?.taxRate}%): +LKR {totalTax.toLocaleString('en-US', {
-                                  minimumFractionDigits: 2,
-                                  maximumFractionDigits: 2
-                                })}
-                              </div>
+                              <span className="text-blue-700">
+                                Tax ({effectiveTaxRatePct}%): <b>+LKR {totalTax.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
+                              </span>
                             )}
-                            <div className="text-lg font-bold border-t pt-1">
-                              Total Amount: LKR {finalTotal.toLocaleString('en-US', {
-                                minimumFractionDigits: 2,
-                                maximumFractionDigits: 2
-                              })}
-                            </div>
-                          </div>
+                            <span className="text-sm font-bold text-green-700 bg-green-50 border border-green-200/80 px-2 py-0.5 rounded">
+                              Total: LKR {finalTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            </span>
+                          </>
                         )
                       })()}
                     </div>
                     <Button
+                      size="sm"
                       onClick={handleCreateOrder}
                       disabled={loading || customerOutstanding?.creditExceeded}
-                      className={customerOutstanding?.creditExceeded ? "bg-red-600 hover:bg-red-700" : ""}
+                      className={cn("h-8 px-3 text-xs", customerOutstanding?.creditExceeded ? "bg-red-600 hover:bg-red-700" : "")}
                     >
-                      {loading ? "Creating Order..." : customerOutstanding?.creditExceeded ? "Credit Limit Exceeded" : "Create Order"}
+                      {loading ? "Creating..." : customerOutstanding?.creditExceeded ? "Credit Limit Exceeded" : "Create Order"}
                     </Button>
                   </div>
-                  {error && <div className="text-red-600">{error}</div>}
+                  {error && <div className="text-xs text-red-600 font-medium">{error}</div>}
                 </div>
               </DialogContent>
             </Dialog>
           </div>
         </div>
 
-        {/* Summary Cards */}
-        <div className="grid gap-4 md:grid-cols-4">
-          <Card className="h-24 flex flex-col justify-center">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Orders</CardTitle>
-              <ShoppingCart className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{totalOrders}</div>
-              <p className="text-xs text-muted-foreground">
-                LKR {summaryData.totalAmount.toLocaleString('en-US', {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2
-                })}
-              </p>
+        {/* Summary Cards - Compact */}
+        <div className="grid gap-2.5 grid-cols-2 md:grid-cols-4">
+          <Card className="border-l-4 border-l-slate-600">
+            <CardContent className="px-3 py-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium text-muted-foreground">Total Orders</span>
+                <ShoppingCart className="h-3.5 w-3.5 text-slate-500" />
+              </div>
+              <div className="flex items-baseline justify-between gap-2 mt-1">
+                <span className="text-lg font-bold leading-none tabular-nums">{totalOrders}</span>
+                <span className="text-[11px] font-medium text-muted-foreground tabular-nums truncate">
+                  LKR {summaryData.totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </span>
+              </div>
             </CardContent>
           </Card>
 
-          {/* <Card className="h-24 flex flex-col justify-center">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Sales</CardTitle>
-              <TrendingUp className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                LKR {summaryData.totalAmount.toLocaleString('en-US', {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2
-                })}
+          <Card className="border-l-4 border-l-green-500">
+            <CardContent className="px-3 py-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium text-muted-foreground">Approved Orders</span>
+                <CheckCircle className="h-3.5 w-3.5 text-green-500" />
               </div>
-              <p className="text-xs text-muted-foreground">Overall</p>
-            </CardContent>
-          </Card> */}
-
-          <Card className="h-24 flex flex-col justify-center">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Approved Orders</CardTitle>
-              <CheckCircle className="h-4 w-4 text-green-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                {summaryData.totalApprovedCount}
+              <div className="flex items-baseline justify-between gap-2 mt-1">
+                <span className="text-lg font-bold leading-none tabular-nums">{summaryData.totalApprovedCount}</span>
+                <span className="text-[11px] font-medium text-muted-foreground tabular-nums truncate">
+                  LKR {summaryData.totalApprovedAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </span>
               </div>
-              <p className="text-xs text-muted-foreground">
-                LKR {summaryData.totalApprovedAmount.toLocaleString('en-US', {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2
-                })}
-              </p>
             </CardContent>
           </Card>
 
-          <Card className="h-24 flex flex-col justify-center">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Pending Orders</CardTitle>
-              <Clock className="h-4 w-4 text-orange-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                {summaryData.totalPendingCount}
+          <Card className="border-l-4 border-l-orange-500">
+            <CardContent className="px-3 py-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium text-muted-foreground">Pending Orders</span>
+                <Clock className="h-3.5 w-3.5 text-orange-500" />
               </div>
-              <p className="text-xs text-muted-foreground">
-                LKR {summaryData.totalPendingAmount.toLocaleString('en-US', {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2
-                })}
-              </p>
+              <div className="flex items-baseline justify-between gap-2 mt-1">
+                <span className="text-lg font-bold leading-none tabular-nums">{summaryData.totalPendingCount}</span>
+                <span className="text-[11px] font-medium text-muted-foreground tabular-nums truncate">
+                  LKR {summaryData.totalPendingAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </span>
+              </div>
             </CardContent>
           </Card>
 
-          <Card className="h-24 flex flex-col justify-center">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Delivered Orders</CardTitle>
-              <CheckCircle className="h-4 w-4 text-blue-500" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                {summaryData.totalDeliveredCount}
+          <Card className="border-l-4 border-l-blue-500">
+            <CardContent className="px-3 py-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium text-muted-foreground">Delivered Orders</span>
+                <CheckCircle className="h-3.5 w-3.5 text-blue-500" />
               </div>
-              <p className="text-xs text-muted-foreground">
-                LKR {summaryData.totalDeliveredAmount.toLocaleString('en-US', {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2
-                })}
-              </p>
+              <div className="flex items-baseline justify-between gap-2 mt-1">
+                <span className="text-lg font-bold leading-none tabular-nums">{summaryData.totalDeliveredCount}</span>
+                <span className="text-[11px] font-medium text-muted-foreground tabular-nums truncate">
+                  LKR {summaryData.totalDeliveredAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </span>
+              </div>
             </CardContent>
           </Card>
         </div>
 
         {/* Orders List */}
         <Card>
-          <CardHeader className="p-2 bg-slate-50/50 border-b border-slate-100 space-y-2">
+          <CardHeader className="p-2 bg-slate-50/70 border-b border-slate-200/80 space-y-1.5">
             {/* View Switcher & Customer-Wise Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center rounded-lg bg-slate-200/70 p-0.5 border border-slate-200">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <div className="inline-flex items-center rounded-md bg-slate-200/70 p-0.5 border border-slate-200">
                 <button
                   type="button"
                   onClick={() => setViewMode("list")}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-all",
+                    "inline-flex items-center gap-1 rounded px-2.5 py-1 text-[11px] font-medium transition-all",
                     viewMode === "list"
                       ? "bg-white text-slate-900 shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
                   )}
                 >
-                  <List className="h-3.5 w-3.5" />
+                  <List className="h-3 w-3" />
                   All Orders
-                  <Badge variant="secondary" className="ml-0.5 px-1.5 py-0 text-[10px] h-4">
+                  <Badge variant="secondary" className="ml-0.5 px-1 py-0 text-[10px] h-4">
                     {totalOrders}
                   </Badge>
                 </button>
@@ -2846,16 +2809,16 @@ export default function SalesPage() {
                   type="button"
                   onClick={() => setViewMode("customer")}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-all",
+                    "inline-flex items-center gap-1 rounded px-2.5 py-1 text-[11px] font-medium transition-all",
                     viewMode === "customer"
                       ? "bg-white text-slate-900 shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
                   )}
                 >
-                  <Users className="h-3.5 w-3.5" />
+                  <Users className="h-3 w-3" />
                   Customer-Wise
                   {viewMode === "customer" && !customerWiseLoading && (
-                    <Badge variant="secondary" className="ml-0.5 px-1.5 py-0 text-[10px] h-4 bg-blue-100 text-blue-700">
+                    <Badge variant="secondary" className="ml-0.5 px-1 py-0 text-[10px] h-4 bg-blue-100 text-blue-700">
                       {customerGroups.length}
                     </Badge>
                   )}
@@ -2863,7 +2826,7 @@ export default function SalesPage() {
               </div>
 
               {viewMode === "customer" && (
-                <div className="flex flex-wrap items-center gap-2 text-xs">
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                   {!customerWiseLoading && (
                     <span className="text-muted-foreground">
                       {customerGroups.length} {customerGroups.length === 1 ? "customer" : "customers"} • {customerWiseOrders.length} {customerWiseOrders.length === 1 ? "order" : "orders"}
@@ -2875,7 +2838,7 @@ export default function SalesPage() {
                       setCustomerSortBy(value)
                     }
                   >
-                    <SelectTrigger className="h-8 text-xs w-[165px]">
+                    <SelectTrigger className="h-7 text-[11px] w-[155px]">
                       <SelectValue placeholder="Sort customers" />
                     </SelectTrigger>
                     <SelectContent>
@@ -2892,7 +2855,7 @@ export default function SalesPage() {
                       variant="outline"
                       size="sm"
                       onClick={toggleExpandAllCustomers}
-                      className="h-8 text-xs"
+                      className="h-7 px-2 text-[11px]"
                     >
                       {allCustomersExpanded ? "Collapse All" : "Expand All"}
                     </Button>
@@ -2902,9 +2865,9 @@ export default function SalesPage() {
             </div>
 
             {/* Search and Filters */}
-            <div className="flex flex-wrap items-center gap-2 w-full text-xs">
+            <div className="flex flex-wrap items-center gap-1.5 w-full text-[11px]">
               <div className="relative">
-                <Search className="absolute left-2.5 top-1/2 transform -translate-y-1/2 text-gray-400 h-3.5 w-3.5" />
+                <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 text-gray-400 h-3 w-3" />
                 <Input
                   placeholder="Search orders..."
                   value={searchTerm}
@@ -2912,7 +2875,7 @@ export default function SalesPage() {
                     setSearchTerm(e.target.value)
                     setCurrentPage(1)
                   }}
-                  className="pl-8 h-8 text-xs w-48 sm:w-56"
+                  className="pl-7 h-7 text-[11px] w-44 sm:w-48 bg-white"
                 />
               </div>
               <CustomerSelect
@@ -2924,7 +2887,7 @@ export default function SalesPage() {
                 }}
                 placeholder="All Customers"
                 showMainBadge={true}
-                className="h-8 text-xs font-normal w-[200px] sm:w-[220px]"
+                className="h-7 text-[11px] font-normal w-[180px] sm:w-[200px] bg-white"
               />
               <Select
                 value={searchSalesPersonId}
@@ -2933,7 +2896,7 @@ export default function SalesPage() {
                   setCurrentPage(1)
                 }}
               >
-                <SelectTrigger className="h-8 text-xs w-[150px]">
+                <SelectTrigger className="h-7 text-[11px] w-[140px] bg-white">
                   <SelectValue placeholder="Sales Person" />
                 </SelectTrigger>
                 <SelectContent>
@@ -2950,7 +2913,7 @@ export default function SalesPage() {
                   setCurrentPage(1)
                 }}
               >
-                <SelectTrigger className="h-8 text-xs w-[130px]">
+                <SelectTrigger className="h-7 text-[11px] w-[120px] bg-white">
                   <SelectValue placeholder="Route" />
                 </SelectTrigger>
                 <SelectContent>
@@ -2967,7 +2930,7 @@ export default function SalesPage() {
                   setCurrentPage(1)
                 }}
               >
-                <SelectTrigger className="h-8 text-xs w-[135px]">
+                <SelectTrigger className="h-7 text-[11px] w-[125px] bg-white">
                   <SelectValue placeholder="Invoice Type" />
                 </SelectTrigger>
                 <SelectContent>
@@ -2983,7 +2946,7 @@ export default function SalesPage() {
                   setCurrentPage(1)
                 }}
               >
-                <SelectTrigger className="h-8 text-xs w-[165px]">
+                <SelectTrigger className="h-7 text-[11px] w-[150px] bg-white">
                   <SelectValue placeholder="Payment Method" />
                 </SelectTrigger>
                 <SelectContent>
@@ -3002,7 +2965,7 @@ export default function SalesPage() {
                   setCurrentPage(1)
                 }}
               >
-                <SelectTrigger className="h-8 text-xs w-[120px]">
+                <SelectTrigger className="h-7 text-[11px] w-[112px] bg-white">
                   <SelectValue placeholder="Status" />
                 </SelectTrigger>
                 <SelectContent>
@@ -3020,7 +2983,7 @@ export default function SalesPage() {
                   setCurrentPage(1)
                 }}
               >
-                <SelectTrigger className="h-8 text-xs w-[135px]">
+                <SelectTrigger className="h-7 text-[11px] w-[125px] bg-white">
                   <SelectValue placeholder="DO Status" />
                 </SelectTrigger>
                 <SelectContent>
@@ -3042,7 +3005,7 @@ export default function SalesPage() {
                 value={datePreset}
                 onValueChange={handleDatePresetChange}
               >
-                <SelectTrigger className="h-8 text-xs w-[125px]">
+                <SelectTrigger className="h-7 text-[11px] w-[115px] bg-white">
                   <SelectValue placeholder="Date Range" />
                 </SelectTrigger>
                 <SelectContent>
@@ -3064,11 +3027,11 @@ export default function SalesPage() {
                     variant="outline"
                     size="sm"
                     className={cn(
-                      "h-8 justify-start text-left font-normal text-xs min-w-[130px] gap-1.5",
+                      "h-7 px-2 justify-start text-left font-normal text-[11px] min-w-[118px] gap-1 bg-white",
                       !startDate && "text-muted-foreground"
                     )}
                   >
-                    <CalendarIcon className="h-3.5 w-3.5 text-slate-500 shrink-0" />
+                    <CalendarIcon className="h-3 w-3 text-slate-500 shrink-0" />
                     <span>{startDate ? format(startDate, "dd/MM/yyyy") : "Order From"}</span>
                     {startDate && (
                       <span
@@ -3102,11 +3065,11 @@ export default function SalesPage() {
                     variant="outline"
                     size="sm"
                     className={cn(
-                      "h-8 justify-start text-left font-normal text-xs min-w-[130px] gap-1.5",
+                      "h-7 px-2 justify-start text-left font-normal text-[11px] min-w-[118px] gap-1 bg-white",
                       !endDate && "text-muted-foreground"
                     )}
                   >
-                    <CalendarIcon className="h-3.5 w-3.5 text-slate-500 shrink-0" />
+                    <CalendarIcon className="h-3 w-3 text-slate-500 shrink-0" />
                     <span>{endDate ? format(endDate, "dd/MM/yyyy") : "Order To"}</span>
                     {endDate && (
                       <span
@@ -3138,10 +3101,10 @@ export default function SalesPage() {
                   variant="ghost"
                   size="sm"
                   onClick={clearFilters}
-                  className="h-8 px-2 text-xs text-slate-500 hover:text-red-600 ml-auto flex items-center gap-1"
+                  className="h-7 px-2 text-[11px] text-slate-500 hover:text-red-600 ml-auto flex items-center gap-1"
                 >
                   <X className="h-3 w-3" />
-                  Clear Filters
+                  Clear
                 </Button>
               )}
             </div>
@@ -3149,27 +3112,27 @@ export default function SalesPage() {
           <CardContent className="p-0">
             {viewMode === "customer" ? (
               customerWiseLoading ? (
-                <div className="flex items-center justify-center py-8">
-                  <span className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 mr-2"></span>
+                <div className="flex items-center justify-center py-6 text-xs">
+                  <span className="animate-spin rounded-full h-5 w-5 border-b-2 border-gray-900 mr-2"></span>
                   Loading customer-wise orders...
                 </div>
               ) : error && customerWiseOrders.length === 0 ? (
-                <div className="text-center text-red-600 py-8">{error}</div>
+                <div className="text-center text-red-600 py-6 text-xs">{error}</div>
               ) : customerGroups.length === 0 ? (
-                <div className="text-center text-muted-foreground py-8">No sales orders found.</div>
+                <div className="text-center text-muted-foreground py-6 text-xs">No sales orders found.</div>
               ) : (
-                <Table className="text-xs">
+                <Table className="text-[11px]">
                   <TableHeader>
-                    <TableRow className="bg-gray-100">
-                      <TableHead className="w-8"></TableHead>
-                      <TableHead>Customer</TableHead>
-                      <TableHead className="text-center">Orders</TableHead>
-                      <TableHead className="text-center">Pending</TableHead>
-                      <TableHead className="text-center">Approved</TableHead>
-                      <TableHead className="text-center">Delivered</TableHead>
-                      <TableHead className="text-center">Cancelled</TableHead>
-                      <TableHead>Last Order Date</TableHead>
-                      <TableHead className="text-right">Total Amount (LKR)</TableHead>
+                    <TableRow className="bg-slate-100/90 h-7 hover:bg-slate-100/90">
+                      <TableHead className="w-7 py-1 px-2 h-7"></TableHead>
+                      <TableHead className="py-1 px-2 h-7">Customer</TableHead>
+                      <TableHead className="py-1 px-2 h-7 text-center">Orders</TableHead>
+                      <TableHead className="py-1 px-2 h-7 text-center">Pending</TableHead>
+                      <TableHead className="py-1 px-2 h-7 text-center">Approved</TableHead>
+                      <TableHead className="py-1 px-2 h-7 text-center">Delivered</TableHead>
+                      <TableHead className="py-1 px-2 h-7 text-center">Cancelled</TableHead>
+                      <TableHead className="py-1 px-2 h-7">Last Order</TableHead>
+                      <TableHead className="py-1 px-2 h-7 text-right">Total (LKR)</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -3180,132 +3143,132 @@ export default function SalesPage() {
                       return (
                         <Fragment key={group.key}>
                           <TableRow
-                            className="cursor-pointer hover:bg-muted/50 transition select-none"
+                            className="cursor-pointer hover:bg-slate-50/90 transition select-none"
                             onClick={() => toggleCustomerExpanded(group.key)}
                           >
-                            <TableCell className="py-2">
+                            <TableCell className="py-1.5 px-2">
                               {isExpanded ? (
-                                <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                                <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
                               ) : (
-                                <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                                <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
                               )}
                             </TableCell>
-                            <TableCell className="py-2">
-                              <div className="font-semibold text-slate-900">{group.customerName}</div>
-                              <div className="text-[11px] text-muted-foreground flex items-center gap-1.5 flex-wrap">
+                            <TableCell className="py-1.5 px-2">
+                              <div className="font-semibold text-slate-900 leading-tight">{group.customerName}</div>
+                              <div className="text-[10px] text-muted-foreground flex items-center gap-1 flex-wrap">
                                 {group.customerType && <span>{group.customerType}</span>}
                                 {group.customerType && group.contactNumber && <span>•</span>}
                                 {group.contactNumber && <span>{group.contactNumber}</span>}
                               </div>
                             </TableCell>
-                            <TableCell className="py-2 text-center">
-                              <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100 border border-blue-200 font-semibold">
-                                {group.orderCount} {group.orderCount === 1 ? "Order" : "Orders"}
+                            <TableCell className="py-1.5 px-2 text-center">
+                              <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100 border border-blue-200 font-semibold px-1.5 py-0 h-5 text-[10px]">
+                                {group.orderCount}
                               </Badge>
                             </TableCell>
-                            <TableCell className="py-2 text-center">
+                            <TableCell className="py-1.5 px-2 text-center tabular-nums">
                               {group.pendingCount > 0 ? (
-                                <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+                                <span className="inline-flex items-center justify-center px-1.5 py-0 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">
                                   {group.pendingCount}
                                 </span>
                               ) : (
                                 <span className="text-muted-foreground">0</span>
                               )}
                             </TableCell>
-                            <TableCell className="py-2 text-center">
+                            <TableCell className="py-1.5 px-2 text-center tabular-nums">
                               {group.approvedCount > 0 ? (
-                                <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                                <span className="inline-flex items-center justify-center px-1.5 py-0 rounded-full text-[10px] font-semibold bg-green-100 text-green-800">
                                   {group.approvedCount}
                                 </span>
                               ) : (
                                 <span className="text-muted-foreground">0</span>
                               )}
                             </TableCell>
-                            <TableCell className="py-2 text-center">
+                            <TableCell className="py-1.5 px-2 text-center tabular-nums">
                               {group.deliveredCount > 0 ? (
-                                <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">
+                                <span className="inline-flex items-center justify-center px-1.5 py-0 rounded-full text-[10px] font-semibold bg-sky-100 text-sky-800">
                                   {group.deliveredCount}
                                 </span>
                               ) : (
                                 <span className="text-muted-foreground">0</span>
                               )}
                             </TableCell>
-                            <TableCell className="py-2 text-center">
+                            <TableCell className="py-1.5 px-2 text-center tabular-nums">
                               {cancelledOrRejected > 0 ? (
-                                <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                                <span className="inline-flex items-center justify-center px-1.5 py-0 rounded-full text-[10px] font-semibold bg-red-100 text-red-700">
                                   {cancelledOrRejected}
                                 </span>
                               ) : (
                                 <span className="text-muted-foreground">0</span>
                               )}
                             </TableCell>
-                            <TableCell className="py-2 font-medium">
+                            <TableCell className="py-1.5 px-2 font-medium whitespace-nowrap">
                               {formatDate(group.latestOrderDate)}
                             </TableCell>
-                            <TableCell className="py-2 text-right font-semibold text-green-700">
+                            <TableCell className="py-1.5 px-2 text-right font-semibold text-green-700 tabular-nums whitespace-nowrap">
                               {group.totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </TableCell>
                           </TableRow>
 
                           {isExpanded && (
                             <TableRow className="bg-slate-50/80 hover:bg-slate-50/80">
-                              <TableCell colSpan={9} className="p-3">
-                                <div className="rounded-md border bg-white overflow-x-auto">
-                                  <Table className="text-xs">
+                              <TableCell colSpan={9} className="p-2">
+                                <div className="rounded border bg-white overflow-x-auto">
+                                  <Table className="text-[11px]">
                                     <TableHeader>
-                                      <TableRow className="bg-slate-100/80">
-                                        <TableHead>Order #</TableHead>
-                                        <TableHead>Type & Route</TableHead>
-                                        <TableHead>Sales Person</TableHead>
-                                        <TableHead>Order Date</TableHead>
-                                        <TableHead>Delivery Date</TableHead>
-                                        <TableHead>Dispatch Date</TableHead>
-                                        <TableHead className="text-right">Amount (LKR)</TableHead>
-                                        <TableHead>Payment Method</TableHead>
-                                        <TableHead>SO Status</TableHead>
-                                        <TableHead>DO Status</TableHead>
-                                        <TableHead>Actions</TableHead>
+                                      <TableRow className="bg-slate-100/80 h-7 hover:bg-slate-100/80">
+                                        <TableHead className="py-1 px-2 h-7">Order #</TableHead>
+                                        <TableHead className="py-1 px-2 h-7">Type & Route</TableHead>
+                                        <TableHead className="py-1 px-2 h-7">Sales Person</TableHead>
+                                        <TableHead className="py-1 px-2 h-7">Order Date</TableHead>
+                                        <TableHead className="py-1 px-2 h-7">Delivery</TableHead>
+                                        <TableHead className="py-1 px-2 h-7">Dispatch</TableHead>
+                                        <TableHead className="py-1 px-2 h-7 text-right">Amount (LKR)</TableHead>
+                                        <TableHead className="py-1 px-2 h-7">Payment</TableHead>
+                                        <TableHead className="py-1 px-2 h-7">SO</TableHead>
+                                        <TableHead className="py-1 px-2 h-7">DO</TableHead>
+                                        <TableHead className="py-1 px-2 h-7">Actions</TableHead>
                                       </TableRow>
                                     </TableHeader>
                                     <TableBody>
                                       {group.orders.map((order) => (
-                                        <TableRow key={order.id} className="hover:bg-muted/40 transition">
-                                          <TableCell className="py-2">
-                                            <div className="font-semibold text-blue-700">{order.orderNumber}</div>
-                                            {order.isTaxInvoice && (
-                                              <div className="text-[11px] text-muted-foreground">(Tax Invoice)</div>
-                                            )}
+                                        <TableRow key={order.id} className="hover:bg-slate-50/80 transition">
+                                          <TableCell className="py-1 px-2">
+                                            <div className="flex items-center gap-1 flex-wrap">
+                                              <span className="font-semibold text-blue-700">{order.orderNumber}</span>
+                                              {order.isTaxInvoice && (
+                                                <span className="text-[9px] px-1 py-0 rounded bg-blue-50 text-blue-700 border border-blue-200 font-medium">Tax</span>
+                                              )}
+                                            </div>
                                             {order.poNumber && (
                                               <div className="text-[10px] text-muted-foreground">PO: {order.poNumber}</div>
                                             )}
                                           </TableCell>
-                                          <TableCell className="py-2">
+                                          <TableCell className="py-1 px-2">
                                             {renderOrderDeliveryBadges(order)}
                                           </TableCell>
-                                          <TableCell className="py-2">
+                                          <TableCell className="py-1 px-2 whitespace-nowrap">
                                             {order.SalesPerson?.fullName || "-"}
                                           </TableCell>
-                                          <TableCell className="py-2">
-                                            <div>
-                                              <div className="font-medium">{order.orderDate ? formatDate(order.orderDate) : formatDate(order.createdAt || "")}</div>
-                                              {order.createdAt && (
-                                                <div className="text-[10px] text-muted-foreground">
-                                                  Created: {format(new Date(order.createdAt), "dd/MM/yy p")}
-                                                </div>
-                                              )}
-                                            </div>
+                                          <TableCell className="py-1 px-2 whitespace-nowrap">
+                                            <div className="font-medium leading-tight">{order.orderDate ? formatDate(order.orderDate) : formatDate(order.createdAt || "")}</div>
+                                            {order.createdAt && (
+                                              <div className="text-[10px] text-muted-foreground">
+                                                {format(new Date(order.createdAt), "dd/MM/yy p")}
+                                              </div>
+                                            )}
                                           </TableCell>
-                                          <TableCell className="py-2">{formatDate(order.deliveryDate || "")}</TableCell>
-                                          <TableCell className="py-2 font-medium">{formatDate(order.dispatchDate || "")}</TableCell>
-                                          <TableCell className="text-right py-2">
-                                            <span className="font-medium text-green-700">
+                                          <TableCell className="py-1 px-2 whitespace-nowrap">{formatDate(order.deliveryDate || "")}</TableCell>
+                                          <TableCell className="py-1 px-2 whitespace-nowrap font-medium">{formatDate(order.dispatchDate || "")}</TableCell>
+                                          <TableCell className="text-right py-1 px-2 tabular-nums whitespace-nowrap">
+                                            <span className="font-semibold text-green-700">
                                               {Number(order.totalAmount ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </span>
                                           </TableCell>
-                                          <TableCell className="py-2">{renderPaymentTypeBadges(order)}</TableCell>
-                                          <TableCell className="py-2">{getStatusBadge(order.status)}</TableCell>
-                                          <TableCell className="py-2">{getStatusBadge(order.deliveryOrderStatus ? order.deliveryOrderStatus : "Pending")}</TableCell>
-                                          <TableCell className="py-2">{renderOrderActions(order)}</TableCell>
+                                          <TableCell className="py-1 px-2">{renderPaymentTypeBadges(order)}</TableCell>
+                                          <TableCell className="py-1 px-2">{getStatusBadge(order.status)}</TableCell>
+                                          <TableCell className="py-1 px-2">{getStatusBadge(order.deliveryOrderStatus ? order.deliveryOrderStatus : "Pending")}</TableCell>
+                                          <TableCell className="py-1 px-2">{renderOrderActions(order)}</TableCell>
                                         </TableRow>
                                       ))}
                                     </TableBody>
@@ -3319,21 +3282,21 @@ export default function SalesPage() {
                     })}
 
                     <TableRow className="bg-slate-100/90 hover:bg-slate-100/90 font-semibold border-t-2">
-                      <TableCell className="py-2.5"></TableCell>
-                      <TableCell className="py-2.5">
+                      <TableCell className="py-1.5 px-2"></TableCell>
+                      <TableCell className="py-1.5 px-2">
                         Total ({customerGroups.length} {customerGroups.length === 1 ? "Customer" : "Customers"})
                       </TableCell>
-                      <TableCell className="py-2.5 text-center">
-                        <Badge className="bg-slate-800 text-white hover:bg-slate-800">
-                          {customerWiseTotals.orderCount} {customerWiseTotals.orderCount === 1 ? "Order" : "Orders"}
+                      <TableCell className="py-1.5 px-2 text-center">
+                        <Badge className="bg-slate-800 text-white hover:bg-slate-800 px-1.5 py-0 h-5 text-[10px]">
+                          {customerWiseTotals.orderCount}
                         </Badge>
                       </TableCell>
-                      <TableCell className="py-2.5 text-center text-amber-700">{customerWiseTotals.pendingCount}</TableCell>
-                      <TableCell className="py-2.5 text-center text-green-700">{customerWiseTotals.approvedCount}</TableCell>
-                      <TableCell className="py-2.5 text-center text-sky-700">{customerWiseTotals.deliveredCount}</TableCell>
-                      <TableCell className="py-2.5 text-center text-red-700">{customerWiseTotals.cancelledRejectedCount}</TableCell>
-                      <TableCell className="py-2.5">-</TableCell>
-                      <TableCell className="py-2.5 text-right text-green-800">
+                      <TableCell className="py-1.5 px-2 text-center text-amber-700 tabular-nums">{customerWiseTotals.pendingCount}</TableCell>
+                      <TableCell className="py-1.5 px-2 text-center text-green-700 tabular-nums">{customerWiseTotals.approvedCount}</TableCell>
+                      <TableCell className="py-1.5 px-2 text-center text-sky-700 tabular-nums">{customerWiseTotals.deliveredCount}</TableCell>
+                      <TableCell className="py-1.5 px-2 text-center text-red-700 tabular-nums">{customerWiseTotals.cancelledRejectedCount}</TableCell>
+                      <TableCell className="py-1.5 px-2">-</TableCell>
+                      <TableCell className="py-1.5 px-2 text-right text-green-800 tabular-nums">
                         {customerWiseTotals.totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </TableCell>
                     </TableRow>
@@ -3341,89 +3304,88 @@ export default function SalesPage() {
                 </Table>
               )
             ) : loading ? (
-              <div className="flex items-center justify-center py-8">
-                <span className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 mr-2"></span>
+              <div className="flex items-center justify-center py-6 text-xs">
+                <span className="animate-spin rounded-full h-5 w-5 border-b-2 border-gray-900 mr-2"></span>
                 Loading orders...
               </div>
             ) : error && salesOrders.length === 0 ? (
-              <div className="text-center text-red-600 py-8">{error}</div>
+              <div className="text-center text-red-600 py-6 text-xs">{error}</div>
             ) : totalOrders === 0 ? (
-              <div className="text-center text-muted-foreground py-8">No sales orders found.</div>
+              <div className="text-center text-muted-foreground py-6 text-xs">No sales orders found.</div>
             ) : (
               <>
-                <Table className="text-xs">
-                  <TableHeader>
-                    <TableRow className="bg-gray-100">
-                      <TableHead>Order #</TableHead>
-                      <TableHead>Customer</TableHead>
-                      <TableHead>Order Date</TableHead>
-                      <TableHead>Delivery Date</TableHead>
-                      <TableHead>Dispatch Date</TableHead>
-                      <TableHead className="text-right">Amount (LKR)</TableHead>
-                      <TableHead>Payment Method</TableHead>
-                      <TableHead>SO Status</TableHead>
-                      <TableHead>DO Status</TableHead>
-                      <TableHead>Actions</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {salesOrders.length === 0 ? (
-                      <TableRow>
-                        <TableCell colSpan={10} className="text-center py-8">
-                          <div className="text-muted-foreground">
-                            <p>No orders on this page</p>
-                          </div>
-                        </TableCell>
+                <div className="overflow-x-auto">
+                  <Table className="text-[11px]">
+                    <TableHeader>
+                      <TableRow className="bg-slate-100/90 h-7 hover:bg-slate-100/90">
+                        <TableHead className="py-1 px-2 h-7">Order #</TableHead>
+                        <TableHead className="py-1 px-2 h-7">Customer</TableHead>
+                        <TableHead className="py-1 px-2 h-7">Order Date</TableHead>
+                        <TableHead className="py-1 px-2 h-7">Delivery</TableHead>
+                        <TableHead className="py-1 px-2 h-7">Dispatch</TableHead>
+                        <TableHead className="py-1 px-2 h-7 text-right">Amount (LKR)</TableHead>
+                        <TableHead className="py-1 px-2 h-7">Payment</TableHead>
+                        <TableHead className="py-1 px-2 h-7">SO Status</TableHead>
+                        <TableHead className="py-1 px-2 h-7">DO Status</TableHead>
+                        <TableHead className="py-1 px-2 h-7">Actions</TableHead>
                       </TableRow>
-                    ) : (
-                      salesOrders.map((order) => (
-                        <TableRow key={order.id} className="hover:bg-muted/50 transition">
-                          <TableCell className="py-2">
-                            <div>
-                              <div className="font-semibold text-blue-700">{order.orderNumber}</div>
-                              <div className="text-sm text-muted-foreground">{order.isTaxInvoice ? " (Tax Invoice)" : ""}</div>
-                            </div>
+                    </TableHeader>
+                    <TableBody>
+                      {salesOrders.length === 0 ? (
+                        <TableRow>
+                          <TableCell colSpan={10} className="text-center py-6 text-xs text-muted-foreground">
+                            No orders on this page
                           </TableCell>
-                          <TableCell className="py-2">
-                            <div>
-                              <div className="font-medium">{order.customerName}</div>
-                              <div className="text-xs text-muted-foreground flex items-center gap-1 flex-wrap">
+                        </TableRow>
+                      ) : (
+                        salesOrders.map((order) => (
+                          <TableRow key={order.id} className="hover:bg-slate-50/90 transition">
+                            <TableCell className="py-1.5 px-2 whitespace-nowrap">
+                              <div className="flex items-center gap-1">
+                                <span className="font-semibold text-blue-700">{order.orderNumber}</span>
+                                {order.isTaxInvoice && (
+                                  <span className="text-[9px] px-1 py-0 rounded bg-blue-50 text-blue-700 border border-blue-200 font-medium">
+                                    Tax
+                                  </span>
+                                )}
+                              </div>
+                              {order.poNumber && (
+                                <div className="text-[10px] text-muted-foreground">PO: {order.poNumber}</div>
+                              )}
+                            </TableCell>
+                            <TableCell className="py-1.5 px-2">
+                              <div className="font-medium text-slate-900 leading-tight">{order.customerName}</div>
+                              <div className="text-[10px] text-muted-foreground flex items-center gap-1 flex-wrap mt-0.5">
                                 <span>{order.customerType}</span>
                                 <span>•</span>
                                 {renderOrderDeliveryBadges(order)}
                               </div>
-                            </div>
-                          </TableCell>
-                          <TableCell className="py-2">
-                            <div>
-                              <div className="font-medium">{order.orderDate ? formatDate(order.orderDate) : formatDate(order.createdAt || "")}</div>
+                            </TableCell>
+                            <TableCell className="py-1.5 px-2 whitespace-nowrap">
+                              <div className="font-medium leading-tight">{order.orderDate ? formatDate(order.orderDate) : formatDate(order.createdAt || "")}</div>
                               {order.createdAt && (
                                 <div className="text-[10px] text-muted-foreground">
-                                  Created: {format(new Date(order.createdAt), "dd/MM/yy p")}
+                                  {format(new Date(order.createdAt), "dd/MM/yy p")}
                                 </div>
                               )}
-                            </div>
-                          </TableCell>
-                          <TableCell className="py-2">{formatDate(order.deliveryDate || "")}</TableCell>
-                          <TableCell className="py-2">
-                            <div>
-                              <div className="font-medium">{formatDate(order.dispatchDate || "")}</div>
-                              {/* <div className="text-sm text-muted-foreground">{formatDate(order.timeSlot || "")}</div> */}
-                            </div>
-                          </TableCell>
-                          <TableCell className="text-right py-2">
-                            <span className="font-medium text-green-700">{Number(order.totalAmount ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                          </TableCell>
-                          <TableCell className="py-2">{renderPaymentTypeBadges(order)}</TableCell>
-                          <TableCell className="py-2">{getStatusBadge(order.status)}</TableCell>
-                          {/* <TableCell>{getPaymentStatusBadge(order.paymentStatus ?? "Pending")}</TableCell> */}
-                          <TableCell className="py-2">{getStatusBadge(order.deliveryOrderStatus ? order.deliveryOrderStatus : "Pending")}</TableCell>
-                          <TableCell className="py-2">{renderOrderActions(order)}</TableCell>
-                        </TableRow>
-                      ))
-                    )}
-                  </TableBody>
-                </Table>
+                            </TableCell>
+                            <TableCell className="py-1.5 px-2 whitespace-nowrap">{formatDate(order.deliveryDate || "")}</TableCell>
+                            <TableCell className="py-1.5 px-2 whitespace-nowrap font-medium">{formatDate(order.dispatchDate || "")}</TableCell>
+                            <TableCell className="text-right py-1.5 px-2 tabular-nums whitespace-nowrap">
+                              <span className="font-semibold text-green-700">
+                                {Number(order.totalAmount ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                              </span>
+                            </TableCell>
+                            <TableCell className="py-1.5 px-2">{renderPaymentTypeBadges(order)}</TableCell>
+                            <TableCell className="py-1.5 px-2">{getStatusBadge(order.status)}</TableCell>
+                            <TableCell className="py-1.5 px-2">{getStatusBadge(order.deliveryOrderStatus ? order.deliveryOrderStatus : "Pending")}</TableCell>
+                            <TableCell className="py-1.5 px-2">{renderOrderActions(order)}</TableCell>
+                          </TableRow>
+                        ))
+                      )}
+                    </TableBody>
+                  </Table>
+                </div>
 
                 {/* Results Summary and Pagination */}
                 <ResultsSummary />
@@ -3435,187 +3397,212 @@ export default function SalesPage() {
 
         {/* View Order Dialog */}
         <Dialog open={!!viewOrder} onOpenChange={() => setViewOrder(null)}>
-          <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto">
-            <DialogHeader>
-              <DialogTitle>Sales Order Details</DialogTitle>
+          <DialogContent className="max-w-5xl max-h-[92vh] overflow-y-auto p-3.5 gap-2">
+            <DialogHeader className="pb-2 border-b space-y-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 pr-6">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <DialogTitle className="text-base font-bold tracking-tight">
+                    Order {viewOrder?.orderNumber}
+                  </DialogTitle>
+                  {viewOrder && (
+                    <>
+                      {getStatusBadge(viewOrder.status)}
+                      {getStatusBadge(viewOrder.deliveryOrderStatus ? viewOrder.deliveryOrderStatus : "Pending")}
+                      <span className={`px-1.5 py-0 rounded text-[10px] font-medium leading-5 ${viewOrder.isDelivery
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-blue-100 text-blue-700'
+                        }`}>
+                        {viewOrder.isDelivery ? 'Delivery' : 'Pickup'}
+                      </span>
+                      {viewOrder.isTaxInvoice && (
+                        <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-5 bg-blue-50 text-blue-700 border-blue-200 font-medium">
+                          Tax Invoice ({viewOrder.taxRate}%)
+                        </Badge>
+                      )}
+                    </>
+                  )}
+                </div>
+                {viewOrder?.orderDate && (
+                  <span className="text-[11px] text-muted-foreground font-medium">
+                    {formatDate(viewOrder.orderDate)}
+                  </span>
+                )}
+              </div>
             </DialogHeader>
             {viewOrder && (
-              <div className="space-y-4">
-                <div className="grid grid-cols-3 gap-4">
-                  <div><b>Order #:</b> {viewOrder.orderNumber}</div>
-                  <div><b>Order Date:</b> {formatDate(viewOrder.orderDate)}</div>
-                  <div><b>Delivery Date:</b> {formatDate(viewOrder.deliveryDate || "")}</div>
-                  <div><b>Customer:</b> {viewOrder.customerName}</div>
-                  <div><b>Route:</b> {viewOrder.Route?.routeName || routes.find(r => String(r.id) === String(viewOrder.routeId))?.routeName || "-"}</div>
-                  {viewOrder.isDelivery ? <div><b>Dispatch Date:</b> {formatDate(viewOrder.dispatchDate || "")}</div> : null}
-                  <div className="col-span-2"><b>{viewOrder.isDelivery ? 'Delivery' : 'Pickup'} Address:</b> {viewOrder.deliveryAddress}</div>
-                  <div><b>Contact Number:</b> {viewOrder.contactNumber}</div>
-                  <div><b>Order Type:</b>
-                    <span className={`ml-2 px-2 py-1 rounded text-xs font-medium ${viewOrder.isDelivery
-                      ? 'bg-green-100 text-green-700'
-                      : 'bg-blue-100 text-blue-700'
-                      }`}>
-                      {viewOrder.isDelivery ? 'Delivery' : 'Pickup'}
-                    </span>
+              <div className="space-y-2.5 text-xs">
+                {/* Cancellation Alert */}
+                {viewOrder.status === "Cancelled" && viewOrder.cancelReason && (
+                  <div className="bg-red-50 px-2.5 py-1.5 rounded-md border border-red-200 flex items-center gap-2 text-xs">
+                    <span className="font-semibold text-red-800 shrink-0">Cancelled:</span>
+                    <span className="text-red-700">{viewOrder.cancelReason}</span>
                   </div>
-                  {viewOrder.poNumber && <div><b>PO Number:</b> {viewOrder.poNumber}</div>}
-                  <div><b>Status:</b> {getStatusBadge(viewOrder.status)}</div>
-                  <div className="flex items-center gap-2"><b>Payment Method:</b> {renderPaymentTypeBadges(viewOrder)}</div>
-                  {viewOrder.status === "Cancelled" && viewOrder.cancelReason && (
-                    <div className="col-span-3 bg-red-50 p-3 rounded-lg border border-red-200">
-                      <div className="text-xs font-semibold text-red-800">Cancellation Reason:</div>
-                      <div className="text-sm text-red-700 mt-1">{viewOrder.cancelReason}</div>
+                )}
+
+                {/* Order Metadata Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-x-3 gap-y-1.5 bg-slate-50 border border-slate-200/80 px-2.5 py-2 rounded-md">
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Order Date</div>
+                    <div className="text-xs font-medium">{formatDate(viewOrder.orderDate)}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">{viewOrder.isDelivery ? "Delivery Date" : "Pickup Date"}</div>
+                    <div className="text-xs font-medium">{formatDate(viewOrder.deliveryDate || "")}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Dispatch Date</div>
+                    <div className="text-xs font-medium">{viewOrder.isDelivery ? formatDate(viewOrder.dispatchDate || "") : "-"}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Route</div>
+                    <div className="text-xs font-medium truncate">
+                      {viewOrder.Route?.routeName || routes.find(r => String(r.id) === String(viewOrder.routeId))?.routeName || "-"}
                     </div>
-                  )}
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">PO Number</div>
+                    <div className="text-xs font-medium truncate">{viewOrder.poNumber || "-"}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Payment</div>
+                    <div className="mt-0.5">{renderPaymentTypeBadges(viewOrder)}</div>
+                  </div>
+                </div>
+
+                {/* Customer & Sales Person Compact Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                  <div className={cn(
+                    "border border-blue-200/70 rounded-md px-2.5 py-1.5 bg-blue-50/60",
+                    viewOrder.SalesPerson ? "md:col-span-2" : "md:col-span-3"
+                  )}>
+                    <div className="flex items-center justify-between gap-2 mb-0.5">
+                      <span className="text-[10px] font-semibold uppercase tracking-wide text-blue-800">Customer</span>
+                      {viewOrder.isTaxInvoice && viewOrder.customerTaxNumber && (
+                        <span className="text-[10px] font-mono bg-white/80 text-blue-800 border border-blue-200 px-1.5 py-0 rounded">
+                          TIN: {viewOrder.customerTaxNumber}
+                        </span>
+                      )}
+                    </div>
+                    <div className="font-semibold text-xs text-slate-900 leading-tight">{viewOrder.customerName}</div>
+                    <div className="text-[11px] text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
+                      {viewOrder.contactNumber && <span>{viewOrder.contactNumber}</span>}
+                      {viewOrder.contactNumber && viewOrder.deliveryAddress && <span className="text-slate-300">•</span>}
+                      {viewOrder.deliveryAddress && <span className="truncate">{viewOrder.deliveryAddress}</span>}
+                    </div>
+                  </div>
                   {viewOrder.SalesPerson && (
-                    <div className="bg-amber-50 p-3 rounded col-span-3">
-                      <b className="block mb-2">Sales Person Details</b>
-                      <div className="grid grid-cols-3 gap-4">
-                        <div><b>Name:</b> {viewOrder.SalesPerson.fullName || 'N/A'}</div>
-                        <div><b>Mobile:</b> {viewOrder.SalesPerson.mobile || 'N/A'}</div>
-                      </div>
-                    </div>
-                  )}
-                  {viewOrder.isTaxInvoice && (
-                    <div className="col-span-3">
-                      <div className="grid grid-cols-3 gap-4 bg-blue-50 p-3 rounded">
-                        <div><b>Tax Invoice:</b> Yes</div>
-                        <div><b>Tax Rate:</b> {viewOrder.taxRate}%</div>
-                        <div><b>Tax Number:</b> {viewOrder.customerTaxNumber}</div>
-                      </div>
+                    <div className="border border-amber-200/70 rounded-md px-2.5 py-1.5 bg-amber-50/60">
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-amber-800 mb-0.5">Sales Person</div>
+                      <div className="font-semibold text-xs text-slate-900 leading-tight">{viewOrder.SalesPerson.fullName || "N/A"}</div>
+                      <div className="text-[11px] text-slate-600 mt-0.5">{viewOrder.SalesPerson.mobile || "N/A"}</div>
                     </div>
                   )}
                 </div>
+
+                {/* Compact Items Table */}
                 <div>
-                  <b>Items:</b>
-                  <Table className="text-xs">
-                    <TableHeader>
-                      <TableRow className="bg-gray-100">
-                        <TableHead>Item</TableHead>
-                        <TableHead className="text-right">Quantity</TableHead>
-                        <TableHead className="text-right">Free Qty</TableHead>
-                        <TableHead className="text-right">Price</TableHead>
-                        <TableHead className="text-right">Discount</TableHead>
-                        <TableHead className="text-right">Discounted Price</TableHead>
-                        <TableHead className="text-right">Excluding Tax</TableHead>
-                        <TableHead className="text-right">Total</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {(viewOrder.items || []).map((item, idx) => {
-                        const unit = item.item?.unit || (item.Item?.unit) || "";
-                        const unitPrice = item.price;
-                        const discountAmount = unitPrice * ((item.discount || 0) / 100);
-                        const itemName = (item.item?.name || item.Item?.name || 'Unknown Item');
-                        const taxRateValue = viewOrder.taxRate ? parseFloat(viewOrder.taxRate.toString()) / 100 : 0.18;
-                        const itemTotals = calculateItemTotals(
-                          item.qty,
-                          item.price,
-                          item.discount || 0,
-                          item.isTaxItem || false,
-                          viewOrder.isTaxInvoice || false,
-                          taxRateValue
-                        );
-
-                        return (
-                          <TableRow key={idx}>
-                            <TableCell className="py-2">
-                              <div className="font-medium">{itemName}</div>
-                              <div className="text-xs text-muted-foreground space-y-1">
-                                <div className="flex items-center gap-1">
-                                  <div>{item.item?.barcode || item.Item?.sku || 'N/A'}</div>
-                                  {item.code && (
-                                    <span className="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-mono text-xs">
-                                      {item.code}
-                                    </span>
-                                    // {/* <span className="text-xs text-muted-foreground">Customer Code</span> */}
-                                  )}
-                                </div>
-                              </div>
-                            </TableCell>
-                            <TableCell className="py-2 text-right">{item.qty} {unit}</TableCell>
-                            <TableCell className="py-2 text-right">
-                              {(() => {
-                                const freeQty = item.freeIssueQty ?? calculateFreeIssueQty(item, item.qty);
-                                return freeQty > 0 ? (
-                                  <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-300 font-semibold text-xs">
-                                    +{freeQty} Free
-                                  </Badge>
-                                ) : (
-                                  <span className="text-xs text-muted-foreground">0</span>
-                                );
-                              })()}
-                            </TableCell>
-                            <TableCell className="py-2 text-right">{Number(unitPrice).toLocaleString('en-US', {
-                              minimumFractionDigits: 2,
-                              maximumFractionDigits: 2
-                            })}</TableCell>
-
-                            <TableCell className="py-2 text-right">
-                              {item.discount && item.discount > 0 ? (
-                                <div className="text-red-600">
-                                  <div className="text-xs">{item.discount}%</div>
-                                  <div className="font-medium">- {Number(discountAmount).toLocaleString('en-US', {
-                                    minimumFractionDigits: 2,
-                                    maximumFractionDigits: 2
-                                  })}</div>
-                                </div>
-                              ) : (
-                                <span className="text-muted-foreground">No discount</span>
-                              )}
-                            </TableCell>
-
-                            <TableCell className="py-2 text-right font-medium text-blue-700">
-                              {item.isTaxItem ? (
-                                (() => {
-
-                                  return `${Number(itemTotals.afterDiscount).toLocaleString('en-US', {
-                                    minimumFractionDigits: 2,
-                                    maximumFractionDigits: 2
-                                  })}`;
-                                })()
-                              ) : (
-                                '-'
-                              )}
-                            </TableCell>
-
-
-                            <TableCell className="py-2 text-right font-medium text-blue-700">
-                              {item.isTaxItem ? (
-                                (() => {
-                                  return `${Number(itemTotals.excludingTaxAmount).toLocaleString('en-US', {
-                                    minimumFractionDigits: 2,
-                                    maximumFractionDigits: 2
-                                  })}`;
-                                })()
-                              ) : (
-                                '-'
-                              )}
-                            </TableCell>
-
-                            <TableCell className="py-2 text-right font-medium text-green-700">
-                              {Number(itemTotals.total).toLocaleString('en-US', {
-                                minimumFractionDigits: 2,
-                                maximumFractionDigits: 2
-                              })}
-                            </TableCell>
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                    Items ({(viewOrder.items || []).length})
+                  </div>
+                  <div className="border rounded-md overflow-hidden">
+                    <div className="max-h-[260px] overflow-y-auto">
+                      <Table className="text-[11px]">
+                        <TableHeader className="sticky top-0 z-10 bg-slate-100">
+                          <TableRow className="h-7 hover:bg-slate-100">
+                            <TableHead className="py-1 px-2 h-7">Item</TableHead>
+                            <TableHead className="py-1 px-2 h-7 text-right">Qty</TableHead>
+                            <TableHead className="py-1 px-2 h-7 text-right">Free</TableHead>
+                            <TableHead className="py-1 px-2 h-7 text-right">Price</TableHead>
+                            <TableHead className="py-1 px-2 h-7 text-right">Discount</TableHead>
+                            <TableHead className="py-1 px-2 h-7 text-right">Disc. Price</TableHead>
+                            <TableHead className="py-1 px-2 h-7 text-right">Excl. Tax</TableHead>
+                            <TableHead className="py-1 px-2 h-7 text-right">Total</TableHead>
                           </TableRow>
-                        );
-                      })}
-                    </TableBody>
-                  </Table>
-                  <div className="flex justify-end mt-4">
-                    <div className="space-y-2 text-right">
+                        </TableHeader>
+                        <TableBody>
+                          {(viewOrder.items || []).map((item, idx) => {
+                            const unit = item.item?.unit || (item.Item?.unit) || "";
+                            const unitPrice = item.price;
+                            const discountAmount = unitPrice * ((item.discount || 0) / 100);
+                            const itemName = (item.item?.name || item.Item?.name || 'Unknown Item');
+                            const taxRateValue = viewOrder.taxRate ? parseFloat(viewOrder.taxRate.toString()) / 100 : 0.18;
+                            const itemTotals = calculateItemTotals(
+                              item.qty,
+                              item.price,
+                              item.discount || 0,
+                              item.isTaxItem || false,
+                              viewOrder.isTaxInvoice || false,
+                              taxRateValue
+                            );
+
+                            return (
+                              <TableRow key={idx} className="hover:bg-slate-50/80">
+                                <TableCell className="py-1 px-2">
+                                  <div className="font-medium text-slate-900 leading-tight">{itemName}</div>
+                                  <div className="text-[10px] text-muted-foreground flex items-center gap-1 mt-0.5">
+                                    <span>{item.item?.barcode || item.Item?.sku || 'N/A'}</span>
+                                  </div>
+                                </TableCell>
+                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">{item.qty} {unit}</TableCell>
+                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                  {(() => {
+                                    const freeQty = item.freeIssueQty ?? calculateFreeIssueQty(item, item.qty);
+                                    return freeQty > 0 ? (
+                                      <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-200 font-semibold text-[10px] px-1 py-0 h-4">
+                                        +{freeQty}
+                                      </Badge>
+                                    ) : (
+                                      <span className="text-muted-foreground">0</span>
+                                    );
+                                  })()}
+                                </TableCell>
+                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                  {Number(unitPrice).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                </TableCell>
+                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                  {item.discount && item.discount > 0 ? (
+                                    <span className="text-red-600">
+                                      {item.discount}% <span className="text-[10px] opacity-80">(-{Number(discountAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})</span>
+                                    </span>
+                                  ) : (
+                                    <span className="text-muted-foreground">-</span>
+                                  )}
+                                </TableCell>
+                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap font-medium text-slate-800">
+                                  {item.isTaxItem ? Number(itemTotals.afterDiscount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}
+                                </TableCell>
+                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap font-medium text-blue-700">
+                                  {item.isTaxItem ? Number(itemTotals.excludingTaxAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}
+                                </TableCell>
+                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap font-semibold text-green-700">
+                                  {Number(itemTotals.total).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                </TableCell>
+                              </TableRow>
+                            );
+                          })}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Compact Totals + Created Info + Actions */}
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2.5 pt-2 border-t">
+                  <div className="text-[11px] text-muted-foreground">
+                    <span className="font-medium text-slate-700">Created: </span>
+                    {viewOrder.createdAt ? format(new Date(viewOrder.createdAt), "dd MMM yyyy, p") : "-"}
+                    {viewOrder.createdUserName && <span className="ml-1">by <b className="text-slate-700">{viewOrder.createdUserName}</b></span>}
+                  </div>
+
+                  <div className="flex flex-col items-end gap-2 w-full sm:w-auto">
+                    <div className="w-full sm:w-[250px] bg-slate-50/90 border rounded-md px-3 py-1.5 space-y-0.5 text-xs tabular-nums">
                       {(() => {
                         let totalExcludingTax = 0;
-                        let totalDiscount = 0;
                         let totalTax = 0;
                         const taxRateValue = viewOrder.taxRate ? parseFloat(viewOrder.taxRate.toString()) / 100 : 0.18;
 
                         (viewOrder.items || []).forEach(item => {
                           const isTaxItem = item.isTaxItem || item.item?.isTaxInclusive || item.Item?.isTaxInclusive || false;
-
-                          // Use helper function to calculate item totals
                           const itemTotals = calculateItemTotals(
                             item.qty,
                             item.price,
@@ -3624,11 +3611,7 @@ export default function SalesPage() {
                             viewOrder.isTaxInvoice || false,
                             taxRateValue
                           );
-
                           totalExcludingTax += itemTotals.total;
-                          totalDiscount += itemTotals.discountedAmount;
-
-                          // Calculate tax for this item
                           if (isTaxItem) {
                             totalTax += itemTotals.total * taxRateValue;
                           }
@@ -3636,396 +3619,404 @@ export default function SalesPage() {
 
                         return (
                           <>
-                            <div className="text-sm font-medium">
-                              Subtotal: <span className="font-bold">LKR {totalExcludingTax.toLocaleString('en-US', {
-                                minimumFractionDigits: 2,
-                                maximumFractionDigits: 2
-                              })}</span>
+                            <div className="flex justify-between text-slate-600">
+                              <span>Subtotal</span>
+                              <span className="font-semibold text-slate-900">
+                                LKR {totalExcludingTax.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                              </span>
                             </div>
                             {totalTax > 0 && (
-                              <div className="text-sm font-medium text-blue-600">
-                                Tax ({viewOrder.taxRate}%): <span className="font-bold">+LKR {totalTax.toLocaleString('en-US', {
-                                  minimumFractionDigits: 2,
-                                  maximumFractionDigits: 2
-                                })}</span>
+                              <div className="flex justify-between text-blue-700">
+                                <span>Tax ({viewOrder.taxRate}%)</span>
+                                <span className="font-semibold">
+                                  +LKR {totalTax.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                </span>
                               </div>
                             )}
-                            <div className="text-lg font-bold">
-                              Total Amount: <span className="text-green-700">LKR {Number(viewOrder.totalAmount ?? 0).toLocaleString('en-US', {
-                                minimumFractionDigits: 2,
-                                maximumFractionDigits: 2
-                              })}</span>
+                            <div className="flex justify-between font-bold text-sm border-t pt-1">
+                              <span>Total</span>
+                              <span className="text-green-700">
+                                LKR {Number(viewOrder.totalAmount ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                              </span>
                             </div>
                           </>
                         );
                       })()}
                     </div>
-                  </div>
-                </div>
-                <div className="flex justify-between items-center pt-4 border-t">
-                  <div>
-                    <Label>Created At</Label>
-                    <p className="font-medium">{viewOrder.createdAt ? format(new Date(viewOrder.createdAt), "PPP p") : ""}</p>
-                    {viewOrder.createdUserName && (
-                      <p className="font-medium text-xs text-muted-foreground">by {viewOrder.createdUserName}</p>
-                    )}
-                  </div>
-                  <div className="flex gap-2">
-                    {viewOrder.status === "Pending" && (
-                      <Button onClick={() => handleApproveRejectOrder(viewOrder.id, "Approved")}
-                        className="bg-green-600 hover:bg-green-700 focus:ring-green-500"
-                        disabled={loading}
-                      >
-                        {loading ? "Approving..." : "Approve Order"}</Button>
-                    )}
-                    {viewOrder.status === "Approved" && viewOrder.deliveryOrderStatus === "Pending" && (
-                      <AlertDialog>
-                        <AlertDialogTrigger asChild>
-                          <Button variant="outline" className="text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700">
-                            <Trash2 className="h-4 w-4 mr-2" />
-                            Cancel Order
-                          </Button>
-                        </AlertDialogTrigger>
-                        <AlertDialogContent>
-                          <AlertDialogHeader>
-                            <AlertDialogTitle className="text-red-600">Cancel Finalized Order</AlertDialogTitle>
-                            <AlertDialogDescription>
-                              Are you sure you want to cancel the finalized order <strong>{viewOrder.orderNumber}</strong>?
-                              <br /><br />
-                              This action will:
-                              <ul className="list-disc list-inside mt-2 space-y-1 text-sm text-muted-foreground">
-                                <li>Update the order status to Cancelled</li>
-                                <li>The order cannot be processed for delivery</li>
-                              </ul>
-                            </AlertDialogDescription>
-                          </AlertDialogHeader>
-                          <AlertDialogFooter>
-                            <AlertDialogCancel>Keep Order</AlertDialogCancel>
-                            <AlertDialogAction
-                              onClick={() => handleCancelOrder(viewOrder.id)}
-                              className="bg-red-600 hover:bg-red-700 focus:ring-red-500"
-                              disabled={loading}
-                            >
-                              {loading ? "Cancelling..." : "Yes, Cancel Order"}
-                            </AlertDialogAction>
-                          </AlertDialogFooter>
-                        </AlertDialogContent>
-                      </AlertDialog>
-                    )}
+
+                    <div className="flex gap-1.5">
+                      {viewOrder.status === "Pending" && (
+                        <Button
+                          size="sm"
+                          onClick={() => handleApproveRejectOrder(viewOrder.id, "Approved")}
+                          className="h-7 px-2.5 text-xs bg-green-600 hover:bg-green-700 focus:ring-green-500"
+                          disabled={loading}
+                        >
+                          {loading ? "Approving..." : "Approve Order"}
+                        </Button>
+                      )}
+                      {viewOrder.status === "Approved" && viewOrder.deliveryOrderStatus === "Pending" && (
+                        <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                            <Button size="sm" variant="outline" className="h-7 px-2.5 text-xs text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700">
+                              <Trash2 className="h-3.5 w-3.5 mr-1.5" />
+                              Cancel Order
+                            </Button>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle className="text-red-600">Cancel Finalized Order</AlertDialogTitle>
+                              <AlertDialogDescription>
+                                Are you sure you want to cancel the finalized order <strong>{viewOrder.orderNumber}</strong>?
+                                <br /><br />
+                                This action will:
+                                <ul className="list-disc list-inside mt-2 space-y-1 text-sm text-muted-foreground">
+                                  <li>Update the order status to Cancelled</li>
+                                  <li>The order cannot be processed for delivery</li>
+                                </ul>
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Keep Order</AlertDialogCancel>
+                              <AlertDialogAction
+                                onClick={() => handleCancelOrder(viewOrder.id)}
+                                className="bg-red-600 hover:bg-red-700 focus:ring-red-500"
+                                disabled={loading}
+                              >
+                                {loading ? "Cancelling..." : "Yes, Cancel Order"}
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
+                      )}
+                      <Button size="sm" variant="outline" className="h-7 px-2.5 text-xs" onClick={() => setViewOrder(null)}>
+                        Close
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </div>
-
             )}
-
           </DialogContent>
         </Dialog>
 
         {/* Edit Order Dialog */}
         <Dialog open={!!editOrder} onOpenChange={() => setEditOrder(null)}>
-          <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto">
-            <DialogHeader>
-              <DialogTitle>Edit Sales Order</DialogTitle>
+          <DialogContent className="max-w-6xl max-h-[92vh] overflow-y-auto p-3.5 gap-2">
+            <DialogHeader className="pb-1.5 border-b space-y-0">
+              <DialogTitle className="text-base font-bold tracking-tight">
+                Edit Sales Order {editOrder?.orderNumber ? `— ${editOrder.orderNumber}` : ""}
+              </DialogTitle>
             </DialogHeader>
             {editOrder && (
-              <div className="space-y-4">
-                <div className="grid grid-cols-5 gap-4">
-                  <div>
-                    <Label htmlFor="orderDate">Order Date <span className="text-red-600">*</span></Label>
-                    <Input
-                      disabled
-                      id="orderDate"
-                      type="date"
-                      value={editOrder.orderDate?.slice(0, 10) || ""}
-                      onChange={e => setEditOrder({ ...editOrder, orderDate: e.target.value })}
-                    />
-                  </div>
-                  <div className="col-span-2">
-                    <Label htmlFor="customer">Customer <span className="text-red-600">*</span></Label>
-                    <Input value={editOrder.customerName} disabled />
-                  </div>
-
-                  <div className="flex items-center space-x-2 min-w-[140px]">
-                    <span className={`text-sm ${!editOrder.isDelivery ? 'text-blue-600 font-medium' : 'text-muted-foreground'}`}>
-                      Pickup
-                    </span>
-                    <Switch
-                      checked={editOrder.isDelivery}
-                      onCheckedChange={(checked) => {
-                        // If switching to pickup (checked = false), set delivery date to today
-                        const updatedOrder = {
-                          ...editOrder,
-                          isDelivery: checked,
-                          // Auto-set today's date when switching to pickup
-                          deliveryDate: !checked ? getToday() : editOrder.deliveryDate
-                        }
-                        setEditOrder(updatedOrder)
-                      }}
-                    />
-                    <span className={`text-sm ${editOrder.isDelivery ? 'text-green-600 font-medium' : 'text-muted-foreground'}`}>
-                      Delivery
-                    </span>
-                  </div>
-                  <div>
-                    <Label htmlFor="editIsTaxInvoice">Tax Invoice</Label>
-                    <div className="flex items-center space-x-3 mt-2">
-                      <span className={`text-sm ${!(editOrder.isTaxInvoice && editOrder.customerIsTaxInclusive) ? 'text-blue-600 font-medium' : 'text-muted-foreground'}`}>
-                        Regular
-                      </span>
-                      <Switch
-                        id="editIsTaxInvoice"
-                        checked={(editOrder.isTaxInvoice || false) && (editOrder.customerIsTaxInclusive || false)}
-                        disabled={!editOrder.customerIsTaxInclusive}
-                        onCheckedChange={(checked) => {
-                          setEditOrder({ ...editOrder, isTaxInvoice: checked && (editOrder.customerIsTaxInclusive || false) })
-                        }}
+              <div className="space-y-2.5 text-xs">
+                {/* Compact Edit Form Strip */}
+                <div className="bg-slate-50/70 border border-slate-200/80 rounded-md p-2.5 space-y-2">
+                  <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
+                    <div>
+                      <Label htmlFor="orderDate" className="text-[11px] text-slate-600">Order Date <span className="text-red-600">*</span></Label>
+                      <Input
+                        disabled
+                        id="orderDate"
+                        type="date"
+                        className="h-7 text-xs mt-0.5 bg-white"
+                        value={editOrder.orderDate?.slice(0, 10) || ""}
+                        onChange={e => setEditOrder({ ...editOrder, orderDate: e.target.value })}
                       />
-                      <span className={`text-sm ${(editOrder.isTaxInvoice && editOrder.customerIsTaxInclusive) ? 'text-green-600 font-medium' : 'text-muted-foreground'}`}>
-                        Tax Invoice
-                      </span>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      {editOrder.customerIsTaxInclusive
-                        ? editOrder.isTaxInvoice
-                          ? `Tax Number: ${editOrder.customerTaxNumber}`
-                          : "Regular invoice"
-                        : "Customer does not support tax invoices"}
-                    </p>
-                  </div>
-                </div>
-                <div className="grid grid-cols-5 gap-4">
-                  <div>
-                    <Label htmlFor="deliveryDate">Delivery Date <span className="text-red-600">*</span></Label>
-                    <Input
-                      id="deliveryDate"
-                      type="date"
-                      min={getToday()}
-                      value={editOrder.deliveryDate?.slice(0, 10) || ""}
-                      onChange={e => setEditOrder({ ...editOrder, deliveryDate: e.target.value })}
-                    />
-                  </div>
-                  <div className="col-span-2">
-                    <Label htmlFor="deliveryAddress">
-                      {editOrder.isDelivery ? "Delivery Address" : "Address"}
-                      <span className="text-red-600">*</span>
-                    </Label>
-                    <div className="flex gap-4">
-                      <div className="flex-1">
-                        <Input
-                          id="deliveryAddress"
-                          placeholder={editOrder.isDelivery ? "Enter delivery address" : "Enter address"}
-                          value={editOrder.deliveryAddress || ""}
-                          onChange={e => setEditOrder({ ...editOrder, deliveryAddress: e.target.value })}
+                    <div className="col-span-2 md:col-span-3">
+                      <Label htmlFor="customer" className="text-[11px] text-slate-600">Customer <span className="text-red-600">*</span></Label>
+                      <Input className="h-7 text-xs mt-0.5 bg-white" value={editOrder.customerName} disabled />
+                    </div>
+                    <div>
+                      <Label className="text-[11px] text-slate-600">Order Type</Label>
+                      <div className="flex items-center gap-2 h-7 mt-0.5">
+                        <span className={`text-[11px] ${!editOrder.isDelivery ? 'text-blue-600 font-semibold' : 'text-muted-foreground'}`}>
+                          Pickup
+                        </span>
+                        <Switch
+                          checked={editOrder.isDelivery}
+                          onCheckedChange={(checked) => {
+                            const updatedOrder = {
+                              ...editOrder,
+                              isDelivery: checked,
+                              deliveryDate: !checked ? getToday() : editOrder.deliveryDate
+                            }
+                            setEditOrder(updatedOrder)
+                          }}
                         />
+                        <span className={`text-[11px] ${editOrder.isDelivery ? 'text-green-600 font-semibold' : 'text-muted-foreground'}`}>
+                          Delivery
+                        </span>
+                      </div>
+                    </div>
+                    <div>
+                      <Label htmlFor="editIsTaxInvoice" className="text-[11px] text-slate-600">Invoice Type</Label>
+                      <div className="flex items-center gap-2 h-7 mt-0.5">
+                        <span className={`text-[11px] ${!(editOrder.isTaxInvoice && editOrder.customerIsTaxInclusive) ? 'text-blue-600 font-semibold' : 'text-muted-foreground'}`}>
+                          Regular
+                        </span>
+                        <Switch
+                          id="editIsTaxInvoice"
+                          checked={(editOrder.isTaxInvoice || false) && (editOrder.customerIsTaxInclusive || false)}
+                          disabled={!editOrder.customerIsTaxInclusive}
+                          onCheckedChange={(checked) => {
+                            setEditOrder({ ...editOrder, isTaxInvoice: checked && (editOrder.customerIsTaxInclusive || false) })
+                          }}
+                        />
+                        <span className={`text-[11px] ${(editOrder.isTaxInvoice && editOrder.customerIsTaxInclusive) ? 'text-green-600 font-semibold' : 'text-muted-foreground'}`}>
+                          Tax
+                        </span>
                       </div>
                     </div>
                   </div>
 
-                  {editOrder.isDelivery && (
+                  <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
                     <div>
-                      <Label htmlFor="dispatchDate">Dispatch Date<span className="text-red-600">*</span></Label>
+                      <Label htmlFor="deliveryDate" className="text-[11px] text-slate-600">
+                        {editOrder.isDelivery ? "Delivery Date" : "Pickup Date"} <span className="text-red-600">*</span>
+                      </Label>
                       <Input
-                        id="dispatchDate"
+                        id="deliveryDate"
                         type="date"
                         min={getToday()}
-                        value={editOrder.dispatchDate?.slice(0, 10) || ""}
-                        onChange={e => setEditOrder({ ...editOrder, dispatchDate: e.target.value })}
+                        className="h-7 text-xs mt-0.5 bg-white"
+                        value={editOrder.deliveryDate?.slice(0, 10) || ""}
+                        onChange={e => setEditOrder({ ...editOrder, deliveryDate: e.target.value })}
                       />
                     </div>
-                  )}
-                  <div>
-                    <Label htmlFor="editSalesPerson">Sales Person</Label>
-                    <Select
-                      value={editOrder.idSalesPerson ? String(editOrder.idSalesPerson) : ""}
-                      onValueChange={(value) => {
-                        setEditOrder({ ...editOrder, idSalesPerson: Number(value) })
-                      }}
-                    >
-                      <SelectTrigger id="editSalesPerson">
-                        <SelectValue placeholder="Select sales person" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {salesPersons.map((sp) => (
-                          <SelectItem key={sp.id} value={String(sp.id)}>
-                            {sp.fullName}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <Label htmlFor="editPoNumber">
-                      PO Number
-                    </Label>
-                    <Input
-                      id="editPoNumber"
-                      placeholder="Enter PO Number"
-                      value={editOrder.poNumber}
-                      onChange={(e) => setEditOrder({ ...editOrder, poNumber: e.target.value })}
-                    />
+                    {editOrder.isDelivery && (
+                      <div>
+                        <Label htmlFor="dispatchDate" className="text-[11px] text-slate-600">Dispatch Date <span className="text-red-600">*</span></Label>
+                        <Input
+                          id="dispatchDate"
+                          type="date"
+                          min={getToday()}
+                          className="h-7 text-xs mt-0.5 bg-white"
+                          value={editOrder.dispatchDate?.slice(0, 10) || ""}
+                          onChange={e => setEditOrder({ ...editOrder, dispatchDate: e.target.value })}
+                        />
+                      </div>
+                    )}
+                    <div className={editOrder.isDelivery ? "col-span-2" : "col-span-2 md:col-span-3"}>
+                      <Label htmlFor="deliveryAddress" className="text-[11px] text-slate-600">
+                        {editOrder.isDelivery ? "Delivery Address" : "Address"} <span className="text-red-600">*</span>
+                      </Label>
+                      <Input
+                        id="deliveryAddress"
+                        className="h-7 text-xs mt-0.5 bg-white"
+                        placeholder={editOrder.isDelivery ? "Enter delivery address" : "Enter address"}
+                        value={editOrder.deliveryAddress || ""}
+                        onChange={e => setEditOrder({ ...editOrder, deliveryAddress: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="editSalesPerson" className="text-[11px] text-slate-600">Sales Person</Label>
+                      <Select
+                        value={editOrder.idSalesPerson ? String(editOrder.idSalesPerson) : ""}
+                        onValueChange={(value) => {
+                          setEditOrder({ ...editOrder, idSalesPerson: Number(value) })
+                        }}
+                      >
+                        <SelectTrigger id="editSalesPerson" className="h-7 text-xs mt-0.5 bg-white">
+                          <SelectValue placeholder="Select rep" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {salesPersons.map((sp) => (
+                            <SelectItem className="text-xs" key={sp.id} value={String(sp.id)}>
+                              {sp.fullName}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label htmlFor="editPoNumber" className="text-[11px] text-slate-600">PO Number</Label>
+                      <Input
+                        id="editPoNumber"
+                        className="h-7 text-xs mt-0.5 bg-white"
+                        placeholder="PO #"
+                        value={editOrder.poNumber}
+                        onChange={(e) => setEditOrder({ ...editOrder, poNumber: e.target.value })}
+                      />
+                    </div>
                   </div>
                 </div>
 
+                {/* Compact Edit Items Table */}
                 <div>
-                  <Label>Order Items <span className="text-red-600">*</span></Label>
-                  <div className="border rounded-lg overflow-hidden">
-                    <Table>
-                      <TableHeader>
-                        <TableRow className="bg-muted/50">
-                          <TableHead>Item</TableHead>
-                          <TableHead>Quantity</TableHead>
-                          <TableHead>Free Qty</TableHead>
-                          <TableHead>Price</TableHead>
-                          <TableHead>Discount (%)</TableHead>
-                          <TableHead>Discounted Amount</TableHead>
-                          <TableHead>Excluding Tax</TableHead>
-                          <TableHead>Total</TableHead>
-                          <TableHead className="w-10"></TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {editOrder.items.map((item, index) => {
-                          const unit = item.item?.unit || item.Item?.unit || "";
-                          const unitPrice = item.price;
-                          const isTaxItem = item.isTaxItem || item.item?.isTaxInclusive || item.Item?.isTaxInclusive || false;
-                          const taxRateValue = editOrder.taxRate ? parseFloat(editOrder.taxRate.toString()) / 100 : 0.18;
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-600">
+                      Order Items ({editOrder.items.length}) <span className="text-red-600">*</span>
+                    </span>
+                    {editOrder.customerIsTaxInclusive && editOrder.isTaxInvoice && editOrder.customerTaxNumber && (
+                      <span className="text-[10px] font-mono bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0 rounded">
+                        TIN: {editOrder.customerTaxNumber}
+                      </span>
+                    )}
+                  </div>
+                  <div className="border rounded-md overflow-hidden">
+                    <div className="max-h-[260px] overflow-y-auto">
+                      <Table className="text-[11px]">
+                        <TableHeader className="sticky top-0 z-10 bg-slate-100">
+                          <TableRow className="h-7 hover:bg-slate-100">
+                            <TableHead className="py-1 px-2 h-7">Item</TableHead>
+                            <TableHead className="py-1 px-2 h-7">Qty</TableHead>
+                            <TableHead className="py-1 px-2 h-7 text-center">Free</TableHead>
+                            <TableHead className="py-1 px-2 h-7 text-right">Price</TableHead>
+                            <TableHead className="py-1 px-2 h-7">Disc %</TableHead>
+                            <TableHead className="py-1 px-2 h-7 text-right">Disc. Price</TableHead>
+                            {editOrder.isTaxInvoice && <TableHead className="py-1 px-2 h-7 text-right">Excl. Tax</TableHead>}
+                            <TableHead className="py-1 px-2 h-7 text-right">Total</TableHead>
+                            <TableHead className="py-1 px-1.5 h-7 w-8"></TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {editOrder.items.map((item, index) => {
+                            const unit = item.item?.unit || item.Item?.unit || "";
+                            const unitPrice = item.price;
+                            const isTaxItem = item.isTaxItem || item.item?.isTaxInclusive || item.Item?.isTaxInclusive || false;
+                            const effectiveTaxRatePct = editOrder.taxRate && Number(editOrder.taxRate.toString()) > 0
+                              ? Number(editOrder.taxRate.toString())
+                              : (currentLocation && parseFloat(currentLocation.taxRate) > 0 ? parseFloat(currentLocation.taxRate) : 18);
+                            const taxRateValue = effectiveTaxRatePct / 100;
 
-                          const itemTotals = calculateItemTotals(
-                            item.qty,
-                            unitPrice,
-                            item.discount || 0,
-                            isTaxItem,
-                            editOrder.isTaxInvoice || false,
-                            taxRateValue
-                          );
+                            const itemTotals = calculateItemTotals(
+                              item.qty,
+                              unitPrice,
+                              item.discount || 0,
+                              isTaxItem,
+                              editOrder.isTaxInvoice || false,
+                              taxRateValue
+                            );
 
-                          const itemName = item.item?.name || item.Item?.name || 'Unknown Item';
+                            const itemName = item.item?.name || item.Item?.name || 'Unknown Item';
 
-                          return (
-                            <TableRow key={index}>
-                              <TableCell>
-                                <div className="font-medium text-sm">{itemName}</div>
-                                <div className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
-                                  <span>{item.item?.barcode || item.Item?.sku || 'N/A'}</span>
-                                  {item.customerItemCode && (
-                                    <span className="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-mono text-xs">
-                                      {item.customerItemCode.code}
-                                    </span>
-                                  )}
-                                </div>
-                              </TableCell>
-                              <TableCell>
-                                <Input
-                                  type="number"
-                                  placeholder="Qty"
-                                  className="w-20"
-                                  value={item.qty}
-                                  onChange={e => {
-                                    const updatedItems = [...editOrder.items]
-                                    updatedItems[index].qty = Number(e.target.value)
-                                    setEditOrder({ ...editOrder, items: updatedItems })
-                                  }}
-                                />
-                              </TableCell>
-                              <TableCell className="text-sm">
-                                {(() => {
-                                  const freeQty = calculateFreeIssueQty(item, item.qty)
-                                  return freeQty > 0 ? (
-                                    <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-300 font-semibold text-xs">
-                                      +{freeQty} Free
-                                    </Badge>
+                            return (
+                              <TableRow key={index} className="hover:bg-slate-50/70">
+                                <TableCell className="py-1 px-2">
+                                  <div className="font-medium text-slate-900 leading-tight">{itemName}</div>
+                                  <div className="text-[10px] text-muted-foreground flex items-center gap-1 mt-0.5">
+                                    <span>{item.item?.barcode || item.Item?.sku || 'N/A'}</span>
+                                    {item.customerItemCode && (
+                                      <span className="bg-blue-50 text-blue-700 border border-blue-200/70 px-1 py-0 rounded font-mono text-[10px]">
+                                        {item.customerItemCode.code}
+                                      </span>
+                                    )}
+                                  </div>
+                                </TableCell>
+                                <TableCell className="py-1 px-2">
+                                  <div className="flex items-center gap-1">
+                                    <Input
+                                      type="number"
+                                      placeholder="Qty"
+                                      className="w-20 h-7 px-1.5 text-xs"
+                                      value={item.qty}
+                                      onChange={e => {
+                                        const updatedItems = [...editOrder.items]
+                                        updatedItems[index].qty = Number(e.target.value)
+                                        setEditOrder({ ...editOrder, items: updatedItems })
+                                      }}
+                                    />
+                                    {unit && <span className="text-[10px] text-muted-foreground">{unit}</span>}
+                                  </div>
+                                </TableCell>
+                                <TableCell className="py-1 px-2 text-center whitespace-nowrap">
+                                  {(() => {
+                                    const freeQty = calculateFreeIssueQty(item, item.qty)
+                                    return freeQty > 0 ? (
+                                      <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-200 font-semibold text-[10px] px-1 py-0 h-4">
+                                        +{freeQty}
+                                      </Badge>
+                                    ) : (
+                                      <span className="text-muted-foreground">0</span>
+                                    )
+                                  })()}
+                                </TableCell>
+                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                  {Number(unitPrice ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                </TableCell>
+                                <TableCell className="py-1 px-2">
+                                  <Input
+                                    type="number"
+                                    min={0}
+                                    max={100}
+                                    placeholder="0"
+                                    className="w-16 h-7 px-1.5 text-xs"
+                                    value={item.discount || 0}
+                                    onChange={e => {
+                                      const updatedItems = [...editOrder.items]
+                                      updatedItems[index].discount = Number(e.target.value)
+                                      setEditOrder({ ...editOrder, items: updatedItems })
+                                    }}
+                                  />
+                                </TableCell>
+                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap font-medium">
+                                  {Number(itemTotals.afterDiscount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                </TableCell>
+                                {editOrder.isTaxInvoice && (
+                                  <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                    {isTaxItem ? (
+                                      <span className="font-medium text-blue-700">
+                                        {itemTotals.excludingTaxAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                      </span>
+                                    ) : (
+                                      <span className="text-muted-foreground">-</span>
+                                    )}
+                                  </TableCell>
+                                )}
+                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                  {item.discount && item.discount > 0 ? (
+                                    <div>
+                                      <span className="text-[10px] text-muted-foreground line-through mr-1">
+                                        {Number(unitPrice * item.qty).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                      </span>
+                                      <span className="font-semibold text-green-700">
+                                        {itemTotals.total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                      </span>
+                                    </div>
                                   ) : (
-                                    <span className="text-xs text-muted-foreground">0</span>
-                                  )
-                                })()}
-                              </TableCell>
-                              <TableCell className="text-sm">
-                                LKR {Number(unitPrice ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                              </TableCell>
-                              <TableCell>
-                                <Input
-                                  type="number"
-                                  min={0}
-                                  max={100}
-                                  placeholder="0"
-                                  className="w-max"
-                                  value={item.discount || 0}
-                                  onChange={e => {
-                                    const updatedItems = [...editOrder.items]
-                                    updatedItems[index].discount = Number(e.target.value)
-                                    setEditOrder({ ...editOrder, items: updatedItems })
-                                  }}
-                                />
-                              </TableCell>
-                              <TableCell className="text-sm font-medium">
-                                LKR {Number(itemTotals.afterDiscount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                              </TableCell>
-                              {editOrder.isTaxInvoice && (
-                                <TableCell className="text-sm">
-                                  {isTaxItem ? (
-                                    <span className="font-medium text-blue-700">
-                                      LKR {itemTotals.excludingTaxAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                    <span className="font-semibold text-green-700">
+                                      {itemTotals.total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                     </span>
-                                  ) : (
-                                    <span className="text-muted-foreground">-</span>
                                   )}
                                 </TableCell>
-                              )}
-                              <TableCell className="text-sm">
-                                {item.discount && item.discount > 0 ? (
-                                  <div className="space-y-0.5">
-                                    <div className="text-xs text-muted-foreground line-through">
-                                      LKR {Number(unitPrice * item.qty).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                    </div>
-                                    <div className="font-medium text-green-700">
-                                      LKR {itemTotals.total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                    </div>
-                                  </div>
-                                ) : (
-                                  <span className="font-medium">
-                                    LKR {itemTotals.total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                  </span>
-                                )}
-                              </TableCell>
-                              <TableCell>
-                                <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  className="h-7 w-7 text-red-500 hover:text-red-700 hover:bg-red-50"
-                                  onClick={() => {
-                                    const updatedItems = editOrder.items.filter((_, i) => i !== index)
-                                    setEditOrder({ ...editOrder, items: updatedItems })
-                                  }}
-                                  title="Remove item"
-                                >
-                                  <Trash2 className="h-4 w-4" />
-                                </Button>
-                              </TableCell>
-                            </TableRow>
-                          );
-                        })}
-                      </TableBody>
-                    </Table>
+                                <TableCell className="py-1 px-1.5 text-center">
+                                  <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    className="h-6 w-6 text-red-500 hover:text-red-700 hover:bg-red-50"
+                                    onClick={() => {
+                                      const updatedItems = editOrder.items.filter((_, i) => i !== index)
+                                      setEditOrder({ ...editOrder, items: updatedItems })
+                                    }}
+                                    title="Remove item"
+                                  >
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                  </Button>
+                                </TableCell>
+                              </TableRow>
+                            );
+                          })}
+                        </TableBody>
+                      </Table>
+                    </div>
                   </div>
                 </div>
 
-                <div className="flex justify-between items-end pt-4 border-t">
-                  <div className="space-y-1">
-                    <div className="text-sm text-muted-foreground">
-                      Total Items: {editOrder.items.length}
-                    </div>
+                {/* Compact Totals & Save Bar */}
+                <div className="flex flex-wrap justify-between items-center pt-2 border-t gap-2">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums">
                     {(() => {
                       let totalExcludingTax = 0;
-                      let totalDiscount = 0;
                       let totalTax = 0;
-                      let totalWeight = 0;
-                      const taxRateValue = editOrder.taxRate ? parseFloat(editOrder.taxRate.toString()) / 100 : 0.18;
+                      const effectiveTaxRatePct = editOrder.taxRate && Number(editOrder.taxRate.toString()) > 0
+                        ? Number(editOrder.taxRate.toString())
+                        : (currentLocation && parseFloat(currentLocation.taxRate) > 0 ? parseFloat(currentLocation.taxRate) : 18);
+                      const taxRateValue = effectiveTaxRatePct / 100;
 
                       for (const item of editOrder.items) {
-                        const unitWeight = item?.item?.weight || item?.Item?.weight || 1;
                         const isTaxItem = item.isTaxItem || item.item?.isTaxInclusive || item.Item?.isTaxInclusive || false;
-
-                        // Use helper function to calculate item totals
                         const itemTotals = calculateItemTotals(
                           item.qty,
                           item.price,
@@ -4034,12 +4025,7 @@ export default function SalesPage() {
                           editOrder.isTaxInvoice || false,
                           taxRateValue
                         );
-
                         totalExcludingTax += itemTotals.total;
-                        totalDiscount += itemTotals.discountedAmount;
-                        totalWeight += item.qty * unitWeight;
-
-                        // Calculate tax for this item
                         if (isTaxItem) {
                           totalTax += itemTotals.total * taxRateValue;
                         }
@@ -4048,34 +4034,33 @@ export default function SalesPage() {
                       const finalTotal = totalExcludingTax + totalTax;
 
                       return (
-                        <div className="space-y-1">
-                          <div className="text-sm font-medium">
-                            Subtotal: LKR {totalExcludingTax.toLocaleString('en-US', {
-                              minimumFractionDigits: 2,
-                              maximumFractionDigits: 2
-                            })}
-                          </div>
+                        <>
+                          <span className="text-muted-foreground">Items: <b className="text-slate-900">{editOrder.items.length}</b></span>
+                          <span className="text-slate-600">
+                            Subtotal: <b className="text-slate-900">LKR {totalExcludingTax.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
+                          </span>
                           {totalTax > 0 && (
-                            <div className="text-sm font-medium text-blue-600">
-                              Tax ({editOrder.taxRate}%): +LKR {totalTax.toLocaleString('en-US', {
-                                minimumFractionDigits: 2,
-                                maximumFractionDigits: 2
-                              })}
-                            </div>
+                            <span className="text-blue-700">
+                              Tax ({effectiveTaxRatePct}%): <b>+LKR {totalTax.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
+                            </span>
                           )}
-                          <div className="text-lg font-bold">
-                            Total Amount: LKR {finalTotal.toLocaleString('en-US', {
-                              minimumFractionDigits: 2,
-                              maximumFractionDigits: 2
-                            })}
-                          </div>
-                        </div>
+                          <span className="text-sm font-bold text-green-700 bg-green-50 border border-green-200/80 px-2 py-0.5 rounded">
+                            Total: LKR {finalTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                          </span>
+                        </>
                       )
                     })()}
                   </div>
-                  <Button onClick={handleEditOrder}>Save Changes</Button>
+                  <div className="flex items-center gap-1.5">
+                    <Button size="sm" variant="outline" className="h-8 px-3 text-xs" onClick={() => setEditOrder(null)}>
+                      Cancel
+                    </Button>
+                    <Button size="sm" className="h-8 px-3 text-xs" onClick={handleEditOrder} disabled={loading}>
+                      {loading ? "Saving..." : "Save Changes"}
+                    </Button>
+                  </div>
                 </div>
-                {error && <div className="text-red-600">{error}</div>}
+                {error && <div className="text-xs text-red-600 font-medium">{error}</div>}
               </div>
             )}
           </DialogContent>

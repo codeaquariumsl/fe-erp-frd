@@ -1461,329 +1461,370 @@ export default function InvoicesPage() {
 
                 {/* View Invoice Dialog */}
                 <Dialog open={isViewDialogOpen} onOpenChange={setIsViewDialogOpen}>
-                    <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto p-4">
-                        <DialogHeader className="pb-2">
-                            <DialogTitle className="text-2xl">Invoice {viewingInvoice?.invoiceNumber}</DialogTitle>
+                    <DialogContent className="max-w-5xl max-h-[92vh] overflow-y-auto p-3.5 gap-2">
+                        <DialogHeader className="pb-2 border-b space-y-0">
+                            <div className="flex flex-wrap items-center justify-between gap-2 pr-6">
+                                <div className="flex items-center gap-2 flex-wrap">
+                                    <DialogTitle className="text-base font-bold tracking-tight">
+                                        Invoice {viewingInvoice?.invoiceNumber}
+                                    </DialogTitle>
+                                    {viewingInvoice && (
+                                        <>
+                                            <Badge
+                                                variant="outline"
+                                                className={cn(
+                                                    "text-[10px] px-1.5 py-0 h-5 font-medium",
+                                                    viewingInvoice.status === "Approved"
+                                                        ? "bg-green-50 text-green-700 border-green-200"
+                                                        : viewingInvoice.status === "Cancelled" || viewingInvoice.status === "Rejected"
+                                                            ? "bg-red-50 text-red-700 border-red-200"
+                                                            : "bg-amber-50 text-amber-700 border-amber-200"
+                                                )}
+                                            >
+                                                {viewingInvoice.status || "Pending"}
+                                            </Badge>
+                                            <Badge
+                                                variant="outline"
+                                                className={cn(
+                                                    "text-[10px] px-1.5 py-0 h-5 font-medium",
+                                                    viewingInvoice.isTaxInvoice
+                                                        ? "bg-blue-50 text-blue-700 border-blue-200"
+                                                        : "bg-slate-50 text-slate-600 border-slate-200"
+                                                )}
+                                            >
+                                                {viewingInvoice.isTaxInvoice
+                                                    ? `Tax Invoice${Number(viewingInvoice.taxRate || 0) > 0 ? ` (${Number(viewingInvoice.taxRate)}%)` : ""}`
+                                                    : "Regular"}
+                                            </Badge>
+                                        </>
+                                    )}
+                                </div>
+                                {viewingInvoice?.invoiceDate && (
+                                    <span className="text-[11px] text-muted-foreground font-medium">
+                                        {format(new Date(viewingInvoice.invoiceDate), "dd MMM yyyy")}
+                                    </span>
+                                )}
+                            </div>
                         </DialogHeader>
 
                         {viewingInvoice && (
-                            <div className="space-y-3">
-                                {/* Invoice Header Info - Compact Grid */}
-                                <div className="grid grid-cols-2 md:grid-cols-6 gap-3 bg-gray-50 p-3 rounded-lg">
-                                    <div className="flex flex-col">
-                                        <Label className="text-xs font-medium text-gray-500 mb-1">Invoice No.</Label>
-                                        <p className="text-sm font-semibold">{viewingInvoice.invoiceNumber}</p>
+                            <div className="space-y-2.5 text-xs">
+                                {/* Cancellation Alert with Reason */}
+                                {viewingInvoice.status === "Cancelled" && (
+                                    <div className="bg-red-50 border border-red-200 text-red-800 px-2.5 py-1.5 rounded-md text-xs flex items-center gap-2 flex-wrap">
+                                        <span className="font-semibold flex items-center gap-1 shrink-0">
+                                            <XCircle className="h-3.5 w-3.5 text-red-600" />
+                                            Cancelled
+                                        </span>
+                                        {viewingInvoice.cancelReason && (
+                                            <span className="text-red-700">
+                                                <span className="font-medium text-red-900">Reason:</span> {viewingInvoice.cancelReason}
+                                            </span>
+                                        )}
                                     </div>
-                                    <div className="flex flex-col">
-                                        <Label className="text-xs font-medium text-gray-500 mb-1">Date</Label>
-                                        <p className="text-sm">{format(new Date(viewingInvoice.invoiceDate), "MMM dd, yyyy")}</p>
+                                )}
+
+                                {/* Invoice Header Metadata Strip */}
+                                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-x-3 gap-y-1.5 bg-slate-50 border border-slate-200/80 px-2.5 py-2 rounded-md">
+                                    <div>
+                                        <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Invoice No.</div>
+                                        <div className="text-xs font-semibold text-slate-900 truncate">{viewingInvoice.invoiceNumber}</div>
                                     </div>
-                                    <div className="flex flex-col">
-                                        <Label className="text-xs font-medium text-gray-500 mb-1">Sales Order</Label>
-                                        <p className="text-sm">
+                                    <div>
+                                        <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Date</div>
+                                        <div className="text-xs font-medium">{format(new Date(viewingInvoice.invoiceDate), "dd MMM yyyy")}</div>
+                                    </div>
+                                    <div>
+                                        <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Sales Order</div>
+                                        <div className="text-xs font-medium truncate">
                                             {viewingInvoice.SalesOrder?.orderNumber ||
-                                                (viewingInvoice.salesOrderId ? `${viewingInvoice.SalesOrder?.orderNumber}` : "-")}
-                                        </p>
+                                                (viewingInvoice.salesOrderId ? `${viewingInvoice.SalesOrder?.orderNumber || "-"}` : "-")}
+                                        </div>
                                     </div>
-                                    <div className="flex flex-col">
-                                        <Label className="text-xs font-medium text-gray-500 mb-1">Delivery Order</Label>
-                                        <p className="text-sm">
-                                            {viewingInvoice.DeliveryOrder?.doNumber || "-"}
-                                        </p>
+                                    <div>
+                                        <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Delivery Order</div>
+                                        <div className="text-xs font-medium truncate">{viewingInvoice.DeliveryOrder?.doNumber || "-"}</div>
                                     </div>
-                                    <div className="flex flex-col">
-                                        <Label className="text-xs font-medium text-gray-500 mb-1">PO Number</Label>
-                                        <div className="mt-0">{viewingInvoice.SalesOrder?.poNumber || "-"}</div>
+                                    <div>
+                                        <div className="text-[10px] uppercase tracking-wide text-muted-foreground">PO Number</div>
+                                        <div className="text-xs font-medium truncate">{viewingInvoice.SalesOrder?.poNumber || "-"}</div>
                                     </div>
-                                    <div className="flex flex-col">
-                                        <Label className="text-xs font-medium text-gray-500 mb-1">Type</Label>
-                                        <p className="text-sm font-medium truncate">{viewingInvoice.isTaxInvoice ? "Tax Invoice" : "Regular Invoice"}</p>
+                                    <div>
+                                        <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Type</div>
+                                        <div className="text-xs font-medium truncate">{viewingInvoice.isTaxInvoice ? "Tax Invoice" : "Regular Invoice"}</div>
                                     </div>
                                 </div>
 
-                                {/* Cancellation Alert with Reason */}
-                                {viewingInvoice.status === "Cancelled" && (
-                                    <div className="bg-red-50 border border-red-200 text-red-800 p-3 rounded-lg text-sm flex flex-col gap-1">
-                                        <div className="font-semibold flex items-center gap-1">
-                                            <XCircle className="h-4 w-4 text-red-600" />
-                                            Invoice Cancelled
-                                        </div>
-                                        {viewingInvoice.cancelReason && (
-                                            <div>
-                                                <span className="font-medium text-red-900">Reason:</span> {viewingInvoice.cancelReason}
+                                {/* Customer & Sales Person Compact Row */}
+                                {(viewingInvoice.customer || viewingInvoice.SalesPerson) && (
+                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                                        {viewingInvoice.customer && (
+                                            <div className={cn(
+                                                "border border-blue-200/70 rounded-md px-2.5 py-1.5 bg-blue-50/60",
+                                                viewingInvoice.SalesPerson ? "md:col-span-2" : "md:col-span-3"
+                                            )}>
+                                                <div className="flex items-center justify-between gap-2 mb-1">
+                                                    <span className="text-[10px] font-semibold uppercase tracking-wide text-blue-800">Customer</span>
+                                                    {viewingInvoice.customer.taxNumber && (
+                                                        <span className="text-[10px] font-mono bg-white/80 text-blue-800 border border-blue-200 px-1.5 py-0 rounded">
+                                                            TIN: {viewingInvoice.customer.taxNumber}
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <div className="font-semibold text-xs text-slate-900 leading-tight">{viewingInvoice.customer.name}</div>
+                                                <div className="text-[11px] text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
+                                                    {viewingInvoice.customer.contactNumber && <span>{viewingInvoice.customer.contactNumber}</span>}
+                                                    {viewingInvoice.customer.contactNumber && viewingInvoice.customer.address && <span className="text-slate-300">•</span>}
+                                                    {viewingInvoice.customer.address && <span className="truncate">{viewingInvoice.customer.address}</span>}
+                                                </div>
+                                            </div>
+                                        )}
+                                        {viewingInvoice.SalesPerson && (
+                                            <div className="border border-amber-200/70 rounded-md px-2.5 py-1.5 bg-amber-50/60">
+                                                <div className="text-[10px] font-semibold uppercase tracking-wide text-amber-800 mb-1">Sales Person</div>
+                                                <div className="font-semibold text-xs text-slate-900 leading-tight">{viewingInvoice.SalesPerson.fullName || "N/A"}</div>
+                                                <div className="text-[11px] text-slate-600 mt-0.5">{viewingInvoice.SalesPerson.mobile || "N/A"}</div>
                                             </div>
                                         )}
                                     </div>
                                 )}
 
-                                {/* Customer Details - Compact */}
-                                {viewingInvoice.customer && (
-                                    <div className="border rounded-lg p-3 bg-blue-50">
-                                        <h4 className="font-semibold text-sm mb-2 text-blue-900">Customer Information</h4>
-                                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                                            <div>
-                                                <Label className="text-xs font-medium text-gray-600">Name</Label>
-                                                <p className="text-sm">{viewingInvoice.customer.name}</p>
-                                            </div>
-                                            {viewingInvoice.customer.contactNumber && (
-                                                <div>
-                                                    <Label className="text-xs font-medium text-gray-600">Contact</Label>
-                                                    <p className="text-sm">{viewingInvoice.customer.contactNumber}</p>
-                                                </div>
-                                            )}
-                                            {viewingInvoice.customer.address && (
-                                                <div>
-                                                    <Label className="text-xs font-medium text-gray-600">Address</Label>
-                                                    <p className="text-sm">{viewingInvoice.customer.address}</p>
-                                                </div>
-                                            )}
-                                            {viewingInvoice.customer.taxNumber && (
-                                                <div>
-                                                    <Label className="text-xs font-medium text-gray-600">Tax Number</Label>
-                                                    <p className="text-sm font-mono">{viewingInvoice.customer.taxNumber}</p>
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-                                )}
-                                {viewingInvoice.SalesPerson && (
-                                    <div className="bg-amber-50 p-3 rounded col-span-3">
-                                        <b className="block mb-2">Sales Person Details</b>
-                                        <div className="grid grid-cols-3 gap-4">
-                                            <div><b>Name:</b> {viewingInvoice.SalesPerson.fullName || 'N/A'}</div>
-                                            <div><b>Mobile:</b> {viewingInvoice.SalesPerson.mobile || 'N/A'}</div>
-                                        </div>
-                                    </div>
-                                )}
-
                                 {/* Items Table - Compact */}
                                 <div>
-                                    <Label className="text-sm font-semibold">Items</Label>
-                                    <div className="border rounded-lg mt-2 overflow-hidden">
-                                        <Table className="text-sm">
-                                            <TableHeader>
-                                                <TableRow className="bg-gray-100">
-                                                    <TableHead className="py-2 px-3 text-xs">Item</TableHead>
-                                                    <TableHead className="py-2 px-3 text-xs">Code</TableHead>
-                                                    <TableHead className="py-2 px-3 text-xs text-right">Qty</TableHead>
-                                                    <TableHead className="py-2 px-3 text-xs text-right">Price</TableHead>
-                                                    <TableHead className="py-2 px-3 text-xs text-right">Discount</TableHead>
-                                                    <TableHead className="py-2 px-3 text-xs text-right">Discounted Price</TableHead>
-                                                    <TableHead className="py-2 px-3 text-xs text-right">Rate</TableHead>
-                                                    <TableHead className="py-2 px-3 text-xs text-right">Total</TableHead>
-                                                </TableRow>
-                                            </TableHeader>
-                                            <TableBody>
-                                                {viewingInvoice.items.map((item, index) => {
-                                                    const unitPrice = item.price;
-                                                    const discountAmount = unitPrice * ((item.discount || 0) / 100);
-
-                                                    return (
-                                                        <TableRow key={index} className="hover:bg-gray-50">
-                                                            <TableCell className="py-2 px-3">
-                                                                <div className="font-medium text-xs">{item.item?.name}</div>
-                                                            </TableCell>
-                                                            <TableCell className="py-2 px-3">
-                                                                {item.code && (
-                                                                    <span className="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-mono text-xs inline-block mt-1">
-                                                                        {item.code}
-                                                                    </span>
-                                                                )}
-                                                            </TableCell>
-                                                            <TableCell className="py-2 px-3 text-right text-xs">
-                                                                <span>{item.qty} {item.item?.unit}</span>
-                                                                {Number(item.freeQty || 0) > 0 && (
-                                                                    <div className="text-purple-700 font-bold text-xs">+{item.freeQty} Free</div>
-                                                                )}
-                                                            </TableCell>
-                                                            <TableCell className="py-2 px-3 text-right text-xs">LKR {Number(item.price).toFixed(2)}</TableCell>
-                                                            <TableCell className="py-2 px-3 text-right">
-                                                                {item.discount && item.discount > 0 ? (
-                                                                    <div className="text-red-600 text-xs">
-                                                                        <div>{item.discount}%</div>
-                                                                        <div className="font-medium">-LKR {Number(discountAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-                                                                    </div>
-                                                                ) : (
-                                                                    <span className="text-muted-foreground text-xs">-</span>
-                                                                )}
-                                                            </TableCell>
-                                                            <TableCell className="py-2 px-3 text-right text-xs">LKR {Number(item.discountedAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</TableCell>
-
-                                                            <TableCell className="py-2 px-3 text-right">
-                                                                {item.isTaxItem && item.excludingTaxAmount !== null ? (
-                                                                    <div className="text-blue-600 text-xs font-medium">LKR {Number(item.excludingTaxAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-                                                                ) : (
-                                                                    <span className="text-muted-foreground text-xs">-</span>
-                                                                )}
-                                                            </TableCell>
-
-                                                            <TableCell className="py-2 px-3 text-right font-semibold text-xs">LKR {Number(item.total).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</TableCell>
-                                                        </TableRow>
-                                                    );
-                                                })}
-                                            </TableBody>
-                                        </Table>
+                                    <div className="flex items-center justify-between mb-1">
+                                        <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-600">
+                                            Items ({viewingInvoice.items.length})
+                                        </span>
                                     </div>
-
-                                    <div className="flex justify-end mt-4">
-                                        <div className="space-y-2 text-right">
-                                            {(() => {
-
-
-                                                return (
-                                                    <>
-                                                        <div className="text-sm font-medium">
-                                                            Subtotal: <span className="font-bold">{Number((viewingInvoice.subTotal ?? 0)).toLocaleString('en-US', {
-                                                                minimumFractionDigits: 2,
-                                                                maximumFractionDigits: 2
-                                                            })}</span>
-                                                        </div>
-
-                                                        {viewingInvoice.taxAmount !== undefined && viewingInvoice.taxAmount > 0 && (
-                                                            <div className="text-sm font-medium text-blue-600">
-                                                                Tax ({viewingInvoice.taxRate}%): <span className="font-bold">+ {Number(viewingInvoice.taxAmount).toLocaleString('en-US', {
-                                                                    minimumFractionDigits: 2,
-                                                                    maximumFractionDigits: 2
-                                                                })}</span>
-                                                            </div>
-                                                        )}
-                                                        <div className="text-lg font-bold">
-                                                            Total Amount: <span className="text-green-700">{Number(viewingInvoice.totalAmount ?? 0).toLocaleString('en-US', {
-                                                                minimumFractionDigits: 2,
-                                                                maximumFractionDigits: 2
-                                                            })}</span>
-                                                        </div>
-                                                        {(!viewingInvoice.status || viewingInvoice.status === "Approved") && (
-                                                            <div className="text-sm font-medium text-amber-600">
-                                                                Paid Amount: <span className="font-bold text-amber-700">{Number(viewingInvoice.paidAmount ?? 0).toLocaleString('en-US', {
-                                                                    minimumFractionDigits: 2,
-                                                                    maximumFractionDigits: 2
-                                                                })}</span>
-                                                            </div>
-                                                        )}
-                                                        {(!viewingInvoice.status || viewingInvoice.status === "Approved") && (
-                                                            <div className="text-sm font-medium text-amber-600">
-                                                                Setoff Amount: <span className="font-bold text-amber-700">{Number(viewingInvoice.setoffAmount ?? 0).toLocaleString('en-US', {
-                                                                    minimumFractionDigits: 2,
-                                                                    maximumFractionDigits: 2
-                                                                })}</span>
-                                                            </div>
-                                                        )}
-                                                        {(!viewingInvoice.status || viewingInvoice.status === "Approved") && (
-                                                            <div className="text-lg font-bold border-t pt-1 mt-1">
-                                                                Balance Due: <span className="text-red-700">{Math.max(0, (viewingInvoice.totalAmount ?? 0) - (viewingInvoice.paidAmount ?? 0) - (viewingInvoice.setoffAmount ?? 0)).toLocaleString('en-US', {
-                                                                    minimumFractionDigits: 2,
-                                                                    maximumFractionDigits: 2
-                                                                })}</span>
-                                                            </div>
-                                                        )}
-                                                    </>
-                                                );
-                                            })()}
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Settlement Details */}
-                                {viewingInvoice.ReceiptInvoices && viewingInvoice.ReceiptInvoices.length > 0 && (
-                                    <div className="mt-6">
-                                        <Label className="text-sm font-semibold">Settlement Details</Label>
-                                        <div className="border rounded-lg mt-2 overflow-hidden bg-gray-50/30">
-                                            <Table className="text-sm">
-                                                <TableHeader>
-                                                    <TableRow className="bg-gray-100/50">
-                                                        <TableHead className="py-2 px-3 text-xs">Receipt No</TableHead>
-                                                        <TableHead className="py-2 px-3 text-xs">Date</TableHead>
-                                                        <TableHead className="py-2 px-3 text-xs">Payment Methods</TableHead>
-                                                        <TableHead className="py-2 px-3 text-xs">Set-offs</TableHead>
-                                                        <TableHead className="py-2 px-3 text-xs text-right">Applied</TableHead>
+                                    <div className="border rounded-md overflow-hidden">
+                                        <div className="max-h-[260px] overflow-y-auto">
+                                            <Table className="text-[11px]">
+                                                <TableHeader className="sticky top-0 z-10 bg-slate-100">
+                                                    <TableRow className="h-7 hover:bg-slate-100">
+                                                        <TableHead className="py-1 px-2 text-[11px] h-7">Item</TableHead>
+                                                        <TableHead className="py-1 px-2 text-[11px] h-7">Code</TableHead>
+                                                        <TableHead className="py-1 px-2 text-[11px] h-7 text-right">Qty</TableHead>
+                                                        <TableHead className="py-1 px-2 text-[11px] h-7 text-right">Price</TableHead>
+                                                        <TableHead className="py-1 px-2 text-[11px] h-7 text-right">Discount</TableHead>
+                                                        <TableHead className="py-1 px-2 text-[11px] h-7 text-right">Disc. Price</TableHead>
+                                                        <TableHead className="py-1 px-2 text-[11px] h-7 text-right">Excl. Tax</TableHead>
+                                                        <TableHead className="py-1 px-2 text-[11px] h-7 text-right">Total</TableHead>
                                                     </TableRow>
                                                 </TableHeader>
                                                 <TableBody>
-                                                    {viewingInvoice.ReceiptInvoices.map((ri, idx) => (
-                                                        <TableRow key={idx} className="bg-white hover:bg-gray-50">
-                                                            <TableCell className="py-2 px-3 text-xs font-medium">{ri.receipt?.receiptNo}</TableCell>
-                                                            <TableCell className="py-2 px-3 text-xs whitespace-nowrap">
-                                                                {ri.receipt?.receiptDate ? format(new Date(ri.receipt.receiptDate), "yyyy-MM-dd") : "-"}
-                                                            </TableCell>
-                                                            <TableCell className="py-2 px-3 text-xs">
-                                                                <div className="space-y-1 min-w-[120px]">
-                                                                    {ri.receipt?.receiptPayments?.map((p, pidx) => (
-                                                                        <div key={pidx} className="flex justify-between gap-2">
-                                                                            <span className="text-gray-500">{p.paymentTypeId === 1 ? "Cash" : p.paymentTypeId === 4 ? "Cheque" : "Bank"}</span>
-                                                                            {/* <span className="font-medium">{Number(p.paymentAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span> */}
-                                                                        </div>
-                                                                    ))}
-                                                                    {(!ri.receipt?.receiptPayments || ri.receipt.receiptPayments.length === 0) && <span className="text-gray-400 italic">None</span>}
-                                                                </div>
-                                                            </TableCell>
-                                                            <TableCell className="py-2 px-3 text-xs">
-                                                                <div className="space-y-1 min-w-[120px]">
-                                                                    {ri.receipt?.creditNoteSetOffs?.map((cn, cnidx) => (
-                                                                        <div key={cnidx} className="flex justify-between gap-2 text-blue-600">
-                                                                            <span>{cn.creditNoteNumber}</span>
-                                                                            {/* <span className="font-medium">{Number(cn.amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span> */}
-                                                                        </div>
-                                                                    ))}
-                                                                    {/* {ri.receipt?.totalReturnAmount && Number(ri.receipt.totalReturnAmount) > 0 && (
-                                                                        <div className="flex justify-between gap-2 text-amber-600">
-                                                                            <span>Returns</span>
-                                                                            <span className="font-medium">LKR {Number(ri.receipt.totalReturnAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                                                                        </div>
-                                                                    )} */}
-                                                                    {(!ri.receipt?.creditNoteSetOffs || (ri.receipt.creditNoteSetOffs.length === 0 && !ri.receipt.totalReturnAmount)) && <span className="text-gray-400">-</span>}
-                                                                </div>
-                                                            </TableCell>
-                                                            <TableCell className="py-2 px-3 text-right text-xs font-bold text-green-700">
-                                                                {Number(ri.paidAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                                            </TableCell>
-                                                        </TableRow>
-                                                    ))}
+                                                    {viewingInvoice.items.map((item, index) => {
+                                                        const unitPrice = item.price;
+                                                        const discountAmount = unitPrice * ((item.discount || 0) / 100);
+
+                                                        return (
+                                                            <TableRow key={index} className="hover:bg-slate-50/80">
+                                                                <TableCell className="py-1 px-2 font-medium text-slate-900">
+                                                                    {item.item?.name}
+                                                                </TableCell>
+                                                                <TableCell className="py-1 px-2">
+                                                                    {item.code ? (
+                                                                        <span className="bg-blue-50 text-blue-700 border border-blue-200/70 px-1 py-0 rounded font-mono text-[10px]">
+                                                                            {item.code}
+                                                                        </span>
+                                                                    ) : (
+                                                                        <span className="text-muted-foreground">-</span>
+                                                                    )}
+                                                                </TableCell>
+                                                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                                                    <span>{item.qty} {item.item?.unit}</span>
+                                                                    {Number(item.freeQty || 0) > 0 && (
+                                                                        <span className="ml-1 text-purple-700 font-semibold text-[10px]">(+{item.freeQty}F)</span>
+                                                                    )}
+                                                                </TableCell>
+                                                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                                                    {Number(item.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                                </TableCell>
+                                                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                                                    {item.discount && item.discount > 0 ? (
+                                                                        <span className="text-red-600">
+                                                                            {item.discount}% <span className="text-[10px] opacity-80">(-{Number(discountAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})</span>
+                                                                        </span>
+                                                                    ) : (
+                                                                        <span className="text-muted-foreground">-</span>
+                                                                    )}
+                                                                </TableCell>
+                                                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                                                    {Number(item.discountedAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                                </TableCell>
+                                                                <TableCell className="py-1 px-2 text-right tabular-nums whitespace-nowrap">
+                                                                    {item.isTaxItem && item.excludingTaxAmount !== null ? (
+                                                                        <span className="text-blue-700 font-medium">
+                                                                            {Number(item.excludingTaxAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                                        </span>
+                                                                    ) : (
+                                                                        <span className="text-muted-foreground">-</span>
+                                                                    )}
+                                                                </TableCell>
+                                                                <TableCell className="py-1 px-2 text-right font-semibold tabular-nums whitespace-nowrap text-slate-900">
+                                                                    {Number(item.total).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                                </TableCell>
+                                                            </TableRow>
+                                                        );
+                                                    })}
                                                 </TableBody>
                                             </Table>
                                         </div>
                                     </div>
-                                )}
+                                </div>
+
+                                {/* Settlement Details + Totals Compact Row */}
+                                <div className="flex flex-col md:flex-row justify-between items-start gap-2.5">
+                                    {/* Settlement Details (Left when present) */}
+                                    <div className="flex-1 w-full">
+                                        {viewingInvoice.ReceiptInvoices && viewingInvoice.ReceiptInvoices.length > 0 && (
+                                            <div>
+                                                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                                                    Settlements ({viewingInvoice.ReceiptInvoices.length})
+                                                </div>
+                                                <div className="border rounded-md overflow-hidden bg-slate-50/30">
+                                                    <Table className="text-[11px]">
+                                                        <TableHeader>
+                                                            <TableRow className="bg-slate-100/70 h-7">
+                                                                <TableHead className="py-1 px-2 text-[11px] h-7">Receipt No</TableHead>
+                                                                <TableHead className="py-1 px-2 text-[11px] h-7">Date</TableHead>
+                                                                <TableHead className="py-1 px-2 text-[11px] h-7">Method</TableHead>
+                                                                <TableHead className="py-1 px-2 text-[11px] h-7">Set-offs</TableHead>
+                                                                <TableHead className="py-1 px-2 text-[11px] h-7 text-right">Applied</TableHead>
+                                                            </TableRow>
+                                                        </TableHeader>
+                                                        <TableBody>
+                                                            {viewingInvoice.ReceiptInvoices.map((ri, idx) => (
+                                                                <TableRow key={idx} className="bg-white hover:bg-slate-50">
+                                                                    <TableCell className="py-1 px-2 font-medium">{ri.receipt?.receiptNo}</TableCell>
+                                                                    <TableCell className="py-1 px-2 whitespace-nowrap text-muted-foreground">
+                                                                        {ri.receipt?.receiptDate ? format(new Date(ri.receipt.receiptDate), "yyyy-MM-dd") : "-"}
+                                                                    </TableCell>
+                                                                    <TableCell className="py-1 px-2">
+                                                                        {ri.receipt?.receiptPayments && ri.receipt.receiptPayments.length > 0 ? (
+                                                                            <div className="flex flex-wrap gap-1">
+                                                                                {ri.receipt.receiptPayments.map((p, pidx) => (
+                                                                                    <span key={pidx} className="bg-slate-100 text-slate-700 px-1.5 py-0 rounded text-[10px]">
+                                                                                        {p.paymentTypeId === 1 ? "Cash" : p.paymentTypeId === 4 ? "Cheque" : "Bank"}
+                                                                                    </span>
+                                                                                ))}
+                                                                            </div>
+                                                                        ) : (
+                                                                            <span className="text-muted-foreground">-</span>
+                                                                        )}
+                                                                    </TableCell>
+                                                                    <TableCell className="py-1 px-2">
+                                                                        {ri.receipt?.creditNoteSetOffs && ri.receipt.creditNoteSetOffs.length > 0 ? (
+                                                                            <div className="flex flex-wrap gap-1 text-blue-600">
+                                                                                {ri.receipt.creditNoteSetOffs.map((cn, cnidx) => (
+                                                                                    <span key={cnidx} className="text-[10px] font-mono">{cn.creditNoteNumber}</span>
+                                                                                ))}
+                                                                            </div>
+                                                                        ) : (
+                                                                            <span className="text-muted-foreground">-</span>
+                                                                        )}
+                                                                    </TableCell>
+                                                                    <TableCell className="py-1 px-2 text-right font-semibold text-green-700 tabular-nums whitespace-nowrap">
+                                                                        {Number(ri.paidAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                                    </TableCell>
+                                                                </TableRow>
+                                                            ))}
+                                                        </TableBody>
+                                                    </Table>
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    {/* Compact Totals Card (Right) */}
+                                    <div className="w-full md:w-[260px] shrink-0 bg-slate-50/90 border rounded-md px-3 py-2 space-y-1 text-xs tabular-nums">
+                                        <div className="flex justify-between text-slate-600">
+                                            <span>Subtotal</span>
+                                            <span className="font-semibold text-slate-900">
+                                                LKR {Number(viewingInvoice.subTotal ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                            </span>
+                                        </div>
+                                        {viewingInvoice.taxAmount !== undefined && Number(viewingInvoice.taxAmount) > 0 && (
+                                            <div className="flex justify-between text-blue-700">
+                                                <span>Tax ({Number(viewingInvoice.taxRate || 0)}%)</span>
+                                                <span className="font-semibold">
+                                                    +LKR {Number(viewingInvoice.taxAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                </span>
+                                            </div>
+                                        )}
+                                        <div className="flex justify-between font-bold text-sm border-t pt-1 text-slate-900">
+                                            <span>Total</span>
+                                            <span className="text-green-700">
+                                                LKR {Number(viewingInvoice.totalAmount ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                            </span>
+                                        </div>
+                                        {(!viewingInvoice.status || viewingInvoice.status === "Approved") && (
+                                            <>
+                                                <div className="flex justify-between text-amber-700 pt-0.5">
+                                                    <span>Paid</span>
+                                                    <span className="font-semibold">
+                                                        LKR {Number(viewingInvoice.paidAmount ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                    </span>
+                                                </div>
+                                                {Number(viewingInvoice.setoffAmount ?? 0) > 0 && (
+                                                    <div className="flex justify-between text-amber-700">
+                                                        <span>Setoff</span>
+                                                        <span className="font-semibold">
+                                                            LKR {Number(viewingInvoice.setoffAmount ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                        </span>
+                                                    </div>
+                                                )}
+                                                <div className="flex justify-between font-bold text-sm border-t pt-1">
+                                                    <span>Balance Due</span>
+                                                    <span className="text-red-700">
+                                                        LKR {Math.max(0, (viewingInvoice.totalAmount ?? 0) - (viewingInvoice.paidAmount ?? 0) - (viewingInvoice.setoffAmount ?? 0)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                    </span>
+                                                </div>
+                                            </>
+                                        )}
+                                    </div>
+                                </div>
 
                                 {/* Action Buttons - Compact */}
-                                <div className="flex justify-between items-center pt-3 border-t gap-3">
-                                    {viewingInvoice.status === "Approved" && (
-                                        <AlertDialog>
-                                            <AlertDialogTrigger asChild>
-                                                <Button variant="outline" size="sm" className="text-red-600 border-red-600 hover:text-white hover:border-red-800 hover:bg-red-700">
-                                                    <XCircle className="mr-2 h-4 w-4" />
-                                                    Cancel Invoice
-                                                </Button>
-                                            </AlertDialogTrigger>
-                                            <AlertDialogContent>
-                                                <AlertDialogHeader>
-                                                    <AlertDialogTitle className="text-red-600">Are you sure?</AlertDialogTitle>
-                                                    <AlertDialogDescription>
-                                                        <br />
-                                                        This action cannot be undone. This will permanently cancel the invoice.
-                                                        Reason:
-                                                        <Textarea
-                                                            value={cancelReason}
-                                                            onChange={(e) => setCancelReason(e.target.value)}
-                                                            placeholder="Enter reason for cancellation..."
-                                                            className="w-full mt-2 min-h-[100px]"
-                                                        />
-                                                    </AlertDialogDescription>
-                                                </AlertDialogHeader>
-                                                <AlertDialogFooter>
-                                                    <AlertDialogCancel>No</AlertDialogCancel>
-                                                    <AlertDialogAction
-                                                        className="bg-red-600 hover:bg-red-700 focus:ring-red-500"
-                                                        onClick={() => {
-                                                            handleCancelInvoice(viewingInvoice.id!)
-                                                            setIsViewDialogOpen(false)
-                                                        }}>Yes, Cancel</AlertDialogAction>
-                                                </AlertDialogFooter>
-                                            </AlertDialogContent>
-                                        </AlertDialog>
-                                    )}
+                                <div className="flex justify-between items-center pt-2 border-t gap-2">
+                                    <div>
+                                        {viewingInvoice.status === "Approved" && (
+                                            <AlertDialog>
+                                                <AlertDialogTrigger asChild>
+                                                    <Button variant="outline" size="sm" className="h-7 px-2.5 text-xs text-red-600 border-red-300 hover:text-white hover:border-red-700 hover:bg-red-600">
+                                                        <XCircle className="mr-1.5 h-3.5 w-3.5" />
+                                                        Cancel Invoice
+                                                    </Button>
+                                                </AlertDialogTrigger>
+                                                <AlertDialogContent>
+                                                    <AlertDialogHeader>
+                                                        <AlertDialogTitle className="text-red-600">Are you sure?</AlertDialogTitle>
+                                                        <AlertDialogDescription>
+                                                            <br />
+                                                            This action cannot be undone. This will permanently cancel the invoice.
+                                                            Reason:
+                                                            <Textarea
+                                                                value={cancelReason}
+                                                                onChange={(e) => setCancelReason(e.target.value)}
+                                                                placeholder="Enter reason for cancellation..."
+                                                                className="w-full mt-2 min-h-[100px]"
+                                                            />
+                                                        </AlertDialogDescription>
+                                                    </AlertDialogHeader>
+                                                    <AlertDialogFooter>
+                                                        <AlertDialogCancel>No</AlertDialogCancel>
+                                                        <AlertDialogAction
+                                                            className="bg-red-600 hover:bg-red-700 focus:ring-red-500"
+                                                            onClick={() => {
+                                                                handleCancelInvoice(viewingInvoice.id!)
+                                                                setIsViewDialogOpen(false)
+                                                            }}>Yes, Cancel</AlertDialogAction>
+                                                    </AlertDialogFooter>
+                                                </AlertDialogContent>
+                                            </AlertDialog>
+                                        )}
+                                    </div>
 
-                                    <div className="flex gap-2">
+                                    <div className="flex gap-1.5">
                                         {(!viewingInvoice.status || viewingInvoice.status === "Pending") && (
                                             <Button
                                                 size="sm"
@@ -1791,9 +1832,9 @@ export default function InvoicesPage() {
                                                     handleApproveReject(viewingInvoice.id!, "Approved")
                                                     setIsViewDialogOpen(false)
                                                 }}
-                                                className="bg-green-600 hover:bg-green-700"
+                                                className="h-7 px-2.5 text-xs bg-green-600 hover:bg-green-700"
                                             >
-                                                <CheckCircle className="mr-2 h-4 w-4" />
+                                                <CheckCircle className="mr-1.5 h-3.5 w-3.5" />
                                                 Approve
                                             </Button>
                                         )}
@@ -1801,14 +1842,15 @@ export default function InvoicesPage() {
                                             size="sm"
                                             variant="outline"
                                             onClick={() => printInvoice(viewingInvoice)}
-                                            className="text-purple-600"
+                                            className="h-7 px-2.5 text-xs text-purple-700 border-purple-200 hover:bg-purple-50"
                                         >
-                                            <Printer className="mr-2 h-4 w-4" />
+                                            <Printer className="mr-1.5 h-3.5 w-3.5" />
                                             Print PDF
                                         </Button>
                                         <Button
                                             size="sm"
                                             variant="outline"
+                                            className="h-7 px-2.5 text-xs"
                                             onClick={() => setIsViewDialogOpen(false)}
                                         >
                                             Close
