@@ -694,7 +694,8 @@ export default function InvoicesPage() {
         }
 
         // Calculations
-        const totalAmount = invoice.totalAmount || ((invoice.subTotal ?? 0) + (invoice.isTaxInvoice ? (invoice.taxAmount || 0) : 0))
+        const taxAmount = Number(invoice.taxAmount || 0)
+        const totalAmount = invoice.totalAmount || ((Number(invoice.subTotal) || 0) + (invoice.isTaxInvoice ? taxAmount : 0))
         const paidAmount = invoice.paidAmount || 0
         const setoffAmount = invoice.setoffAmount || 0
         const dueAmount = totalAmount - paidAmount - setoffAmount
@@ -912,6 +913,15 @@ export default function InvoicesPage() {
         // Sub Total
         doc.text("Sub Total", totalLabelX, yPos, { align: "right" })
         rightText(subtotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), yPos, totalValueX)
+
+        // Tax Amount (shown when isTaxInvoice is true)
+        if (invoice.isTaxInvoice) {
+            yPos += 6
+            const taxRateVal = Number(invoice.taxRate || 0)
+            const taxLabel = taxRateVal > 0 ? `Tax (${taxRateVal}%)` : "Tax"
+            doc.text(taxLabel, totalLabelX, yPos, { align: "right" })
+            rightText(taxAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), yPos, totalValueX)
+        }
         yPos += 8
 
         // Total
