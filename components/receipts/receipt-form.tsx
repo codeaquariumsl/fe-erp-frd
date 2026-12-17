@@ -1080,13 +1080,13 @@ export function ReceiptForm({ isOpen, onClose, onSuccess }: ReceiptFormProps) {
                             // Filter based on payment type
                             const paymentTypeName = currentPaymentType?.paymentTypeName.toLowerCase() || ""
                             if (paymentTypeName.includes("cash")) {
-                              return (la.ledgerType === "CASH" || la.ledgerType === "CASH_BOOK") && la.ledgerCode !== "10100006"
+                              return la.ledgerCode === "10100001"
                             } else if (paymentTypeName.includes("bank")) {
                               return la.ledgerType === "BANK" || la.isBankLedger
                             } else if (paymentTypeName.includes("card")) {
                               return la.ledgerType === "BANK" || la.isBankLedger
                             } else if (paymentTypeName.includes("cheque")) {
-                              return la.ledgerCode === "10100006"
+                              return la.ledgerCode === "10100002"
                             }
                             return true // Show all for other payment types
                           })}
